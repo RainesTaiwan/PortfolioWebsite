@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/sitemap.xml
