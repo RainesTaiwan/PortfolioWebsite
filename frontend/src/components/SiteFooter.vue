@@ -1,0 +1,36 @@
+<template>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© {{ year }} Your Name</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</template>
+
+<script>
+export default {
+  name: 'SiteFooter',
+  data() {
+    return { year: new Date().getFullYear() }
+  }
+}
+</script>
+
+<style scoped>
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer a:hover {
+  color: var(--text);
+}
+</style>
