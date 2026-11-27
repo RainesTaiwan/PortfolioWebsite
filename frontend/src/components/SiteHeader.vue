@@ -1,21 +1,27 @@
 <template>
-  <header class="header" :class="{ scrolled }">
+  <header class="header no-print" :class="{ scrolled }">
     <div class="container header-inner">
-      <a href="#top" class="brand">Your Name</a>
+      <a href="#top" class="brand">{{ profile.name }}</a>
       <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills" class="hide-sm">Skills</a>
         <a href="#contact">Contact</a>
+        <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost btn-sm hide-sm" download>
+          Résumé
+        </a>
       </nav>
     </div>
   </header>
 </template>
 
 <script>
+import { profile } from '../data/profile'
+
 export default {
   name: 'SiteHeader',
   data() {
-    return { scrolled: false }
+    return { profile, scrolled: false }
   },
   mounted() {
     this.onScroll()
@@ -62,22 +68,26 @@ export default {
 
 .nav {
   display: flex;
-  gap: 28px;
+  align-items: center;
+  gap: 24px;
   font-size: 14px;
   color: var(--muted);
 }
 
-.nav a {
+.nav > a:not(.btn) {
   transition: color 0.15s;
 }
 
-.nav a:hover {
+.nav > a:not(.btn):hover {
   color: var(--text);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .nav {
-    gap: 18px;
+    gap: 16px;
+  }
+  .hide-sm {
+    display: none;
   }
 }
 </style>

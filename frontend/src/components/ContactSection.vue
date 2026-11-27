@@ -2,20 +2,26 @@
   <section id="contact" class="section">
     <div class="container contact">
       <p class="section-label">Contact</p>
-      <h2 class="section-title">Let's work together.</h2>
-      <p class="lead">A short line inviting people to reach out.</p>
-      <a href="#" class="cta">your@email.com</a>
+      <h2 class="section-title">Let's talk.</h2>
+      <p class="lead">Open to new opportunities — feel free to reach out.</p>
+      <a v-if="profile.email" :href="`mailto:${profile.email}`" class="cta">{{ profile.email }}</a>
       <ul class="links">
-        <li><a href="#">GitHub</a></li>
-        <li><a href="#">LinkedIn</a></li>
+        <li v-if="profile.github"><a :href="profile.github" target="_blank" rel="noopener">GitHub</a></li>
+        <li v-if="profile.linkedin"><a :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li v-if="profile.resumeUrl"><a :href="profile.resumeUrl" download>Résumé (PDF)</a></li>
       </ul>
     </div>
   </section>
 </template>
 
 <script>
+import { profile } from '../data/profile'
+
 export default {
-  name: 'ContactSection'
+  name: 'ContactSection',
+  data() {
+    return { profile }
+  }
 }
 </script>
 

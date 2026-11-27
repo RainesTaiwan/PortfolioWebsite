@@ -1,25 +1,33 @@
 <template>
   <section id="top" class="hero">
     <div class="container">
-      <p class="eyebrow">Role / Title</p>
-      <h1 class="headline">
-        A short line about<br />
-        <span class="accent">what you do.</span>
-      </h1>
-      <p class="lead">
-        One or two sentences of introduction go here. Keep it short and specific.
+      <p class="eyebrow">
+        {{ profile.title }}<template v-if="profile.location"> · {{ profile.location }}</template>
       </p>
-      <div class="actions">
-        <a href="#work" class="btn btn-primary">View work</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <h1 class="headline">
+        Hi, I'm {{ profile.name }}.<br />
+        <span class="accent">{{ profile.tagline }}</span>
+      </h1>
+      <p class="lead">{{ profile.summary }}</p>
+      <div class="actions no-print">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost" download>
+          Download résumé
+        </a>
+        <a href="#/present" class="btn btn-ghost">▶ Interview mode</a>
       </div>
     </div>
   </section>
 </template>
 
 <script>
+import { profile } from '../data/profile'
+
 export default {
-  name: 'HeroSection'
+  name: 'HeroSection',
+  data() {
+    return { profile }
+  }
 }
 </script>
 
@@ -36,9 +44,9 @@ export default {
 }
 
 .headline {
-  font-size: clamp(40px, 7vw, 72px);
+  font-size: clamp(36px, 6.5vw, 68px);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.035em;
   margin-bottom: 24px;
 }
@@ -48,7 +56,7 @@ export default {
 }
 
 .lead {
-  max-width: 560px;
+  max-width: 600px;
   font-size: 18px;
   color: var(--muted);
   margin-bottom: 40px;
@@ -58,34 +66,6 @@ export default {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
-  transition: transform 0.15s, background 0.15s, border-color 0.15s;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn-primary {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.btn-ghost {
-  border: 1px solid var(--border);
-}
-
-.btn-ghost:hover {
-  border-color: var(--muted);
 }
 
 @media (max-width: 640px) {
