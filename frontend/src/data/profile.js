@@ -8,9 +8,9 @@ export const profile = {
   summary:
     'Two or three sentences about your background, what you specialise in, and what kind of role you are looking for.',
   location: 'Taiwan',
-  email: 'your@email.com',
+  email: 'raines.taiwan@gmail.com',
   github: 'https://github.com/RainesTaiwan',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/raines-chen-b65212264/',
   // 把履歷 PDF 放到 frontend/public/resume.pdf，再把這裡改成 '/resume.pdf'
   resumeUrl: ''
 }

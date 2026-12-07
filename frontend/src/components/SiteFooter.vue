@@ -1,17 +1,19 @@
 <template>
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© {{ year }} Your Name</span>
+      <span>© {{ year }} {{ name }}</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </template>
 
 <script>
+import { profile } from '../data/profile'
+
 export default {
   name: 'SiteFooter',
   data() {
-    return { year: new Date().getFullYear() }
+    return { year: new Date().getFullYear(), name: profile.name }
   }
 }
 </script>
