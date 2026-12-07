@@ -12,8 +12,8 @@
  "doneUntil": 25,
  "current": 26,
  "rule": {
-  "en": "A day counts only when both tracks are done: A — all tests pass and the concept quiz is 100%; B — that day's deliverable is finished.",
-  "zh": "兩條線都完成才算一天：A 程式題跑過全部測資＋觀念題 100%；B 當天產出完成。"
+  "en": "A day counts only when all three are done: A — all tests pass and the concept quiz is 100%; B — that day's deliverable is finished; C — that day's flashcards are added to Anki and this site is updated (notes, progress, pitfalls).",
+  "zh": "三項都完成才算一天：A 程式題跑過全部測資＋觀念題 100%；B 當天產出完成；C 當天內容更新到 Anki 閃卡和這個網站（筆記、進度、踩過的坑）。"
  },
  "weeks": {
   "1": {
