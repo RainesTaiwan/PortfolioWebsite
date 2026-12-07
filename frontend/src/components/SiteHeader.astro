@@ -1,0 +1,94 @@
+---
+import { profile } from '../data/profile'
+import { UI } from '../utils/ui'
+import { t, href, switchHref } from '../utils/i18n'
+const { lang } = Astro.props
+const u = (k) => t(UI[k], lang)
+const other = lang === 'en' ? 'zh' : 'en'
+const switchTo = switchHref(Astro.url.pathname, other)
+---
+<header class="header no-print" data-header>
+  <div class="container header-inner">
+    <a href={href('/', lang)} class="brand">{profile.name}</a>
+    <nav class="nav">
+      <a href={href('/journey', lang)}>{u('navJourney')}</a>
+      <a href={href('/leetcode', lang)} class="hide-sm">{u('navLeetcode')}</a>
+      <a href={href('/#experience', lang)} class="hide-sm">{u('navExperience')}</a>
+      <a href={href('/#projects', lang)} class="hide-sm">{u('navProjects')}</a>
+      <a href={href('/#skills', lang)} class="hide-sm">{u('navSkills')}</a>
+      <a href={href('/#contact', lang)} class="hide-sm">{u('navContact')}</a>
+      <div class="lang" role="group" aria-label="Language">
+        {lang === 'en'
+          ? <><span class="on" aria-current="true">EN</span><a href={switchTo} hreflang="zh-Hant" lang="zh-Hant">中</a></>
+          : <><a href={switchTo} hreflang="en" lang="en">EN</a><span class="on" aria-current="true">中</span></>}
+      </div>
+      {profile.resumeUrl && <a href={profile.resumeUrl} class="btn btn-ghost btn-sm hide-sm" download>{u('resume')}</a>}
+    </nav>
+  </div>
+</header>
+<script>
+  const header = document.querySelector('[data-header]')
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8)
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+</script>
+<style>
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.header.scrolled {
+  border-bottom-color: var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav > a:not(.btn) {
+  transition: color 0.15s;
+}
+
+.nav > a:not(.btn):hover {
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .nav {
+    gap: 16px;
+  }
+  .hide-sm {
+    display: none;
+  }
+}
+</style>
+<style>
+.lang { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.lang a, .lang span { display: inline-flex; align-items: center; justify-content: center; font: 600 13px var(--font-sans); min-height: 32px; min-width: 40px; padding: 0 10px; color: var(--muted); }
+.lang a:hover { color: var(--text); }
+.lang .on { background: var(--accent); color: #fff; }
+.lang a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro'
+import LeetcodeIndex from '../../../components/notes/LeetcodeIndex.astro'
+import { problems } from '../../../leetcode'
+import { langParams } from '../../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+const n = Object.keys(problems).length
+const title = { en: 'LeetCode Visual Notes', zh: 'LeetCode 視覺化筆記' }[lang]
+const description = {
+  en: `${n} LeetCode problems with interactive step-by-step walkthroughs of the Python solution, grouped by data structure, each with flashcards.`,
+  zh: `${n} 題 LeetCode，每題都有逐步執行 Python 解法的互動解說，依資料結構分類，並附閃卡。`
+}[lang]
+---
+<Base lang={lang} path="/leetcode" title={title} description={description}>
+  <LeetcodeIndex lang={lang} />
+</Base>

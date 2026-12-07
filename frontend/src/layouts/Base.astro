@@ -1,0 +1,84 @@
+---
+// Every page renders through this layout: full HTML at build time, with its own
+// title, description, canonical URL, hreflang alternates and Open Graph / Twitter card.
+import '../styles/base.css'
+import '../styles/notes.css'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import { SITE } from '../site.js'
+import { href, HTML_LANG, OG_LOCALE } from '../utils/i18n'
+import { profile } from '../data/profile'
+
+interface Props {
+  lang: string
+  path: string // page path without the /zh prefix, e.g. '/leetcode/20'
+  title: string // page title (site name is appended)
+  description: string
+  og?: string // OG image slug under /og/, e.g. 'leetcode/20' (defaults to the page path)
+  bare?: boolean // no header/footer (interview deck)
+  noindex?: boolean
+}
+const { lang, path, title, description, og, bare = false, noindex = false } = Astro.props
+const fullTitle = title ? `${title} · ${profile.name}` : profile.name
+const url = (l: string) => SITE + href(path, l)
+const ogSlug = og ?? (path === '/' ? 'home' : path.slice(1))
+const ogImage = `${SITE}/og/${ogSlug}.png`
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: SITE + '/',
+  sameAs: [profile.github, profile.linkedin].filter(Boolean)
+}
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={url(lang)} />
+        <link rel="alternate" hreflang="en" href={url('en')} />
+        <link rel="alternate" hreflang="zh-Hant" href={url('zh')} />
+        <link rel="alternate" hreflang="x-default" href={url('en')} />
+      </>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={path === '/' ? 'profile' : 'article'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[lang === 'en' ? 'zh' : 'en']} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    {path === '/' ? <script type="application/ld+json" set:html={JSON.stringify(personLd)} /> : null}
+    <!-- Old links from the hash-routing era (#/leetcode/20) go to the real page. -->
+    <script is:inline>if (location.hash.indexOf('#/') === 0) location.replace(location.hash.slice(1))</script>
+  </head>
+  <body>
+    {bare ? <slot /> : (
+      <>
+        <SiteHeader lang={lang} />
+        <main><slot /></main>
+        <SiteFooter lang={lang} />
+      </>
+    )}
+  </body>
+</html>

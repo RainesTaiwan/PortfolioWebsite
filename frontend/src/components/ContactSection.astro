@@ -1,0 +1,63 @@
+---
+import { profile } from '../data/profile'
+import { UI } from '../utils/ui'
+import { t } from '../utils/i18n'
+const { lang } = Astro.props
+const u = (k) => t(UI[k], lang)
+---
+<section id="contact" class="section">
+  <div class="container contact">
+    <p class="section-label">{u('contactLabel')}</p>
+    <h2 class="section-title">{u('contactTitle')}</h2>
+    <p class="lead">{u('contactLead')}</p>
+    {profile.email && <a href={`mailto:${profile.email}`} class="cta">{profile.email}</a>}
+    <ul class="links">
+      {profile.github && <li><a href={profile.github} target="_blank" rel="noopener">GitHub</a></li>}
+      {profile.linkedin && <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
+      {profile.resumeUrl && <li><a href={profile.resumeUrl} download>{u('resumePdf')}</a></li>}
+    </ul>
+  </div>
+</section>
+<style>
+.contact {
+  text-align: center;
+}
+
+.contact .section-title {
+  margin-bottom: 16px;
+}
+
+.lead {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.cta {
+  display: inline-block;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color 0.15s;
+  word-break: break-all;
+}
+
+.cta:hover {
+  color: var(--accent);
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.links a:hover {
+  color: var(--text);
+}
+</style>

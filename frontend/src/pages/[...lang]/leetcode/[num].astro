@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro'
+import LeetcodeProblem from '../../../components/notes/LeetcodeProblem.astro'
+import { problems } from '../../../leetcode'
+import { t } from '../../../utils/i18n'
+export function getStaticPaths() {
+  return Object.keys(problems).flatMap((num) => [
+    { params: { lang: undefined, num }, props: { lang: 'en', num } },
+    { params: { lang: 'zh', num }, props: { lang: 'zh', num } }
+  ])
+}
+const { lang, num } = Astro.props
+const problem = problems[num]
+---
+<Base lang={lang} path={`/leetcode/${num}`} title={`LeetCode ${num}. ${problem.title}`} description={t(problem.lead, lang)}>
+  <LeetcodeProblem problem={problem} lang={lang} />
+</Base>

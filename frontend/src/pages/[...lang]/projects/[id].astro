@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro'
+import ProjectDetail from '../../../components/ProjectDetail.astro'
+import { projects } from '../../../data/profile'
+import { t } from '../../../utils/i18n'
+export function getStaticPaths() {
+  return projects.flatMap((p) => [
+    { params: { lang: undefined, id: p.id }, props: { lang: 'en', project: p } },
+    { params: { lang: 'zh', id: p.id }, props: { lang: 'zh', project: p } }
+  ])
+}
+const { lang, project } = Astro.props
+---
+<Base lang={lang} path={`/projects/${project.id}`} title={t(project.title, lang)} description={t(project.summary, lang)}>
+  <ProjectDetail project={project} lang={lang} />
+</Base>

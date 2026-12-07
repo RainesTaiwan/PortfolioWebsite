@@ -1,58 +1,38 @@
-# frontend
+# Portfolio + Road to an Offer
 
-## Project setup
+Static site built with **Astro** (SSG) and **Vue islands**, hosted on **Azure Static Web Apps**.
+
+## Why this architecture
+
+The site is mostly content: a portfolio, a learning map, LeetCode notes and a pitfalls log.
+Content like that should be HTML on arrival, not something JavaScript builds in the browser:
+
+| Need | How it is met |
+|---|---|
+| Link previews (LinkedIn, Slack, LINE) | Every page is pre-rendered with its own `<title>`, description, `og:*` tags and a 1200×630 `og:image` generated at build time (`src/pages/og/[...slug].png.ts`, satori + resvg). |
+| Search engines / no-JS readers | All text is in the static HTML. `sitemap-index.xml` lists every page with `hreflang` alternates. |
+| Interactivity where it matters | Only the step-by-step player, flashcards and interview deck ship JavaScript, as Vue islands (`client:visible` / `client:only`). Each problem page lazy-loads just its own step module. |
+| Two languages | English at `/…`, Traditional Chinese at `/zh/…` — both fully rendered, linked with `hreflang`. |
+| Clean URLs | `trailingSlash: "never"` in `staticwebapp.config.json`; real 404s via `404.html`; old `.html` / `#/` URLs redirect. |
+
+## Layout
+
 ```
-npm install
+content/              single source of the learning content (also the PKM AI demo corpus)
+src/pages/            routes; [...lang] renders each page for en and zh
+src/components/       static .astro components (zero JS)
+src/islands/          interactive Vue components
+src/leetcode/steps/   step generators that execute each algorithm
+src/site.js           public origin (change when the custom domain is live)
 ```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+## Commands
 
-### Compiles and minifies for production
 ```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
+npm ci
+npm run dev       # local dev server
+npm run build     # astro check (types) + static build to dist/
+npm run preview   # serve dist/
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
-
-App.vue
-功能：作為應用程序的主要組件，包含其他所有組件。
-主要職責：
-導入並組織其他組件
-提供全局樣式
-
-PageHeader.vue
-功能：顯示網站的頁面頭部，包括導航菜單。
-主要職責：
-顯示網站 logo
-提供導航菜單
-實現響應式設計，在移動設備上顯示漢堡菜單
-處理平滑滾動到指定部分
-
-MainContent.vue
-功能：顯示網站的主要內容，包括個人介紹、技能、項目和聯繫表單。
-主要職責：
-顯示個人資料圖片
-展示個人介紹、技能和項目
-提供聯繫表單
-處理表單提交
-
-SocialIcons.vue
-功能：顯示社交媒體圖標。
-主要職責：
-顯示社交媒體圖標
-提供社交媒體鏈接
-
-main.js
-功能：作為應用程序的入口點。
-主要職責：
-創建 Vue 應用實例
-添加全局樣式
+Requires Node ≥ 22.23. CI builds with GitHub Actions and uploads `dist/` to Azure Static Web Apps.

@@ -1,0 +1,47 @@
+---
+import StepPlayer from '../../islands/StepPlayer.vue'
+import FlashCards from '../../islands/FlashCards.vue'
+import { t, href } from '../../utils/i18n'
+import { md } from '../../utils/md'
+const { problem, lang } = Astro.props
+const UI = {
+  en: { back: 'LeetCode Visual Notes', notes: 'Key points', pitfalls: 'Pitfalls I hit', foot: 'Problem text is my own restatement; every step and value is computed live from the code.' },
+  zh: { back: 'LeetCode 視覺化筆記', notes: '重點整理', pitfalls: '踩過的坑', foot: '題目敘述為自行改寫；每一步的數值都由程式邏輯即時計算。' }
+}
+const ui = UI[lang]
+---
+<div class="page container">
+  <p class="crumbs"><a href={href('/leetcode', lang)}>← {ui.back}</a> · {problem.difficulty}</p>
+  <h1>{problem.num}. {problem.title}</h1>
+  <div class="tags">{problem.tags.map((tg) => <span class="chip">{tg}</span>)}</div>
+  <p class="lead-text">{t(problem.lead, lang)}</p>
+  <section class="panel mdx prob" lang="en">
+    <h2>Problem</h2>
+    <p class="hint">Restated in my own words — see the <a href={`https://leetcode.com/problems/${problem.slug}/`} rel="noopener" target="_blank">original problem on LeetCode</a> for the official text.</p>
+    <div set:html={md(problem.problem)} />
+  </section>
+  {problem.hasSteps && (
+    <StepPlayer
+      client:visible
+      num={problem.num}
+      presets={problem.presets}
+      code={problem.code}
+      file={problem.file}
+      cx={problem.cx}
+      inputLabel={problem.inputLabel}
+      lang={lang}
+    />
+  )}
+  <FlashCards client:visible num={problem.num} title={problem.title} fc={problem.flashcards} />
+  <section class="panel mdx notes">
+    <h2>{ui.notes}</h2>
+    <div set:html={md(t(problem.notes, lang))} />
+  </section>
+  <p class="hint foot"><a href={href('/pitfalls', lang)}>{ui.pitfalls}</a> · {ui.foot}</p>
+</div>
+<style>
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.prob, .notes { margin-top: 20px; }
+.prob a, .foot a { color: var(--accent); }
+.foot { margin-top: 20px; }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro'
+import JourneyPage from '../../components/notes/JourneyPage.astro'
+import j from '../../../content/journey.json'
+import { langParams } from '../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+const done = j.days.filter((d) => d.day <= j.doneUntil).length
+const title = { en: 'Road to an Offer', zh: '求職之路' }[lang]
+const description = {
+  en: `Goal: get an offer. An 84-day public learning map, ${done}/${j.days.length} days done: Python & LeetCode, GCP and a cloud AI project, system design and interview prep. Updated until I get an offer.`,
+  zh: `目標：拿到 offer。84 天公開學習地圖，已完成 ${done}/${j.days.length} 天：Python 與 LeetCode、GCP 與雲端 AI 專案、系統設計與面試準備。持續更新到拿到 offer。`
+}[lang]
+---
+<Base lang={lang} path="/journey" title={title} description={description}>
+  <JourneyPage lang={lang} />
+</Base>

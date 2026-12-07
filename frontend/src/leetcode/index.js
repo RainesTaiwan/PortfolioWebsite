@@ -1,18 +1,15 @@
-// Registry: content (frontend/content/leetcode/*.json) + step modules (./steps/*.js).
-const contentCtx = require.context('../../content/leetcode', false, /\.json$/)
-const stepsCtx = require.context('./steps', false, /^\.\/\d+\.js$/)
+// Registry: content (frontend/content/leetcode/*.json). Step modules (./steps/<num>.js) are loaded by the StepPlayer island.
+const contentFiles = import.meta.glob('../../content/leetcode/*.json', { eager: true, import: 'default' })
+const stepFiles = import.meta.glob('./steps/[0-9]*.js')
 
 export const problems = {}
-contentCtx.keys().forEach((k) => {
-  const data = contentCtx(k)
-  const num = data.num
-  const stepsKey = `./${num}.js`
-  problems[num] = {
+for (const data of Object.values(contentFiles)) {
+  problems[data.num] = {
     ...data,
     code: data.flashcards.cloze.replace(/\[\[c\d+::(.*?)(?:::(.*?))?\]\]/g, '$1').split('\n'),
-    steps: stepsCtx.keys().includes(stepsKey) ? stepsCtx(stepsKey) : null
+    hasSteps: `./steps/${data.num}.js` in stepFiles
   }
-})
+}
 
 // Every problem studied so far, grouped by data structure (ones without content show as "coming soon").
 export const groups = [

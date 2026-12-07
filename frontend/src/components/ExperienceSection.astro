@@ -1,0 +1,95 @@
+---
+import { experience } from '../data/profile'
+import { UI } from '../utils/ui'
+import { t } from '../utils/i18n'
+const { lang } = Astro.props
+---
+<section id="experience" class="section">
+  <div class="container">
+    <p class="section-label">{t(UI.expLabel, lang)}</p>
+    <h2 class="section-title">{t(UI.expTitle, lang)}</h2>
+    <ol class="timeline">
+      {experience.map((job) => (
+        <li class="item">
+          <div class="period">{t(job.period, lang)}</div>
+          <div class="content">
+            <h3>{t(job.role, lang)} <span class="at">· {t(job.company, lang)}</span></h3>
+            <ul class="highlights">{job.highlights.map((h) => <li>{t(h, lang)}</li>)}</ul>
+            <ul class="tags">{job.tech.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+.timeline {
+  list-style: none;
+  position: relative;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  padding-bottom: 40px;
+}
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+.content {
+  position: relative;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+.content::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.at {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.highlights {
+  padding-left: 18px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.highlights li {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+  .item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+</style>

@@ -1,31 +1,28 @@
-import { reactive } from 'vue'
+// Two locales: English at /…, Traditional Chinese at /zh/….
+export const LANGS = ['en', 'zh']
+export const HTML_LANG = { en: 'en', zh: 'zh-Hant' }
+export const OG_LOCALE = { en: 'en_US', zh: 'zh_TW' }
 
-// English is the default; the choice is remembered in this browser only.
-function initial() {
-  try {
-    const saved = localStorage.getItem('lang')
-    if (saved === 'en' || saved === 'zh') return saved
-  } catch (e) {
-    /* storage unavailable */
-  }
-  return 'en'
-}
-
-export const i18n = reactive({ lang: initial() })
-
-export function setLang(lang) {
-  i18n.lang = lang
-  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'
-  try {
-    localStorage.setItem('lang', lang)
-  } catch (e) {
-    /* storage unavailable */
-  }
-}
-
-// t({ en, zh }) → text in the current language (falls back to English)
-export function t(obj) {
+// t({ en, zh }, lang) → text in that language (falls back to English); plain strings pass through.
+export function t(obj, lang = 'en') {
   if (obj == null) return ''
   if (typeof obj === 'string') return obj
-  return obj[i18n.lang] ?? obj.en ?? ''
+  return obj[lang] ?? obj.en ?? ''
 }
+
+// Internal link for a locale: href('/leetcode/20', 'zh') → '/zh/leetcode/20'
+export function href(path, lang = 'en') {
+  if (lang === 'en') return path
+  if (path === '/') return '/zh'
+  if (path.startsWith('/#')) return '/zh' + path.slice(1)
+  return '/zh' + path
+}
+
+// The same page in the other language, from the current pathname.
+export function switchHref(pathname, to) {
+  const bare = pathname.replace(/^\/zh(?=\/|$)/, '') || '/'
+  return href(bare, to)
+}
+
+// getStaticPaths helper for src/pages/[...lang]/…: en has no prefix (lang undefined), zh is /zh
+export const langParams = () => [{ params: { lang: undefined }, props: { lang: 'en' } }, { params: { lang: 'zh' }, props: { lang: 'zh' } }]

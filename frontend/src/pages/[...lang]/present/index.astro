@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro'
+import PresentationMode from '../../../islands/PresentationMode.vue'
+import { langParams } from '../../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+---
+<Base lang={lang} path="/present" title="Interview mode" description="Slides for interviews." og="home" bare noindex>
+  <PresentationMode client:only="vue" lang={lang} />
+</Base>

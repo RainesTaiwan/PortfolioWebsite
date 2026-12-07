@@ -1,0 +1,49 @@
+---
+import { skills } from '../data/profile'
+import { UI } from '../utils/ui'
+import { t } from '../utils/i18n'
+const { lang } = Astro.props
+---
+<section id="skills" class="section">
+  <div class="container">
+    <p class="section-label">{t(UI.skillsLabel, lang)}</p>
+    <h2 class="section-title">{t(UI.skillsTitle, lang)}</h2>
+    <div class="groups">
+      {skills.map((group) => (
+        <div class="group">
+          <h3>{t(group.group, lang)}</h3>
+          <ul class="chips">{group.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+.group h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+</style>

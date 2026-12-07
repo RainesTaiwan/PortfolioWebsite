@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro'
+import PitfallsPage from '../../components/notes/PitfallsPage.astro'
+import pit from '../../../content/pitfalls.json'
+import { langParams } from '../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+const title = { en: 'Pitfalls I hit', zh: '踩過的坑' }[lang]
+const description = {
+  en: `${pit.items.length} real mistakes from studying for an offer (Python, Git, CI/CD, GCP, IAM): what I saw, the actual cause, and the fix.`,
+  zh: `準備求職過程中實際遇到的 ${pit.items.length} 個錯誤（Python、Git、CI/CD、GCP、IAM）：看到的現象、真正的原因與修法。`
+}[lang]
+---
+<Base lang={lang} path="/pitfalls" title={title} description={description}>
+  <PitfallsPage lang={lang} />
+</Base>

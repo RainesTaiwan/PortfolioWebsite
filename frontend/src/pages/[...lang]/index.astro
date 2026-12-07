@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro'
+import HeroSection from '../../components/HeroSection.astro'
+import JourneySection from '../../components/notes/JourneySection.astro'
+import ExperienceSection from '../../components/ExperienceSection.astro'
+import ProjectsSection from '../../components/ProjectsSection.astro'
+import SkillsSection from '../../components/SkillsSection.astro'
+import ContactSection from '../../components/ContactSection.astro'
+import { langParams } from '../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+const description = {
+  en: 'Raines, a software engineer in Taiwan. Road to an Offer: an 84-day public learning log with interactive LeetCode walkthroughs, flashcards, a cloud AI project on GCP, and every pitfall along the way.',
+  zh: 'Raines，台灣的軟體工程師。求職之路：84 天公開學習紀錄，包含 LeetCode 互動解說與閃卡、GCP 雲端 AI 專案，以及一路上踩過的坑。'
+}[lang]
+---
+<Base lang={lang} path="/" title="" description={description}>
+  <HeroSection lang={lang} />
+  <JourneySection lang={lang} />
+  <ExperienceSection lang={lang} />
+  <ProjectsSection lang={lang} />
+  <SkillsSection lang={lang} />
+  <ContactSection lang={lang} />
+</Base>

@@ -1,0 +1,31 @@
+---
+import { profile } from '../data/profile'
+import { UI } from '../utils/ui'
+import { t } from '../utils/i18n'
+const { lang } = Astro.props
+const year = new Date().getFullYear()
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© {year} {profile.name}</span>
+    <a href="#">{t(UI.backToTop, lang)}</a>
+  </div>
+</footer>
+<style>
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer a:hover {
+  color: var(--text);
+}
+</style>
