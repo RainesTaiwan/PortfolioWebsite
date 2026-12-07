@@ -47,33 +47,10 @@ export const skills = [
 ]
 
 // 每個專案會有一頁案例說明 (#/projects/<id>) 和簡報 (#/present/<id>)。
-// image 放 frontend/public/ 底下的路徑，例如 '/projects/a-architecture.png'
-const placeholderProject = (id, letter) => ({
-  id,
-  title: `Project ${letter}`,
-  summary: 'One line describing what the system does and who uses it.',
-  role: 'Your role (e.g. Backend lead)',
-  period: '2024',
-  tech: ['Tech', 'Tech', 'Tech'],
-  links: { demo: '', repo: '' },
-  image: '',
-  problem: 'What problem did this project solve? Who had the problem and why did it matter?',
-  approach: 'How did you design the solution? Describe the architecture and the key decisions you made.',
-  challenges: [
-    'A hard technical problem and how you solved it.',
-    'A trade-off you made and why.'
-  ],
-  results: [
-    'A measurable outcome (e.g. reduced processing time by 40%).',
-    'Another outcome or impact.'
-  ]
-})
-
-export const projects = [
-  placeholderProject('project-a', 'A'),
-  placeholderProject('project-b', 'B'),
-  placeholderProject('project-c', 'C')
-]
+// 目前沒有放專案；之後一個一個加。欄位格式：
+// { id, title, summary, role, period, tech: [], links: { demo, repo }, image,
+//   problem, approach, challenges: [], results: [] }
+export const projects = []
 
 // 專案區額外的卡片：直接連到外部頁面（不產生案例頁，也不進簡報）。
 export const projectLinks = [
