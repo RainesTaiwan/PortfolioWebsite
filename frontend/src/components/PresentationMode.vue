@@ -1,19 +1,19 @@
 <template>
   <div class="deck" @click="onClick">
     <div class="toolbar" @click.stop>
-      <a :href="exitHref" class="tool">✕ Exit</a>
+      <a :href="exitHref" class="tool">{{ $u('exit') }}</a>
       <span class="count">{{ index + 1 }} / {{ slides.length }}</span>
-      <button class="tool" type="button" @click="toggleFullscreen">⛶ Fullscreen</button>
+      <button class="tool" type="button" @click="toggleFullscreen">{{ $u('fullscreen') }}</button>
     </div>
 
     <div v-if="slide" :key="index" class="slide">
-      <p class="eyebrow">{{ slide.eyebrow }}</p>
-      <h1>{{ slide.title }}</h1>
+      <p class="eyebrow">{{ $t(slide.eyebrow) }}</p>
+      <h1>{{ $t(slide.title) }}</h1>
       <div class="slide-body" :class="{ split: slide.image }">
         <div>
-          <p v-if="slide.body" class="body">{{ slide.body }}</p>
+          <p v-if="slide.body" class="body">{{ $t(slide.body) }}</p>
           <ul v-if="slide.list" class="list">
-            <li v-for="(item, i) in slide.list" :key="i">{{ item }}</li>
+            <li v-for="(item, i) in slide.list" :key="i">{{ $t(item) }}</li>
           </ul>
           <ul v-if="slide.tags" class="tags">
             <li v-for="(t, i) in slide.tags" :key="i">{{ t }}</li>
@@ -22,10 +22,10 @@
         <img v-if="slide.image" :src="slide.image" alt="" class="image" />
       </div>
     </div>
-    <p v-else class="empty">Nothing to present.</p>
+    <p v-else class="empty">{{ $u('nothing') }}</p>
 
     <div class="progress"><span :style="{ width: progress }"></span></div>
-    <p class="hint">← → to navigate · Esc to exit</p>
+    <p class="hint">{{ $u('deckHint') }}</p>
   </div>
 </template>
 

@@ -2,20 +2,20 @@
   <section id="top" class="hero">
     <div class="container">
       <p class="eyebrow">
-        {{ profile.title }}<template v-if="profile.location"> · {{ profile.location }}</template>
+        {{ $t(profile.title) }}<template v-if="profile.location"> · {{ $t(profile.location) }}</template>
       </p>
       <h1 class="headline">
-        Hi, I'm {{ profile.name }}.<br />
-        <span class="accent">{{ profile.tagline }}</span>
+        {{ $u('hi') }} {{ profile.name }}{{ $u('hiEnd') }}<br />
+        <span class="accent">{{ $t(profile.tagline) }}</span>
       </h1>
-      <p class="lead">{{ profile.summary }}</p>
+      <p class="lead">{{ $t(profile.summary) }}</p>
       <div class="actions no-print">
-        <a href="#/journey" class="btn btn-primary">Road to an Offer</a>
-        <a href="#projects" class="btn btn-ghost">View projects</a>
+        <a href="#/journey" class="btn btn-primary">{{ $u('navJourney') }}</a>
+        <a href="#projects" class="btn btn-ghost">{{ $u('viewProjects') }}</a>
         <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost" download>
-          Download résumé
+          {{ $u('downloadResume') }}
         </a>
-        <a href="#/present" class="btn btn-ghost">▶ Interview mode</a>
+        <a href="#/present" class="btn btn-ghost">{{ $u('interviewMode') }}</a>
       </div>
     </div>
   </section>

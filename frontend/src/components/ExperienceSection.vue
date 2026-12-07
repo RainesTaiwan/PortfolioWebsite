@@ -1,15 +1,15 @@
 <template>
   <section id="experience" class="section">
     <div class="container">
-      <p class="section-label">Experience</p>
-      <h2 class="section-title">Where I've worked</h2>
+      <p class="section-label">{{ $u('expLabel') }}</p>
+      <h2 class="section-title">{{ $u('expTitle') }}</h2>
       <ol class="timeline">
         <li v-for="(job, i) in experience" :key="i" class="item">
-          <div class="period">{{ job.period }}</div>
+          <div class="period">{{ $t(job.period) }}</div>
           <div class="content">
-            <h3>{{ job.role }} <span class="at">· {{ job.company }}</span></h3>
+            <h3>{{ $t(job.role) }} <span class="at">· {{ $t(job.company) }}</span></h3>
             <ul class="highlights">
-              <li v-for="(h, j) in job.highlights" :key="j">{{ h }}</li>
+              <li v-for="(h, j) in job.highlights" :key="j">{{ $t(h) }}</li>
             </ul>
             <ul class="tags">
               <li v-for="(t, k) in job.tech" :key="k">{{ t }}</li>

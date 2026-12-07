@@ -2,58 +2,58 @@
   <article class="detail">
     <div class="container narrow">
       <div class="topbar no-print">
-        <a href="#projects" class="back">← All projects</a>
-        <a :href="`#/present/${project.id}`" class="btn btn-ghost btn-sm">▶ Present</a>
+        <a href="#projects" class="back">{{ $u('allProjects') }}</a>
+        <a :href="`#/present/${project.id}`" class="btn btn-ghost btn-sm">{{ $u('present') }}</a>
       </div>
 
       <header class="intro">
-        <p class="section-label">Case study</p>
-        <h1>{{ project.title }}</h1>
-        <p class="summary">{{ project.summary }}</p>
+        <p class="section-label">{{ $u('caseStudy') }}</p>
+        <h1>{{ $t(project.title) }}</h1>
+        <p class="summary">{{ $t(project.summary) }}</p>
         <dl class="facts">
-          <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
-          <div><dt>Period</dt><dd>{{ project.period }}</dd></div>
+          <div><dt>{{ $u('role') }}</dt><dd>{{ $t(project.role) }}</dd></div>
+          <div><dt>{{ $u('period') }}</dt><dd>{{ $t(project.period) }}</dd></div>
           <div>
-            <dt>Stack</dt>
+            <dt>{{ $u('stack') }}</dt>
             <dd>
               <ul class="tags"><li v-for="(t, i) in project.tech" :key="i">{{ t }}</li></ul>
             </dd>
           </div>
         </dl>
         <div v-if="project.links.demo || project.links.repo" class="links no-print">
-          <a v-if="project.links.demo" :href="project.links.demo" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo</a>
-          <a v-if="project.links.repo" :href="project.links.repo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source code</a>
+          <a v-if="project.links.demo" :href="project.links.demo" target="_blank" rel="noopener" class="btn btn-primary btn-sm">{{ $u('liveDemo') }}</a>
+          <a v-if="project.links.repo" :href="project.links.repo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">{{ $u('sourceCode') }}</a>
         </div>
       </header>
 
       <figure v-if="project.image" class="figure">
-        <img :src="project.image" :alt="`${project.title} architecture`" />
+        <img :src="project.image" :alt="`${$t(project.title)} architecture`" />
       </figure>
 
       <section class="block">
-        <h2>Problem</h2>
-        <p>{{ project.problem }}</p>
+        <h2>{{ $u('problem') }}</h2>
+        <p>{{ $t(project.problem) }}</p>
       </section>
 
       <section class="block">
-        <h2>Approach</h2>
-        <p>{{ project.approach }}</p>
+        <h2>{{ $u('approach') }}</h2>
+        <p>{{ $t(project.approach) }}</p>
       </section>
 
       <section class="block">
-        <h2>Challenges</h2>
-        <ul><li v-for="(c, i) in project.challenges" :key="i">{{ c }}</li></ul>
+        <h2>{{ $u('challenges') }}</h2>
+        <ul><li v-for="(c, i) in project.challenges" :key="i">{{ $t(c) }}</li></ul>
       </section>
 
       <section class="block">
-        <h2>Results</h2>
-        <ul class="results"><li v-for="(r, i) in project.results" :key="i">{{ r }}</li></ul>
+        <h2>{{ $u('results') }}</h2>
+        <ul class="results"><li v-for="(r, i) in project.results" :key="i">{{ $t(r) }}</li></ul>
       </section>
 
       <nav class="pager no-print">
-        <a v-if="prev" :href="`#/projects/${prev.id}`">← {{ prev.title }}</a>
+        <a v-if="prev" :href="`#/projects/${prev.id}`">← {{ $t(prev.title) }}</a>
         <span v-else></span>
-        <a v-if="next" :href="`#/projects/${next.id}`">{{ next.title }} →</a>
+        <a v-if="next" :href="`#/projects/${next.id}`">{{ $t(next.title) }} →</a>
       </nav>
     </div>
   </article>

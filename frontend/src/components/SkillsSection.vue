@@ -1,11 +1,11 @@
 <template>
   <section id="skills" class="section">
     <div class="container">
-      <p class="section-label">Skills</p>
-      <h2 class="section-title">What I work with</h2>
+      <p class="section-label">{{ $u('skillsLabel') }}</p>
+      <h2 class="section-title">{{ $u('skillsTitle') }}</h2>
       <div class="groups">
         <div v-for="group in skills" :key="group.group" class="group">
-          <h3>{{ group.group }}</h3>
+          <h3>{{ $t(group.group) }}</h3>
           <ul class="chips">
             <li v-for="(item, i) in group.items" :key="i">{{ item }}</li>
           </ul>

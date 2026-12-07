@@ -1,13 +1,14 @@
 // 網站上所有內容都在這個檔案，改這裡就好，不用動元件。
 // 留空字串 '' 的欄位會自動隱藏。
+// 文字欄位可以寫字串（兩種語言都顯示同一段），或寫 { en: '…', zh: '…' } 讓右上角 EN／中 切換。
 
 export const profile = {
   name: 'Raines',
-  title: 'Software Engineer',
+  title: { en: 'Software Engineer', zh: '軟體工程師' },
   tagline: 'A short line about what you build.',
   summary:
     'Two or three sentences about your background, what you specialise in, and what kind of role you are looking for.',
-  location: 'Taiwan',
+  location: { en: 'Taiwan', zh: '台灣' },
   email: 'raines.taiwan@gmail.com',
   github: 'https://github.com/RainesTaiwan',
   linkedin: 'https://www.linkedin.com/in/raines-chen-b65212264/',
@@ -56,13 +57,16 @@ export const projects = []
 export const projectLinks = [
   {
     id: 'road-to-an-offer',
-    title: 'Road to an Offer — Learning Map',
-    summary: 'Goal: get an offer. An 84-day public learning log — Python & LeetCode with interactive visual notes and flashcards, GCP and a cloud AI project, system design and interview prep — plus every pitfall hit along the way.',
-    role: 'Learning log',
+    title: { en: 'Road to an Offer — Learning Map', zh: '求職之路：學習地圖' },
+    summary: {
+      en: 'Goal: get an offer. An 84-day public learning log — Python & LeetCode with interactive visual notes and flashcards, GCP and a cloud AI project, system design and interview prep — plus every pitfall hit along the way.',
+      zh: '目標：拿到 offer。84 天公開學習紀錄：Python 與 LeetCode（互動視覺化筆記和閃卡）、GCP 與雲端 AI 專案、系統設計與面試準備，以及一路上踩過的每個坑。'
+    },
+    role: { en: 'Learning log', zh: '學習紀錄' },
     period: '2026–2027',
     tech: ['Python', 'LeetCode', 'GCP', 'RAG'],
     image: '',
     href: '#/journey',
-    cta: 'Open the learning map →'
+    cta: { en: 'Open the learning map →', zh: '打開學習地圖 →' }
   }
 ]

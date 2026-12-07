@@ -3,15 +3,15 @@
     <div class="container header-inner">
       <a href="#/" class="brand">{{ profile.name }}</a>
       <nav class="nav">
-        <a href="#/journey">Road to an Offer</a>
-        <a href="#/leetcode" class="hide-sm">LeetCode</a>
-        <a href="#experience" class="hide-sm">Experience</a>
-        <a href="#projects" class="hide-sm">Projects</a>
-        <a href="#skills" class="hide-sm">Skills</a>
-        <a href="#contact" class="hide-sm">Contact</a>
+        <a href="#/journey">{{ $u('navJourney') }}</a>
+        <a href="#/leetcode" class="hide-sm">{{ $u('navLeetcode') }}</a>
+        <a href="#experience" class="hide-sm">{{ $u('navExperience') }}</a>
+        <a href="#projects" class="hide-sm">{{ $u('navProjects') }}</a>
+        <a href="#skills" class="hide-sm">{{ $u('navSkills') }}</a>
+        <a href="#contact" class="hide-sm">{{ $u('navContact') }}</a>
         <LangToggle />
         <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost btn-sm hide-sm" download>
-          Résumé
+          {{ $u('resume') }}
         </a>
       </nav>
     </div>

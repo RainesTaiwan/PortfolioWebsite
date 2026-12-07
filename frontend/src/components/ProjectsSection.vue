@@ -1,8 +1,8 @@
 <template>
   <section id="projects" class="section">
     <div class="container">
-      <p class="section-label">Projects</p>
-      <h2 class="section-title">Selected projects</h2>
+      <p class="section-label">{{ $u('projLabel') }}</p>
+      <h2 class="section-title">{{ $u('projTitle') }}</h2>
       <div class="grid">
         <a
           v-for="project in cards"
@@ -11,16 +11,16 @@
           class="card"
         >
           <div class="thumb">
-            <img v-if="project.image" :src="project.image" :alt="project.title" />
+            <img v-if="project.image" :src="project.image" :alt="$t(project.title)" />
           </div>
           <div class="card-body">
-            <div class="meta">{{ project.role }} · {{ project.period }}</div>
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.summary }}</p>
+            <div class="meta">{{ $t(project.role) }} · {{ $t(project.period) }}</div>
+            <h3>{{ $t(project.title) }}</h3>
+            <p>{{ $t(project.summary) }}</p>
             <ul class="tags">
               <li v-for="(t, i) in project.tech" :key="i">{{ t }}</li>
             </ul>
-            <span class="more">{{ project.cta || 'Read case study →' }}</span>
+            <span class="more">{{ project.cta ? $t(project.cta) : $u('readCase') }}</span>
           </div>
         </a>
       </div>

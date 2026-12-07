@@ -38,6 +38,7 @@ import LeetcodeProblem from './components/notes/LeetcodeProblem.vue'
 import PitfallsPage from './components/notes/PitfallsPage.vue'
 import { problems } from './leetcode'
 import { profile, projects } from './data/profile'
+import { t } from './utils/i18n'
 
 // Routes live in the hash so the site works on static hosting without rewrites:
 //   #/projects/<id>  case study page
@@ -115,7 +116,7 @@ export default {
     },
     updateTitle() {
       let page = ''
-      if (this.route.name === 'project' && this.currentProject) page = this.currentProject.title
+      if (this.route.name === 'project' && this.currentProject) page = t(this.currentProject.title)
       else if (this.currentProblem) page = `LeetCode ${this.currentProblem.num}. ${this.currentProblem.title}`
       else if (TITLES[this.route.name]) page = TITLES[this.route.name]
       document.title = page ? `${page} · ${profile.name}` : profile.name

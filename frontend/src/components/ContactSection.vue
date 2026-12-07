@@ -1,14 +1,14 @@
 <template>
   <section id="contact" class="section">
     <div class="container contact">
-      <p class="section-label">Contact</p>
-      <h2 class="section-title">Let's talk.</h2>
-      <p class="lead">Open to new opportunities — feel free to reach out.</p>
+      <p class="section-label">{{ $u('contactLabel') }}</p>
+      <h2 class="section-title">{{ $u('contactTitle') }}</h2>
+      <p class="lead">{{ $u('contactLead') }}</p>
       <a v-if="profile.email" :href="`mailto:${profile.email}`" class="cta">{{ profile.email }}</a>
       <ul class="links">
         <li v-if="profile.github"><a :href="profile.github" target="_blank" rel="noopener">GitHub</a></li>
         <li v-if="profile.linkedin"><a :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li v-if="profile.resumeUrl"><a :href="profile.resumeUrl" download>Résumé (PDF)</a></li>
+        <li v-if="profile.resumeUrl"><a :href="profile.resumeUrl" download>{{ $u('resumePdf') }}</a></li>
       </ul>
     </div>
   </section>

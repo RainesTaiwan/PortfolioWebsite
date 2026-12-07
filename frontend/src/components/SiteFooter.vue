@@ -2,7 +2,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>© {{ year }} {{ name }}</span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">{{ $u('backToTop') }}</a>
     </div>
   </footer>
 </template>
