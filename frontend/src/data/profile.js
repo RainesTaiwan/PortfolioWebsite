@@ -3,8 +3,10 @@
 // 文字欄位可以寫字串（兩種語言都顯示同一段），或寫 { en: '…', zh: '…' } 讓右上角 EN／中 切換。
 
 export const profile = {
-  name: 'Raines',
-  title: { en: 'Software Engineer', zh: '軟體工程師' },
+  name: 'Raines Chen',
+  // 職稱與核心技術：會出現在每一頁的 <title>、預覽卡片和首頁
+  title: { en: 'Backend & Cloud AI Engineer', zh: '後端與雲端 AI 工程師' },
+  stack: ['Java', 'Python', 'GCP'],
   tagline: 'A short line about what you build.',
   summary:
     'Two or three sentences about your background, what you specialise in, and what kind of role you are looking for.',

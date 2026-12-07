@@ -6,7 +6,7 @@ import '../styles/notes.css'
 import SiteHeader from '../components/SiteHeader.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { SITE } from '../site.js'
-import { href, HTML_LANG, OG_LOCALE } from '../utils/i18n'
+import { t, href, HTML_LANG, OG_LOCALE } from '../utils/i18n'
 import { profile } from '../data/profile'
 
 interface Props {
@@ -19,7 +19,9 @@ interface Props {
   noindex?: boolean
 }
 const { lang, path, title, description, og, bare = false, noindex = false } = Astro.props
-const fullTitle = title ? `${title} · ${profile.name}` : profile.name
+// Every tab says who this is and what they do: 'Page · Name — Role' (home adds the core stack).
+const role = t(profile.title, lang)
+const fullTitle = title ? `${title} · ${profile.name} — ${role}` : `${profile.name} — ${role} · ${profile.stack.join(' · ')}`
 const url = (l: string) => SITE + href(path, l)
 const ogSlug = og ?? (path === '/' ? 'home' : path.slice(1))
 const ogImage = `${SITE}/og/${ogSlug}.png`
@@ -27,6 +29,8 @@ const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
+  jobTitle: t(profile.title, 'en'),
+  knowsAbout: profile.stack,
   url: SITE + '/',
   sameAs: [profile.github, profile.linkedin].filter(Boolean)
 }

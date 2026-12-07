@@ -23,7 +23,7 @@ const done = j.days.filter((d) => d.day <= j.doneUntil).length
 
 function cards(): Record<string, Card> {
   const c: Record<string, Card> = {
-    home: { kicker: 'Software Engineer · Taiwan', title: `Hi, I'm ${profile.name}.`, sub: 'Road to an Offer — an 84-day learning log in public: LeetCode, GCP, a cloud AI project.' },
+    home: { kicker: `${profile.title.en} · ${profile.stack.join(' · ')}`, title: `Hi, I'm ${profile.name}.`, sub: 'Road to an Offer — an 84-day learning log in public: LeetCode, GCP, a cloud AI project.' },
     journey: { kicker: 'Road to an Offer', title: 'Goal: get an offer', sub: `${done} / ${j.days.length} days done · Updated until I get an offer` },
     leetcode: { kicker: 'LeetCode Visual Notes', title: `${Object.keys(problems).length} problems, step by step`, sub: 'Interactive walkthroughs of each Python solution, grouped by data structure.' },
     pitfalls: { kicker: 'Road to an Offer', title: 'Pitfalls I hit', sub: `${pit.items.length} real mistakes: what I saw, the cause, and the fix.` }
