@@ -21,24 +21,28 @@
  },
  "cards": [
   {
-   "q": "Why do chunks overlap, and what breaks if overlap >= size?",
-   "a": "Overlap keeps context when a sentence is cut at a chunk boundary. If overlap >= size the start index never moves forward, so the loop never ends."
+   "q": "In RAG (answering from your own notes), what is \"retrieval\"?",
+   "a": "Finding the few note chunks most related to the question, so the AI answers from them instead of from memory."
   },
   {
-   "q": "Which embedding task types go with notes and with the question?",
-   "a": "`RETRIEVAL_DOCUMENT` for the stored chunks, `RETRIEVAL_QUERY` for the user question."
+   "q": "What is an embedding?",
+   "a": "A list of numbers (here 768) that represents the meaning of a text. Texts with similar meaning get similar lists, so meaning can be compared with math."
   },
   {
-   "q": "What does cosine similarity measure, and why not raw distance?",
-   "a": "The angle between two vectors (direction), from -1 to 1. It ignores vector length, so texts with the same meaning score high even if their embeddings differ in magnitude."
+   "q": "When splitting notes into chunks, why let neighbouring chunks overlap? What breaks if overlap >= chunk size?",
+   "a": "Overlap keeps context when a sentence is cut at a boundary. If overlap >= size, the next chunk never starts further along, so the loop never ends."
   },
   {
-   "q": "The embedding call returned 404. What was the cause and the fix?",
-   "a": "The model was not served in the `global` location. Probing regions showed it works in `asia-east1`; pin that region."
+   "q": "Gemini embeddings take a task type. Which one for stored notes, and which for the question?",
+   "a": "`RETRIEVAL_DOCUMENT` for the notes, `RETRIEVAL_QUERY` for the question."
   },
   {
-   "q": "Why was the retry-on-error fallback dangerous?",
-   "a": "Retrying on every error hid the real 404. Retry only on errors that the retry can fix (here 400 for request shape)."
+   "q": "What does cosine similarity between two embeddings measure?",
+   "a": "How closely the two vectors point in the same direction (from -1 to 1). Higher means closer meaning; vector length is ignored."
+  },
+  {
+   "q": "The embedding API returned 404. What was the cause and the fix?",
+   "a": "The model was not available in the `global` location. It works in `asia-east1`, so pin that region."
   }
  ]
 }

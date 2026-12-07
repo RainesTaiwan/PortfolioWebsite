@@ -21,28 +21,32 @@
  },
  "cards": [
   {
-   "q": "Why does BM25 weight \"E1024\" more than a common word?",
-   "a": "IDF: a term that appears in few documents distinguishes them well, so it gets a higher weight."
+   "q": "What are the two kinds of search in \"hybrid search\"?",
+   "a": "Keyword search (finds chunks that share the exact words) and vector search (finds chunks with similar meaning via embeddings). Hybrid runs both and merges the results."
   },
   {
-   "q": "Why did keyword search miss \"FIFO means goods received first ship first\" for \"how should food shipments be ordered?\"",
-   "a": "The question and the sentence share almost no terms — same meaning, different words. BM25 only matches shared terms."
+   "q": "What is BM25?",
+   "a": "The standard scoring formula for keyword search. A chunk scores higher when it contains the question's words, especially rare ones; very long chunks are scored down. No shared word means score 0."
   },
   {
-   "q": "Why does RRF use ranks instead of adding BM25 and cosine scores?",
-   "a": "The scores are on different scales (BM25 unbounded, cosine -1…1); adding them lets BM25 dominate. Ranks put both lists on equal footing."
+   "q": "In keyword search (BM25), why does a rare word like the error code \"E1024\" count more than a common word?",
+   "a": "A word that appears in only a few chunks tells them apart well, so it gets more weight."
   },
   {
-   "q": "Compute RRF (k=60): doc A is #1 in keyword and #3 in vector; doc B is only #1 in vector. Which wins?",
-   "a": "A: 1/61 + 1/63 ≈ 0.0323 vs B: 1/61 ≈ 0.0164. Appearing in both lists adds two shares."
+   "q": "Question: \"how should food shipments be ordered?\" Keyword search missed the answer \"goods received first ship first\". Why?",
+   "a": "Same meaning, different words. Keyword search only matches shared words; vector search found it."
   },
   {
-   "q": "Why does vector search return unrelated chunks while BM25 returns nothing?",
-   "a": "Every chunk has a cosine similarity, so vectors always produce a ranking; BM25 gives 0 when no term is shared and those are filtered out. Add a similarity threshold to vectors."
+   "q": "What is RRF (Reciprocal Rank Fusion)?",
+   "a": "A way to merge two ranked lists: each chunk gets 1/(60 + its rank) from every list it is in, and the totals are sorted. It uses ranks, not raw scores, because the two searches score on different scales."
   },
   {
-   "q": "Hybrid recalled the right chunks but ordered them poorly. What fixes ordering?",
-   "a": "Reranking: score each (question, candidate) pair with a finer model and reorder the merged top-k."
+   "q": "Using RRF (1/(60+rank) per list): chunk A is #1 in keyword and #3 in vector; chunk B is #1 in vector only. Which ranks higher?",
+   "a": "A: 1/61 + 1/63 ≈ 0.0323 vs B: 1/61 ≈ 0.0164. A chunk found by both searches gets two shares."
+  },
+  {
+   "q": "Why does vector search always return results, even unrelated ones?",
+   "a": "Every chunk has some similarity to the question, so all of them get ranked. Keyword search gives 0 when no word matches. Add a minimum similarity to vector search."
   }
  ]
 }

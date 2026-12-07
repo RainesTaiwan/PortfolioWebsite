@@ -21,24 +21,24 @@
  },
  "cards": [
   {
+   "q": "In a notes-search app, what is \"ingestion\"?",
+   "a": "Loading the files and splitting them into chunks (with their source and position) so they can be searched later."
+  },
+  {
    "q": "Why make load_local() and load_gcs() return the same shape?",
-   "a": "The parser does not care where files come from: develop and test locally for free, then switch the source to Cloud Storage without changing parsing code."
+   "a": "The parsing code does not care where files come from: test locally for free, then switch to Cloud Storage without changing it."
   },
   {
-   "q": "Why skip blobs whose name ends with \"/\"?",
-   "a": "They are zero-byte \"folder\" placeholder objects, not files."
+   "q": "When listing files in a Cloud Storage bucket, why skip names that end with \"/\"?",
+   "a": "They are empty \"folder\" placeholder objects, not real files."
   },
   {
-   "q": "Why split Markdown by heading instead of fixed length?",
-   "a": "Each chunk keeps its heading path, which is a meaningful citation and keeps related text together."
+   "q": "Why split Markdown by heading instead of every N characters?",
+   "a": "Related text stays together, and each chunk keeps its heading path (e.g. \"FIFO > Applicable goods\") — a useful citation."
   },
   {
-   "q": "What extra step does a scanned PDF need, and why?",
-   "a": "OCR — a scanned page is an image with no text layer, so pypdf extracts nothing."
-  },
-  {
-   "q": "Name two settings that keep a practice bucket safe and cheap.",
-   "a": "Public access prevention on (no public objects) and deleting the bucket after the lesson; also a single region."
+   "q": "A scanned PDF returns no text. Why, and what is needed?",
+   "a": "A scanned page is just an image with no text layer. It needs OCR (text recognition) first."
   }
  ]
 }

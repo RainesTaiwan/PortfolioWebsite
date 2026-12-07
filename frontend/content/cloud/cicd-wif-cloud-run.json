@@ -22,28 +22,28 @@
  },
  "cards": [
   {
-   "q": "Why does the deploy job never run when a test fails?",
-   "a": "The deploy job declares `needs: test`, so it only starts after the test job succeeds."
+   "q": "In a GitHub Actions pipeline with a test job and a deploy job, how do you make sure a failing test never deploys?",
+   "a": "Give the deploy job `needs: test`. It then starts only after the test job succeeds."
   },
   {
-   "q": "What does Workload Identity Federation replace, and why is that safer?",
-   "a": "It replaces long-lived service-account key files. GitHub presents a short-lived OIDC token and Google exchanges it for a short-lived credential — there is no secret to leak."
+   "q": "What is Workload Identity Federation (WIF), and why use it instead of a service-account key file?",
+   "a": "WIF lets GitHub log in to Google Cloud without a stored key: GitHub hands over a short-lived signed ID token, and Google swaps it for a short-lived Google credential. No long-lived key exists, so none can leak."
   },
   {
-   "q": "How do you stop other GitHub repos from using your WIF provider?",
-   "a": "Set an attribute condition on the provider that matches only your repository (e.g. `assertion.repository == 'owner/repo'`)."
+   "q": "With Workload Identity Federation, how do you stop other GitHub repos from deploying to your project?",
+   "a": "Add an attribute condition on the provider that only accepts tokens from your repository (e.g. `assertion.repository == 'owner/repo'`)."
   },
   {
-   "q": "The deployer needs which role on the runtime service account, and why?",
-   "a": "Service Account User (`iam.serviceAccountUser`) — to deploy a service that runs as that account, the caller must be allowed to act as it."
+   "q": "CI uses a \"deployer\" service account; the app runs as a separate \"runtime\" account. What extra role does the deployer need, and why?",
+   "a": "Service Account User on the runtime account. Deploying a service that runs as another account counts as acting as that account, which needs this permission."
   },
   {
-   "q": "Name four Cloud Run deploy flags you used and what each protects.",
-   "a": "`--no-allow-unauthenticated` (only IAM-authorized callers), `--max-instances 1` (cost cap), `--service-account` (least-privilege identity, not the default compute account), `--update-secrets` (secret injected at runtime, not in code)."
+   "q": "Name four `gcloud run deploy` flags that make a Cloud Run service safer or cheaper.",
+   "a": "`--no-allow-unauthenticated` (only callers with permission), `--max-instances 1` (limits cost if flooded), `--service-account` (a least-privilege identity, not the default one), `--update-secrets` (reads the secret from Secret Manager at runtime instead of putting it in code)."
   },
   {
-   "q": "A deploy failed with \"act as service account\". What fixed it?",
-   "a": "Granting the deployer Service Account User on the Compute Engine default service account as well."
+   "q": "A Cloud Run deploy from CI failed with \"act as service account\". What fixed it?",
+   "a": "Also giving the deployer account Service Account User on the Compute Engine default service account."
   }
  ]
 }
