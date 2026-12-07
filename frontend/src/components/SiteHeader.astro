@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/profile'
+import { profile, experience, skills } from '../data/profile'
 import { UI } from '../utils/ui'
 import { t, href, switchHref } from '../utils/i18n'
 const { lang } = Astro.props
@@ -11,12 +11,12 @@ const switchTo = switchHref(Astro.url.pathname, other)
   <div class="container header-inner">
     <a href={href('/', lang)} class="brand">{profile.name}</a>
     <nav class="nav">
-      <a href={href('/journey', lang)}>{u('navJourney')}</a>
+      <a href={href('/#projects', lang)}>{u('navProjects')}</a>
+      {experience.length > 0 && <a href={href('/#experience', lang)} class="hide-sm">{u('navExperience')}</a>}
+      {skills.length > 0 && <a href={href('/#skills', lang)} class="hide-sm">{u('navSkills')}</a>}
+      <a href={href('/journey', lang)} class="hide-sm">{u('navJourney')}</a>
       <a href={href('/leetcode', lang)} class="hide-sm">{u('navLeetcode')}</a>
-      <a href={href('/#experience', lang)} class="hide-sm">{u('navExperience')}</a>
-      <a href={href('/#projects', lang)} class="hide-sm">{u('navProjects')}</a>
-      <a href={href('/#skills', lang)} class="hide-sm">{u('navSkills')}</a>
-      <a href={href('/#contact', lang)} class="hide-sm">{u('navContact')}</a>
+      <a href={href('/#contact', lang)}>{u('navContact')}</a>
       <div class="lang" role="group" aria-label="Language">
         {lang === 'en'
           ? <><span class="on" aria-current="true">EN</span><a href={switchTo} hreflang="zh-Hant" lang="zh-Hant">中</a></>

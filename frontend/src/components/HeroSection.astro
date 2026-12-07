@@ -7,20 +7,26 @@ const u = (k) => t(UI[k], lang)
 ---
 <section id="top" class="hero">
   <div class="container">
-    <p class="eyebrow">{t(profile.title, lang)}{profile.location && ` · ${t(profile.location, lang)}`}</p>
+    <p class="eyebrow">{t(profile.title, lang)} · {profile.stack.join(' · ')}{profile.location && ` · ${t(profile.location, lang)}`}</p>
     <h1 class="headline">
       {u('hi')} {profile.name}{u('hiEnd')}<br />
       <span class="accent">{t(profile.tagline, lang)}</span>
     </h1>
-    <p class="lead">{t(profile.summary, lang)}</p>
+    {profile.summary && <p class="lead">{t(profile.summary, lang)}</p>}
+    {profile.highlights?.length > 0 && (
+      <ul class="wins">{profile.highlights.map((h) => <li>{t(h, lang)}</li>)}</ul>
+    )}
     <div class="actions no-print">
-      <a href={href('/journey', lang)} class="btn btn-primary">{u('navJourney')}</a>
-      <a href="#projects" class="btn btn-ghost">{u('viewProjects')}</a>
+      <a href="#projects" class="btn btn-primary">{u('viewProjects')}</a>
       {profile.resumeUrl && <a href={profile.resumeUrl} class="btn btn-ghost" download>{u('downloadResume')}</a>}
-      <a href={href('/present', lang)} class="btn btn-ghost">{u('interviewMode')}</a>
+      {profile.github && <a href={profile.github} class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>}
+      {profile.linkedin && <a href={profile.linkedin} class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>}
+      <a href="#contact" class="btn btn-ghost">{u('contactMe')}</a>
     </div>
+    <p class="more no-print"><a href={href('/present', lang)}>{u('interviewMode')}</a> · <a href={href('/journey', lang)}>{u('navJourney')} →</a></p>
   </div>
 </section>
+
 <style>
 .hero {
   padding: 120px 0 112px;
@@ -50,6 +56,37 @@ const u = (k) => t(UI[k], lang)
   font-size: 18px;
   color: var(--muted);
   margin-bottom: 40px;
+}
+
+.wins {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: -8px 0 36px;
+  font-size: 17px;
+}
+
+.wins li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.wins li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.more {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.more a:hover {
+  color: var(--text);
 }
 
 .actions {

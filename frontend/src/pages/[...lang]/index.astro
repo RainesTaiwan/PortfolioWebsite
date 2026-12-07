@@ -9,7 +9,7 @@ import ContactSection from '../../components/ContactSection.astro'
 import { langParams } from '../../utils/i18n'
 export const getStaticPaths = langParams
 const { lang } = Astro.props
-import { profile } from '../../data/profile'
+import { profile, experience, skills } from '../../data/profile'
 const stack = profile.stack.join(', ')
 const description = {
   en: `${profile.name} — ${profile.title.en} in Taiwan (${stack}). Road to an Offer: an 84-day public learning log with interactive LeetCode walkthroughs, flashcards, a cloud AI project on GCP, and every pitfall along the way.`,
@@ -18,9 +18,9 @@ const description = {
 ---
 <Base lang={lang} path="/" title="" description={description}>
   <HeroSection lang={lang} />
-  <JourneySection lang={lang} />
-  <ExperienceSection lang={lang} />
   <ProjectsSection lang={lang} />
-  <SkillsSection lang={lang} />
+  {experience.length > 0 && <ExperienceSection lang={lang} />}
+  {skills.length > 0 && <SkillsSection lang={lang} />}
+  <JourneySection lang={lang} />
   <ContactSection lang={lang} />
 </Base>

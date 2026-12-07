@@ -10,6 +10,8 @@ export const UI = {
   hi: { en: "Hi, I'm", zh: '你好，我是' },
   hiEnd: { en: '.', zh: '。' },
   viewProjects: { en: 'View projects', zh: '看專案' },
+  contactMe: { en: 'Contact', zh: '聯絡我' },
+  learning: { en: 'Learning in public', zh: '公開學習' },
   downloadResume: { en: 'Download résumé', zh: '下載履歷' },
   interviewMode: { en: '▶ Interview mode', zh: '▶ 面試簡報模式' },
   expLabel: { en: 'Experience', zh: '經歷' },
