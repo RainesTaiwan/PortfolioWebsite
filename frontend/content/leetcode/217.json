@@ -1,0 +1,37 @@
+{
+ "num": "217",
+ "slug": "contains-duplicate",
+ "title": "Contains Duplicate",
+ "difficulty": "Easy",
+ "group": "hash",
+ "tags": [
+  "Array",
+  "Hash Table"
+ ],
+ "lead": {
+  "en": "Keep a set of the numbers seen so far. Checking whether a number is in a set takes O(1) on average, so the first number that is already in the set proves a duplicate.",
+  "zh": "用一個集合（set）記住看過的數字。查一個數字在不在 set 裡平均只要 O(1)，第一個已經在 set 裡的數字就證明有重複。"
+ },
+ "problem": "You get an integer array `nums`. Return `true` if some value appears **at least twice**, and `false` if every value is distinct.\n\n**Examples**\n\n```\nInput: nums = [1,2,3,1]                Output: true\nInput: nums = [1,2,3,4]                Output: false\nInput: nums = [1,1,1,3,3,4,3,2,4,2]    Output: true\n```\n\n**Constraints**\n\n- `1 <= nums.length <= 10^5`\n- `-10^9 <= nums[i] <= 10^9`",
+ "notes": {
+  "en": "1. **`seen = set()`** — `{}` would be an empty *dict*, not a set.\n2. **Check first, then add.** If `n` is already in `seen`, return `True` right away; there is no need to look at the rest.\n3. Sets use **`add`**, lists use `append`.\n4. Reaching the end of the loop means every value was new → `False`.\n5. Alternative one-liner: `len(set(nums)) != len(nums)` — same O(n), but it always processes the whole array.\n\n**Complexity:** O(n) time, O(n) extra space.",
+  "zh": "1. **`seen = set()`**：`{}` 是空的 dict，不是 set。\n2. **先查再加。** 如果 `n` 已經在 seen 裡，立刻回傳 True，後面不用再看。\n3. set 用 **`add`**，list 才用 `append`。\n4. 迴圈跑完代表每個值都是新的 → False。\n5. 另一種一行寫法：`len(set(nums)) != len(nums)`，一樣 O(n)，但一定會處理完整個陣列。\n\n**複雜度**：時間 O(n)，額外空間 O(n)。"
+ },
+ "file": "contains_duplicate.py",
+ "cx": "O(n) time · O(n) space",
+ "presets": [
+  "1,2,3,1",
+  "1,2,3,4",
+  "1,1,1,3,3,4,3,2,4,2"
+ ],
+ "inputLabel": {
+  "en": "nums",
+  "zh": "nums"
+ },
+ "flashcards": {
+  "ds": "Hash set",
+  "idea": "Set membership is O(1) on average; if a number was already seen, it is a duplicate.",
+  "diagram": " [LeetCode 217 hash set]                 [Real world: guest check-in list]\n  nums = [1, 2, 3, 1]                    \"Have I seen this ID today?\"\n  seen = {}        -> add 1              O(1) lookup instead of\n  seen = {1}       -> add 2              re-reading the whole list\n  seen = {1,2}     -> add 3\n  seen = {1,2,3}   -> 1 in seen -> True",
+  "cloze": "def containsDuplicate(nums):\n    seen = [[c1::set()::an empty set (not {})]]\n    for n in nums:\n        if [[c2::n in seen::already seen?]]:\n            return True\n        [[c3::seen.add(n)::remember it (sets use add, not append)]]\n    return False"
+ }
+}

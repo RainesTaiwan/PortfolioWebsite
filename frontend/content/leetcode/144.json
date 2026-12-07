@@ -1,0 +1,39 @@
+{
+ "num": "144",
+ "slug": "binary-tree-preorder-traversal",
+ "title": "Binary Tree Preorder Traversal",
+ "difficulty": "Easy",
+ "group": "tree-dfs",
+ "tags": [
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree",
+  "Stack"
+ ],
+ "lead": {
+  "en": "Preorder traversal visits root → left → right. The recursive DFS template is the same for all three orders; only the position of res.append(node.val) changes — here it goes before both recursive calls.",
+  "zh": "前序走訪的順序是 根 → 左 → 右。三種走訪都用同一個遞迴 DFS 模板，只有 res.append(node.val) 的位置不同；這題放在兩個遞迴呼叫之前。"
+ },
+ "problem": "You get the `root` of a binary tree. Return the values of its nodes in **preorder** order (root → left → right).\n\n**Examples**\n\n```\nInput: root = [1,null,2,3]                         Output: [1,2,3]\nInput: root = [1,2,3,4,5,null,8,null,null,6,7,9]   Output: [1,2,4,5,6,7,3,8,9]\nInput: root = []                                   Output: []\nInput: root = [1]                                  Output: [1]\n```\n\n**Constraints**\n\n- The tree has between `0` and `100` nodes.\n- `-100 <= Node.val <= 100`\n\n**Follow-up:** the recursive solution is straightforward — can you do it iteratively?\n\n**Input format in the player below:** LeetCode level order, with `null` for a missing child, e.g. `[1,null,2,3]` (up to 15 nodes).",
+ "notes": {
+  "en": "1. **Base case `if not node: return`** — every recursion needs a stop. Use `not node`, not `not node.val`: a node whose value is 0 is still a real node.\n2. **`res` lives outside `dfs`**, so every call appends to the same list. The inner function can call `res.append` without `nonlocal`, because it mutates the list rather than reassigning the name.\n3. **Append `node.val`, not `node`** — the answer is a list of numbers.\n4. **The three orders differ in one line:** preorder appends before both calls, inorder between them, postorder after both.\n5. **Call stack**: when `dfs(node)` calls `dfs(node.left)`, it pauses; it resumes only when the whole left subtree is finished. The player's call-stack panel shows exactly this.\n6. **Follow-up (iterative)**: replace the call stack with an explicit list used as a stack.\n\n**Complexity:** O(n) time; O(h) space for the call stack, where h is the tree height (O(n) for a fully skewed tree).",
+  "zh": "1. **終止條件 `if not node: return`**：每個遞迴都需要停止條件。要寫 `not node`，不要寫 `not node.val`：值是 0 的節點也是真的節點。\n2. **res 放在 dfs 外面**，每一層呼叫都 append 到同一個 list。內層函數呼叫 `res.append` 不需要 `nonlocal`，因為是修改 list，不是重新指定變數。\n3. **append 的是 `node.val`，不是 `node`**：答案是數字的 list。\n4. **三種順序只差一行**：前序在兩個呼叫之前 append，中序在中間，後序在兩個呼叫之後。\n5. **呼叫堆疊**：dfs(node) 呼叫 dfs(node.left) 時會暫停，要等整棵左子樹走完才繼續。播放器的 call stack 區塊就是在畫這件事。\n6. **延伸題（迭代寫法）**：把系統的呼叫堆疊換成自己用 list 當的堆疊。\n\n**複雜度**：時間 O(n)；呼叫堆疊 O(h)，h 是樹高（完全歪斜的樹是 O(n)）。"
+ },
+ "file": "preorder_traversal.py",
+ "cx": "O(n) time · O(h) call stack",
+ "presets": [
+  "[1,null,2,3]",
+  "[1,2,3,4,5,null,8,null,null,6,7,9]",
+  "[4,2,6,1,3,5,7]"
+ ],
+ "inputLabel": {
+  "en": "root (level order)",
+  "zh": "root（層序格式）"
+ },
+ "flashcards": {
+  "ds": "Binary tree + recursive DFS",
+  "idea": "Preorder visits the root BEFORE both recursive calls (root → left → right).",
+  "diagram": " [LeetCode 144 preorder: ROOT, left, right]   [Real world: org chart briefing]\n\n        1\n         \\\n          2          example root = [1,null,2,3]\n         /\n        3\n\n  visit 1 -> go left (none) -> go right: visit 2 -> left: visit 3\n  result [1, 2, 3]          manager speaks first, then each team in order",
+  "cloze": "def preorderTraversal(root):\n    res = []\n    def dfs(node):\n        if [[c1::not node::base case: empty spot]]:\n            return\n        [[c2::res.append(node.val)::visit ROOT first]]\n        [[c3::dfs(node.left)::then left subtree]]\n        [[c4::dfs(node.right)::then right subtree]]\n    dfs(root)\n    return res"
+ }
+}

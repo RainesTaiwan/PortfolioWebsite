@@ -1,0 +1,40 @@
+{
+ "num": "102",
+ "slug": "binary-tree-level-order-traversal",
+ "title": "Binary Tree Level Order Traversal",
+ "difficulty": "Medium",
+ "group": "tree-bfs",
+ "tags": [
+  "Tree",
+  "Breadth-First Search",
+  "Binary Tree",
+  "Queue"
+ ],
+ "lead": {
+  "en": "BFS with a queue visits nodes level by level. The trick is to freeze len(q) at the start of each round: exactly that many nodes belong to the current level, and the children added meanwhile wait for the next round.",
+  "zh": "用佇列做 BFS，會一層一層走。關鍵是每一輪開頭先凍結 len(q)：剛好這麼多個節點屬於這一層，這段時間新加入的子節點留到下一輪。"
+ },
+ "problem": "You get the `root` of a binary tree. Return its node values level by level: each level is a list read from left to right, and the result is the list of those levels from top to bottom.\n\n**Examples**\n\n```\nInput: root = [3,9,20,null,null,15,7]   Output: [[3],[9,20],[15,7]]\nInput: root = [1]                       Output: [[1]]\nInput: root = []                        Output: []\n```\n\n**Constraints**\n\n- The tree has between `0` and `2000` nodes.\n- `-1000 <= Node.val <= 1000`\n\n**Input format in the player below:** LeetCode level order, with `null` for a missing child, e.g. `[1,null,2,3]` (up to 15 nodes).",
+ "notes": {
+  "en": "1. **`if not root: return []`** — without it, `deque([None])` puts `None` in the queue and `node.val` crashes with `AttributeError: 'NoneType' object has no attribute 'val'`.\n2. **`deque` + `popleft()`** is first-in-first-out in O(1). `list.pop(0)` would be O(n).\n3. **`for _ in range(len(q))`** — `range` is evaluated once, so the loop runs exactly as many times as there were nodes on this level, even though children are appended during the loop.\n4. **`res.append(level)` goes after the `for` loop but inside `while`** — one append per level.\n5. Only push children that exist (`if node.left:`), so `None` never enters the queue.\n\n**Complexity:** O(n) time; O(w) space for the queue, where w is the widest level.",
+  "zh": "1. **`if not root: return []`**：少了這行，`deque([None])` 會把 None 放進佇列，之後 `node.val` 會出現 `AttributeError: 'NoneType' object has no attribute 'val'`。\n2. **`deque` + `popleft()`** 是 O(1) 的先進先出。`list.pop(0)` 是 O(n)。\n3. **`for _ in range(len(q))`**：range 只在開頭算一次，所以迴圈剛好跑「這一層的節點數」次，就算迴圈中途有子節點加進來也一樣。\n4. **`res.append(level)` 放在 for 之後、while 之內**：每一層 append 一次。\n5. 只把存在的子節點放進佇列（`if node.left:`），None 就不會進去。\n\n**複雜度**：時間 O(n)；佇列空間 O(w)，w 是最寬那一層的節點數。"
+ },
+ "file": "level_order_traversal.py",
+ "cx": "O(n) time · O(w) queue",
+ "presets": [
+  "[3,9,20,null,null,15,7]",
+  "[1,2,3,4,5,null,8,null,null,6,7,9]",
+  "[1]",
+  "[]"
+ ],
+ "inputLabel": {
+  "en": "root (level order)",
+  "zh": "root（層序格式）"
+ },
+ "flashcards": {
+  "ds": "Binary tree + BFS with a queue",
+  "idea": "Freeze len(q) at the start of each round so exactly one level is processed per loop.",
+  "diagram": " [LeetCode 102 BFS, one level per round]      [Real world: call by batch]\n        3                  round 1: q=[3]       -> level [3]\n       / \\                 round 2: q=[9,20]    -> level [9,20]\n      9   20               round 3: q=[15,7]    -> level [15,7]\n         /  \\              len(q) is frozen at the start of each round,\n        15   7             so children added now wait for the next round",
+  "cloze": "from collections import deque\ndef levelOrder(root):\n    if not root:\n        return [[c1::[]::empty tree]]\n    res = []\n    q = deque([root])\n    while q:\n        level = []\n        for _ in [[c2::range(len(q))::fix this level's size BEFORE adding children]]:\n            node = [[c3::q.popleft()::FIFO]]\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        [[c4::res.append(level)::after the for loop, still inside while]]\n    return res"
+ }
+}

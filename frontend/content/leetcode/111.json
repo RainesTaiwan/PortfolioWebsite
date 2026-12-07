@@ -1,0 +1,39 @@
+{
+ "num": "111",
+ "slug": "minimum-depth-of-binary-tree",
+ "title": "Minimum Depth of Binary Tree",
+ "difficulty": "Easy",
+ "group": "tree-bfs",
+ "tags": [
+  "Tree",
+  "Breadth-First Search",
+  "Binary Tree",
+  "Queue"
+ ],
+ "lead": {
+  "en": "BFS explores the tree shallow to deep, one whole level at a time. So the first leaf it pops is the shallowest leaf, and its level is the answer — return immediately.",
+  "zh": "BFS 由淺到深、一次走完一整層。所以第一個被 popleft 的葉子就是最淺的葉子，它所在的層數就是答案，立刻回傳。"
+ },
+ "problem": "You get the `root` of a binary tree. Return its **minimum depth**: the number of nodes on the shortest path from the root down to the nearest **leaf**. A leaf is a node with no children.\n\n**Examples**\n\n```\nInput: root = [3,9,20,null,null,15,7]              Output: 2\nInput: root = [2,null,3,null,4,null,5,null,6]      Output: 5\n```\n\n**Constraints**\n\n- The tree has between `0` and `10^5` nodes.\n- `-1000 <= Node.val <= 1000`\n\n**Input format in the player below:** LeetCode level order, with `null` for a missing child, e.g. `[1,null,2,3]` (up to 15 nodes).",
+ "notes": {
+  "en": "1. **Empty tree → 0.** Depth counts nodes, so a tree with just a root has depth 1.\n2. **Leaf test uses `and`:** `not node.left and not node.right`. A node with one child is **not** a leaf — example 2 is a chain where only the last node (6) is a leaf, so the answer is 5, not 1.\n3. **Return on the first leaf.** BFS finishes every node at depth d before any node at depth d + 1, so nothing shallower can come later.\n4. **`depth += 1` goes after the `for` loop**, once per completed level.\n5. **Why BFS beats DFS here:** DFS must explore every branch to compare depths; BFS can stop at the first leaf, which matters for very deep, lopsided trees.\n\n**Complexity:** O(n) time in the worst case (often much less); O(w) space for the queue.",
+  "zh": "1. **空樹 → 0。** 深度算的是節點數，只有 root 的樹深度是 1。\n2. **葉子的判斷用 `and`**：`not node.left and not node.right`。只有一個子節點的不是葉子。範例 2 是一條鏈，只有最後的 6 是葉子，答案是 5，不是 1。\n3. **碰到第一個葉子就回傳。** BFS 會先走完深度 d 的所有節點，才走深度 d + 1，所以後面不可能出現更淺的葉子。\n4. **`depth += 1` 放在 for 之後**，每走完一層加一次。\n5. **為什麼這題用 BFS 比 DFS 好**：DFS 要走完每條分支才能比較深度；BFS 碰到第一個葉子就能停，對很深、很歪的樹差很多。\n\n**複雜度**：最壞時間 O(n)（通常少很多）；佇列空間 O(w)。"
+ },
+ "file": "minimum_depth.py",
+ "cx": "O(n) time · O(w) queue",
+ "presets": [
+  "[3,9,20,null,null,15,7]",
+  "[2,null,3,null,4,null,5,null,6]",
+  "[1,2,3,4,5]"
+ ],
+ "inputLabel": {
+  "en": "root (level order)",
+  "zh": "root（層序格式）"
+ },
+ "flashcards": {
+  "ds": "Binary tree + BFS with a queue",
+  "idea": "BFS explores shallow to deep, so the first leaf reached is at the minimum depth.",
+  "diagram": " [LeetCode 111 BFS stops at the first leaf]   [Real world: nearest exit]\n        3        depth 1                      search the building floor by\n       / \\                                    floor; the first exit you\n      9   20     depth 2: 9 is a leaf -> 2    find is the closest one\n         /  \\\n        15   7\n  trap: 2 -> 3 -> 4 -> 5 -> 6 (only right children): answer 5, not 1",
+  "cloze": "from collections import deque\ndef minDepth(root):\n    if not root:\n        return 0\n    q = deque([root])\n    depth = 1\n    while q:\n        for _ in range(len(q)):\n            node = q.popleft()\n            if [[c1::not node.left and not node.right::leaf test (and, not or)]]:\n                return [[c2::depth::first leaf found = shallowest]]\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        [[c3::depth += 1::after finishing a whole level]]"
+ }
+}

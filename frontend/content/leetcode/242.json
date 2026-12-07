@@ -1,0 +1,38 @@
+{
+ "num": "242",
+ "slug": "valid-anagram",
+ "title": "Valid Anagram",
+ "difficulty": "Easy",
+ "group": "hash",
+ "tags": [
+  "Hash Table",
+  "String",
+  "Counting"
+ ],
+ "lead": {
+  "en": "Two words are anagrams when they use the same letters the same number of times. Count +1 for every letter of s and −1 for every letter of t; anagrams leave every count at exactly 0.",
+  "zh": "兩個字是字母重組，代表用的字母和次數完全一樣。s 的每個字母 +1、t 的每個字母 −1；如果是字母重組，每個字母最後都剛好是 0。"
+ },
+ "problem": "You get two strings `s` and `t`. Return `true` if `t` is an anagram of `s` — that is, `t` uses exactly the same letters as `s`, each the same number of times, possibly in a different order. Otherwise return `false`.\n\n**Examples**\n\n```\nInput: s = \"anagram\", t = \"nagaram\"   Output: true\nInput: s = \"rat\", t = \"car\"           Output: false\n```\n\n**Constraints**\n\n- `1 <= s.length, t.length <= 5 * 10^4`\n- `s` and `t` contain only lowercase English letters.\n\n**Follow-up:** what if the inputs may contain Unicode characters — how would you adapt the solution?\n\n**Input format in the player below:** two words separated by a comma, e.g. `anagram, nagaram`.",
+ "notes": {
+  "en": "1. **Length check first**: different lengths can never be anagrams, and it saves the counting work.\n2. **`count.get(c, 0) + 1`**: `get` returns 0 for a letter not seen yet. `count[c] + 1` would raise `KeyError`; `count.get(c) + 1` would be `None + 1` → `TypeError`.\n3. The second loop counts **down** for `t`. A negative count means `t` uses that letter more often than `s`.\n4. **`all(v == 0 for v in count.values())`**: every letter must cancel out exactly.\n5. **Follow-up (Unicode)**: the dict version already works for any character, because keys can be any string. A fixed `[0] * 26` array would only work for `a`–`z`.\n\n**Complexity:** O(n) time; O(k) space where k is the number of distinct letters (at most 26 here).",
+  "zh": "1. **先比長度**：長度不同就不可能是字母重組，也省下計數的功夫。\n2. **`count.get(c, 0) + 1`**：字母第一次出現時 get 回傳 0。寫 `count[c] + 1` 會 KeyError；寫 `count.get(c) + 1` 會變成 `None + 1` → TypeError。\n3. 第二個迴圈對 t **往下減**。變成負數代表 t 用這個字母的次數比 s 多。\n4. **`all(v == 0 for v in count.values())`**：每個字母都必須剛好抵銷。\n5. **延伸題（Unicode）**：dict 版本本來就適用任何字元，因為 key 可以是任何字串。如果用固定的 `[0] * 26` 陣列，就只能處理 a–z。\n\n**複雜度**：時間 O(n)；空間 O(k)，k 是不同字母的數量（這題最多 26）。"
+ },
+ "file": "valid_anagram.py",
+ "cx": "O(n) time · O(1) space (26 letters)",
+ "presets": [
+  "anagram, nagaram",
+  "rat, car",
+  "aacc, ccac"
+ ],
+ "inputLabel": {
+  "en": "s, t",
+  "zh": "s, t"
+ },
+ "flashcards": {
+  "ds": "Hash map (character counts)",
+  "idea": "Count up for s and down for t; anagrams leave every count at exactly 0.",
+  "diagram": " [LeetCode 242 count map]                [Real world: stock-take]\n  s = \"anagram\"  t = \"nagaram\"           goods in (+1) / goods out (-1);\n  after s: {a:3, n:1, g:1, r:1, m:1}     a perfect match leaves every\n  after t: {a:0, n:0, g:0, r:0, m:0}     SKU count at 0\n  all zero -> True",
+  "cloze": "def isAnagram(s, t):\n    if [[c1::len(s) != len(t)::quick reject]]:\n        return False\n    count = {}\n    for c in s:\n        count[c] = [[c2::count.get(c, 0) + 1::add one; missing key starts at 0]]\n    for c in t:\n        count[c] = [[c3::count.get(c, 0) - 1::subtract one]]\n    return [[c4::all(v == 0 for v in count.values())::every letter must cancel out]]"
+ }
+}

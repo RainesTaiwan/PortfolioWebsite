@@ -1,0 +1,37 @@
+{
+ "num": "83",
+ "slug": "remove-duplicates-from-sorted-list",
+ "title": "Remove Duplicates from Sorted List",
+ "difficulty": "Easy",
+ "group": "linked-list",
+ "tags": [
+  "Linked List"
+ ],
+ "lead": {
+  "en": "The list is sorted, so equal values sit next to each other. Walk with one pointer: if the next node has the same value, unlink it; otherwise move on.",
+  "zh": "串列已經排序，相同的值一定相鄰。用一個指標往前走：下一個節點的值一樣就把它拆掉，不一樣才往前走。"
+ },
+ "problem": "You get the `head` of a linked list that is already sorted in ascending order. Remove nodes so that every value appears only once, and return the (still sorted) list.\n\n**Examples**\n\n```\nInput: head = [1,1,2]       Output: [1,2]\nInput: head = [1,1,2,3,3]   Output: [1,2,3]\n```\n\n**Constraints**\n\n- The list has between `0` and `300` nodes.\n- `-100 <= Node.val <= 100`\n- The list is guaranteed to be sorted in ascending order.",
+ "notes": {
+  "en": "1. **`while cur and cur.next`**: there must be a next node to compare with. `cur` itself is checked first so an empty list (`head = None`) works.\n2. **Same value → `cur.next = cur.next.next`**: the duplicate is skipped by re-pointing the arrow; nothing is copied.\n3. **Do not move `cur` after unlinking.** The new `cur.next` may be another duplicate (try `1,1,1`). Move only in the `else` branch.\n4. Return `head`: the first node never changes, because the first occurrence of each value is the one kept.\n\n**Complexity:** O(n) time, O(1) extra space (in place).",
+  "zh": "1. **`while cur and cur.next`**：一定要有下一個節點才能比較。先檢查 `cur`，空串列（`head = None`）也能正常處理。\n2. **值一樣 → `cur.next = cur.next.next`**：把箭頭改指向再下一個，重複的節點就被跳過，不用複製任何東西。\n3. **拆掉之後 cur 不要動。** 新的 cur.next 可能還是重複（試試 `1,1,1`）。只有在 else 才往前走。\n4. 回傳 `head`：每個值保留的是第一次出現的節點，所以第一個節點不會變。\n\n**複雜度**：時間 O(n)，額外空間 O(1)（原地修改）。"
+ },
+ "file": "remove_duplicates_sorted_list.py",
+ "cx": "O(n) time · O(1) space",
+ "presets": [
+  "1,1,2,3,3",
+  "1,1,2",
+  "1,1,1",
+  "[]"
+ ],
+ "inputLabel": {
+  "en": "sorted list values",
+  "zh": "已排序串列的值"
+ },
+ "flashcards": {
+  "ds": "Linked list",
+  "idea": "The list is sorted, so duplicates are adjacent; unlink the next node while it has the same value.",
+  "diagram": " [LeetCode 83 sorted linked list]        [Real world: sorted shelf]\n  cur\n  1 -> 1 -> 1 -> 2 -> 3                  same SKUs stand next to each other,\n  cur.val == cur.next.val                so you only compare neighbours\n  1 ---------> 1 -> 2 -> 3   (unlink)\n  1 ---------------> 2 -> 3   (unlink again, cur stays)\n  then cur moves to 2, 3",
+  "cloze": "def deleteDuplicates(head):\n    cur = head\n    while cur and cur.next:\n        if [[c1::cur.val == cur.next.val::next node has the same value]]:\n            [[c2::cur.next = cur.next.next::skip (unlink) the duplicate]]\n        else:\n            [[c3::cur = cur.next::move forward only when different]]\n    return [[c4::head::return the start of the list]]"
+ }
+}

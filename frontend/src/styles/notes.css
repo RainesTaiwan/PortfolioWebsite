@@ -59,3 +59,27 @@
 .vstack { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; min-height: 60px; padding: 6px 10px 0; border: 2px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; width: max-content; min-width: 120px; }
 .vstack .cell { width: 96px; }
 .empty, .hint { color: var(--muted); font-size: 13px; }
+
+/* trees, linked lists, buckets */
+.treewrap { overflow-x: auto; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; }
+.tree { display: block; max-width: none; overflow: visible; }
+@media (max-width: 560px) { .row:has(.treewrap) { grid-template-columns: minmax(0, 1fr); } }
+.tree line { stroke: var(--border); stroke-width: 2; }
+.tree .tn circle { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+.tree .tn text { font: 600 14px var(--font-mono); text-anchor: middle; fill: var(--text); }
+.tree .tn text.bd { font-size: 11px; font-weight: 400; fill: var(--muted); text-anchor: start; }
+.tree .tn.cur circle { stroke: var(--n-cur); fill: var(--n-curbg); }
+.tree .tn.nxt circle { stroke: var(--n-nxt); fill: var(--n-nxtbg); }
+.tree .tn.done circle { stroke: var(--n-done); fill: var(--n-donebg); }
+.tree .tn.pop circle { stroke: var(--n-pop); fill: var(--n-popbg); }
+.tree .tn.bad circle { stroke: var(--n-bad); fill: var(--n-badbg); }
+.tree .tn.dim { opacity: 0.35; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 16px; }
+.chain .arrow { color: var(--muted); font-weight: 600; }
+.chain .none { font: 13px var(--font-mono); color: var(--muted); }
+.buckets { display: grid; gap: 6px; }
+.buckets .bk { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; align-items: center; }
+.buckets .bk > span { font: 13px var(--font-mono); color: var(--muted); }
+.buckets .bk.hot > span { color: var(--n-cur); font-weight: 700; }
+.kv { display: flex; flex-wrap: wrap; gap: 6px; }
+.kv .cell { min-width: 64px; }

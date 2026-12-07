@@ -1,0 +1,39 @@
+{
+ "num": "49",
+ "slug": "group-anagrams",
+ "title": "Group Anagrams",
+ "difficulty": "Medium",
+ "group": "hash",
+ "tags": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Sorting"
+ ],
+ "lead": {
+  "en": "Anagrams become the same string once their letters are sorted (\"eat\", \"tea\", \"ate\" → \"aet\"). Use that sorted string as a dict key, and every group collects itself.",
+  "zh": "字母重組的單字，字母排序後會變成同一個字串（\"eat\"、\"tea\"、\"ate\" → \"aet\"）。用這個排序後的字串當 dict 的 key，同一組的單字就會自動放在一起。"
+ },
+ "problem": "You get an array of strings `strs`. Group together the strings that are anagrams of each other (same letters, same counts). Return the groups in any order.\n\n**Examples**\n\n```\nInput: strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\nOutput: [[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]\n  (\"bat\" has no partner; \"nat\"/\"tan\" match; \"ate\"/\"eat\"/\"tea\" match)\n\nInput: strs = [\"\"]    Output: [[\"\"]]\nInput: strs = [\"a\"]   Output: [[\"a\"]]\n```\n\n**Constraints**\n\n- `1 <= strs.length <= 10^4`\n- `0 <= strs[i].length <= 100`\n- `strs[i]` contains only lowercase English letters.\n\n**Input format in the player below:** words separated by commas; write `\"\"` for an empty string.",
+ "notes": {
+  "en": "1. **`defaultdict(list)`** — pass the *function* `list`, not `[]`. Reading a missing key then creates an empty list automatically. `defaultdict([])` raises `TypeError: first argument must be callable or None`.\n2. **`\"\".join(sorted(s))`** — `sorted(\"eat\")` returns the list `['a','e','t']`. Lists are mutable and therefore unhashable, so they cannot be dict keys; joining makes the string `\"aet\"`.\n3. `groups[key].append(s)` files the word into its group.\n4. **`list(groups.values())`** returns only the groups. Any order is accepted.\n5. The empty string sorts to `\"\"`, which is a perfectly valid key.\n\n**Complexity:** O(n · k log k) time, where k is the longest word length (sorting each word); O(n · k) space.",
+  "zh": "1. **`defaultdict(list)`**：傳入的是「函數」list，不是 `[]`。讀到不存在的 key 時會自動建立空 list。寫成 `defaultdict([])` 會丟出 `TypeError: first argument must be callable or None`。\n2. **`\"\".join(sorted(s))`**：`sorted(\"eat\")` 回傳的是 list `['a','e','t']`。list 可以修改，所以不能雜湊，不能當 dict 的 key；用 join 變成字串 `\"aet\"`。\n3. `groups[key].append(s)` 把單字放進它的組別。\n4. **`list(groups.values())`** 只回傳各組單字。順序不限。\n5. 空字串排序後還是 `\"\"`，可以正常當 key。\n\n**複雜度**：時間 O(n · k log k)，k 是最長單字的長度（每個字要排序）；空間 O(n · k)。"
+ },
+ "file": "group_anagrams.py",
+ "cx": "O(n·k log k) time",
+ "presets": [
+  "eat,tea,tan,ate,nat,bat",
+  "\"\"",
+  "a"
+ ],
+ "inputLabel": {
+  "en": "strs",
+  "zh": "strs"
+ },
+ "flashcards": {
+  "ds": "Hash map (sorted letters → list of words)",
+  "idea": "Anagrams have identical sorted letters, so the sorted string is a shared group key.",
+  "diagram": " [LeetCode 49 hash map: sorted letters -> group]  [Real world: SKU code]\n  \"eat\" -> \"aet\"  \\                            different box labels, same\n  \"tea\" -> \"aet\"   >-- groups[\"aet\"]           contents -> same SKU, same shelf\n  \"ate\" -> \"aet\"  /\n  \"tan\",\"nat\" -> \"ant\" -> groups[\"ant\"]\n  \"bat\"       -> \"abt\" -> groups[\"abt\"]",
+  "cloze": "from collections import defaultdict\ndef groupAnagrams(strs):\n    groups = [[c1::defaultdict(list)::missing key → automatic empty list]]\n    for s in strs:\n        key = [[c2::\"\".join(sorted(s))::sorted letters as a STRING]]\n        [[c3::groups[key].append(s)::put s into its group]]\n    return [[c4::list(groups.values())::only the groups, as a list]]"
+ }
+}
