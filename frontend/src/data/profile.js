@@ -5,7 +5,7 @@
 export const profile = {
   name: 'Raines Chen',
   // 職稱與核心技術：會出現在每一頁的 <title>、預覽卡片和首頁
-  title: { en: 'Backend & Cloud AI Engineer', zh: '後端與雲端 AI 工程師' },
+  title: { en: 'Forward Deployed Engineer', zh: 'Forward Deployed Engineer' },
   stack: ['Java', 'Python', 'GCP'],
   tagline: 'A short line about what you build.',
   summary:
