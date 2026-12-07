@@ -47,7 +47,7 @@ export const skills = [
   { group: 'Cloud / DevOps', items: ['Skill', 'Skill', 'Skill'] }
 ]
 
-// 每個專案會有一頁案例說明 (#/projects/<id>) 和簡報 (#/present/<id>)。
+// 每個專案會有一頁案例說明 (/projects/<id>) 和簡報 (/present/<id>)。
 // 目前沒有放專案；之後一個一個加。欄位格式：
 // { id, title, summary, role, period, tech: [], links: { demo, repo }, image,
 //   problem, approach, challenges: [], results: [] }
@@ -66,7 +66,7 @@ export const projectLinks = [
     period: '2026–2027',
     tech: ['Python', 'LeetCode', 'GCP', 'RAG'],
     image: '',
-    href: '#/journey',
+    href: '/journey',
     cta: { en: 'Open the learning map →', zh: '打開學習地圖 →' }
   }
 ]

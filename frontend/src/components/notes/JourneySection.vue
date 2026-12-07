@@ -11,9 +11,9 @@
         <div><b>{{ pitfalls }}</b><span>{{ ui.pits }}</span></div>
       </div>
       <div class="actions">
-        <a href="#/journey" class="btn btn-primary">{{ ui.open }}</a>
-        <a href="#/leetcode" class="btn btn-ghost">{{ ui.notes }}</a>
-        <a href="#/pitfalls" class="btn btn-ghost">{{ ui.pitsBtn }}</a>
+        <a href="/journey" class="btn btn-primary">{{ ui.open }}</a>
+        <a href="/leetcode" class="btn btn-ghost">{{ ui.notes }}</a>
+        <a href="/pitfalls" class="btn btn-ghost">{{ ui.pitsBtn }}</a>
       </div>
     </div>
   </section>

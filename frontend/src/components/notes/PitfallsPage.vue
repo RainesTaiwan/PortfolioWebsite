@@ -1,6 +1,6 @@
 <template>
   <div class="page container">
-    <p class="crumbs"><a href="#/journey">← {{ ui.journey }}</a></p>
+    <p class="crumbs"><a href="/journey">← {{ ui.journey }}</a></p>
     <h1>{{ ui.title }}</h1>
     <p class="lead-text">{{ ui.lead }}</p>
     <p class="keyline"><span class="basis log">{{ ui.basis.log }}</span> {{ ui.key.log }} <span class="basis guess">{{ ui.basis.guess }}</span> {{ ui.key.guess }} <span class="basis none">{{ ui.basis.none }}</span> {{ ui.key.none }}</p>
@@ -15,7 +15,7 @@
             <dt>{{ ui.fix }}</dt><dd v-html="inline(t(p.fix))"></dd>
           </dl>
           <div class="where">
-            <a v-if="p.where.lc" :href="`#/leetcode/${p.where.lc}`">LeetCode {{ p.where.lc }} →</a>
+            <a v-if="p.where.lc" :href="`/leetcode/${p.where.lc}`">LeetCode {{ p.where.lc }} →</a>
             <span v-else>{{ topic(p.where.topic) }}</span>
             <span v-if="p.where.days">· {{ p.where.days.join(', ') }}</span>
             <span class="basis" :class="p.where.basis">{{ ui.basis[p.where.basis] }}</span>

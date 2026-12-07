@@ -2,8 +2,8 @@
   <article class="detail">
     <div class="container narrow">
       <div class="topbar no-print">
-        <a href="#projects" class="back">{{ $u('allProjects') }}</a>
-        <a :href="`#/present/${project.id}`" class="btn btn-ghost btn-sm">{{ $u('present') }}</a>
+        <a href="/#projects" class="back">{{ $u('allProjects') }}</a>
+        <a :href="`/present/${project.id}`" class="btn btn-ghost btn-sm">{{ $u('present') }}</a>
       </div>
 
       <header class="intro">
@@ -51,9 +51,9 @@
       </section>
 
       <nav class="pager no-print">
-        <a v-if="prev" :href="`#/projects/${prev.id}`">← {{ $t(prev.title) }}</a>
+        <a v-if="prev" :href="`/projects/${prev.id}`">← {{ $t(prev.title) }}</a>
         <span v-else></span>
-        <a v-if="next" :href="`#/projects/${next.id}`">{{ $t(next.title) }} →</a>
+        <a v-if="next" :href="`/projects/${next.id}`">{{ $t(next.title) }} →</a>
       </nav>
     </div>
   </article>

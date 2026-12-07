@@ -1,0 +1,14 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/js/*", "/css/*", "/img/*", "/fonts/*", "/favicon.svg", "/robots.txt", "/sitemap.xml"]
+  },
+  "routes": [
+    { "route": "/learn/index.html", "redirect": "/journey", "statusCode": 301 },
+    { "route": "/leetcode/index.html", "redirect": "/leetcode", "statusCode": 301 },
+    { "route": "/leetcode/pitfalls.html", "redirect": "/pitfalls", "statusCode": 301 },
+    { "route": "/leetcode/1047.html", "redirect": "/leetcode/1047", "statusCode": 301 },
+    { "route": "/leetcode/20.html", "redirect": "/leetcode/20", "statusCode": 301 },
+    { "route": "/leetcode/933.html", "redirect": "/leetcode/933", "statusCode": 301 }
+  ]
+}

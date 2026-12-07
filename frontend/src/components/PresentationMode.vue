@@ -31,6 +31,7 @@
 
 <script>
 import { buildDeck } from '../data/slides'
+import { navigate } from '../utils/router'
 
 export default {
   name: 'PresentationMode',
@@ -51,7 +52,7 @@ export default {
       return `${((this.index + 1) / Math.max(this.slides.length, 1)) * 100}%`
     },
     exitHref() {
-      return this.projectId ? `#/projects/${this.projectId}` : '#top'
+      return this.projectId ? `/projects/${this.projectId}` : '/'
     }
   },
   watch: {
@@ -84,7 +85,7 @@ export default {
       } else if (e.key === 'End') {
         this.index = this.slides.length - 1
       } else if (e.key === 'Escape' && !document.fullscreenElement) {
-        window.location.hash = this.exitHref
+        navigate(this.exitHref)
       }
     },
     onClick(e) {

@@ -7,7 +7,7 @@
         <a
           v-for="project in cards"
           :key="project.id"
-          :href="project.href || `#/projects/${project.id}`"
+          :href="project.href || `/projects/${project.id}`"
           class="card"
         >
           <div class="thumb">

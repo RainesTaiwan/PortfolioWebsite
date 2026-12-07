@@ -10,12 +10,12 @@
       </h1>
       <p class="lead">{{ $t(profile.summary) }}</p>
       <div class="actions no-print">
-        <a href="#/journey" class="btn btn-primary">{{ $u('navJourney') }}</a>
-        <a href="#projects" class="btn btn-ghost">{{ $u('viewProjects') }}</a>
+        <a href="/journey" class="btn btn-primary">{{ $u('navJourney') }}</a>
+        <a href="/#projects" class="btn btn-ghost">{{ $u('viewProjects') }}</a>
         <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost" download>
           {{ $u('downloadResume') }}
         </a>
-        <a href="#/present" class="btn btn-ghost">{{ $u('interviewMode') }}</a>
+        <a href="/present" class="btn btn-ghost">{{ $u('interviewMode') }}</a>
       </div>
     </div>
   </section>

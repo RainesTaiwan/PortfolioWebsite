@@ -1,6 +1,6 @@
 <template>
   <div class="page container">
-    <p class="crumbs"><a href="#/leetcode">← {{ ui.back }}</a> · {{ problem.difficulty }}</p>
+    <p class="crumbs"><a href="/leetcode">← {{ ui.back }}</a> · {{ problem.difficulty }}</p>
     <h1>{{ problem.num }}. {{ problem.title }}</h1>
     <div class="tags"><span v-for="tg in problem.tags" :key="tg" class="chip">{{ tg }}</span></div>
     <p class="lead-text">{{ t(problem.lead) }}</p>
@@ -19,7 +19,7 @@
       <h2>{{ ui.notes }}</h2>
       <div v-html="notesHtml"></div>
     </section>
-    <p class="hint foot"><a href="#/pitfalls">{{ ui.pitfalls }}</a> · {{ ui.foot }}</p>
+    <p class="hint foot"><a href="/pitfalls">{{ ui.pitfalls }}</a> · {{ ui.foot }}</p>
   </div>
 </template>
 

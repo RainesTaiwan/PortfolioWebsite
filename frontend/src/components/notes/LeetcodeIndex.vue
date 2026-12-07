@@ -1,15 +1,15 @@
 <template>
   <div class="page container">
-    <p class="crumbs"><a href="#/journey">← {{ ui.journey }}</a></p>
+    <p class="crumbs"><a href="/journey">← {{ ui.journey }}</a></p>
     <h1>{{ ui.title }}</h1>
     <p class="lead-text">{{ ui.lead }}</p>
-    <p class="hint" style="margin-top:8px">{{ ui.done(ready, total) }} · <a href="#/pitfalls" style="color:var(--accent)">{{ ui.pitfalls }}</a></p>
+    <p class="hint" style="margin-top:8px">{{ ui.done(ready, total) }} · <a href="/pitfalls" style="color:var(--accent)">{{ ui.pitfalls }}</a></p>
     <section v-for="g in groups" :key="g.id" class="grp">
       <h2>{{ t(g.name) }}</h2>
       <p class="hint">{{ t(g.sub) }}</p>
       <ul>
         <li v-for="[num, title] in g.items" :key="num">
-          <a v-if="problems[num]" :href="`#/leetcode/${num}`" class="item">
+          <a v-if="problems[num]" :href="`/leetcode/${num}`" class="item">
             <span class="num">{{ num }}</span><span class="t">{{ title }}</span><span class="d">{{ problems[num].difficulty }}</span><span class="go">{{ ui.open }} →</span>
           </a>
           <div v-else class="item soon">

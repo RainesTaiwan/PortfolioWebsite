@@ -1,7 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/</loc>
-    <lastmod>2026-11-27</lastmod>
-  </url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/journey</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/pitfalls</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/1</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/20</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/49</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/83</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/94</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/102</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/111</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/144</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/145</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/217</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/238</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/242</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/347</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/705</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/706</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/876</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/933</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/leetcode/1047</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

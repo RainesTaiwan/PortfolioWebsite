@@ -7,8 +7,8 @@
         <p>{{ ui.lead(t(j.roles)) }}</p>
         <p class="rule">{{ t(j.rule) }}</p>
         <div class="links">
-          <a class="nbtn" href="#/leetcode">{{ ui.leetcode }} →</a>
-          <a class="nbtn" href="#/pitfalls">{{ ui.pitfalls }} →</a>
+          <a class="nbtn" href="/leetcode">{{ ui.leetcode }} →</a>
+          <a class="nbtn" href="/pitfalls">{{ ui.pitfalls }} →</a>
           <button class="nbtn" @click="jump(`d${j.current}`)">{{ ui.today(j.current) }} →</button>
         </div>
       </div>
@@ -31,7 +31,7 @@
           <div class="tr">
             <span class="k">{{ ui.a }}</span>{{ t(d.a) }}
             <span v-if="d.leetcode.some((n) => problems[n])" class="lc">
-              <a v-for="n in d.leetcode.filter((n) => problems[n])" :key="n" :href="`#/leetcode/${n}`" class="chip">LeetCode {{ n }} →</a>
+              <a v-for="n in d.leetcode.filter((n) => problems[n])" :key="n" :href="`/leetcode/${n}`" class="chip">LeetCode {{ n }} →</a>
             </span>
           </div>
           <div class="tr"><span class="k">{{ ui.b }}</span>{{ t(d.b) }}</div>

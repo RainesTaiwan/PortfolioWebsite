@@ -42,5 +42,7 @@ export const UI = {
   deckHint: { en: '← → to navigate · Esc to exit', zh: '← → 切換 · Esc 離開' },
   experienceSlide: { en: 'Experience', zh: '經歷' },
   thanks: { en: 'Thank you', zh: '謝謝' },
-  questions: { en: 'Questions?', zh: '有任何問題嗎？' }
+  questions: { en: 'Questions?', zh: '有任何問題嗎？' },
+  notFound: { en: 'This page does not exist.', zh: '找不到這個頁面。' },
+  goHome: { en: '← Back to home', zh: '← 回首頁' }
 }

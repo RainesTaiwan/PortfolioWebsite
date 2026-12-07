@@ -2,7 +2,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>© {{ year }} {{ name }}</span>
-      <a href="#top">{{ $u('backToTop') }}</a>
+      <a href="#top" @click.prevent="toTop">{{ $u('backToTop') }}</a>
     </div>
   </footer>
 </template>
@@ -14,6 +14,11 @@ export default {
   name: 'SiteFooter',
   data() {
     return { year: new Date().getFullYear(), name: profile.name }
+  },
+  methods: {
+    toTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 }
 </script>
