@@ -24,7 +24,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-.page { padding: 48px 0 96px; }
+.page { padding-top: 48px; padding-bottom: 96px; }
 .page h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 8px 0 12px; text-wrap: balance; }
 .crumbs { font-size: 14px; color: var(--muted); }
 .crumbs a { color: var(--accent); }
@@ -83,3 +83,14 @@
 .buckets .bk.hot > span { color: var(--n-cur); font-weight: 700; }
 .kv { display: flex; flex-wrap: wrap; gap: 6px; }
 .kv .cell { min-width: 64px; }
+
+/* flashcard body (problem pages and /flashcards) */
+.fcard .q { font-weight: 700; margin-bottom: 6px; }
+.fcard p { margin: 8px 0; }
+.fcard .concept { background: var(--n-nxtbg); border-left: 4px solid var(--n-nxt); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.fcard .diagram, .fcard .fcode { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; font: 13px/1.55 var(--font-mono); overflow-x: auto; white-space: pre; }
+.fcard .diagram { border: 1px dashed var(--n-nxt); }
+.fcard .fcode { background: var(--surface); border: 1px solid var(--border); }
+.fcard .blank { background: var(--accent-soft); color: var(--accent); font-weight: 700; border-radius: 4px; padding: 0 3px; }
+.fcard .ans { background: var(--n-donebg); color: var(--text); font-weight: 700; border-radius: 4px; padding: 0 3px; outline: 2px solid var(--n-done); }
+.fcard code { font-family: var(--font-mono); font-size: 0.88em; background: var(--n-soft); padding: 1px 5px; border-radius: 5px; }

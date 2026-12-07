@@ -29,6 +29,7 @@ const pages = Object.values(problems).filter((p) => p.hasSteps).length
       <a href={href('/journey', lang)} class="btn btn-primary">{ui.open}</a>
       <a href={href('/leetcode', lang)} class="btn btn-ghost">{ui.notes}</a>
       <a href={href('/pitfalls', lang)} class="btn btn-ghost">{ui.pitsBtn}</a>
+      <a href={href('/flashcards', lang)} class="btn btn-ghost">{lang === 'zh' ? '閃卡複習' : 'Flashcards'}</a>
     </div>
   </div>
 </section>

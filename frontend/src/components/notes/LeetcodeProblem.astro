@@ -37,7 +37,7 @@ const ui = UI[lang]
     <h2>{ui.notes}</h2>
     <div set:html={md(t(problem.notes, lang))} />
   </section>
-  <p class="hint foot"><a href={href('/pitfalls', lang)}>{ui.pitfalls}</a> · {ui.foot}</p>
+  <p class="hint foot"><a href={href('/flashcards', lang)}>{lang === 'zh' ? '所有閃卡一起複習' : 'Review all flashcards'} →</a> · <a href={href('/pitfalls', lang)}>{ui.pitfalls}</a> · {ui.foot}</p>
 </div>
 <style>
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }

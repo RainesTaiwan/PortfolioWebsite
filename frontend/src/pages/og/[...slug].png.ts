@@ -26,6 +26,7 @@ function cards(): Record<string, Card> {
     home: { kicker: `${profile.title.en} · ${profile.stack.join(' · ')}`, title: `Hi, I'm ${profile.name}.`, sub: (profile as any).tagline.en },
     journey: { kicker: 'Road to an Offer', title: 'Goal: get an offer', sub: `${done} / ${j.days.length} days done · Updated until I get an offer` },
     leetcode: { kicker: 'LeetCode Visual Notes', title: `${Object.keys(problems).length} problems, step by step`, sub: 'Interactive walkthroughs of each Python solution, grouped by data structure.' },
+    flashcards: { kicker: 'Road to an Offer', title: 'Flashcards', sub: `Spaced repetition for ${Object.keys(problems).length} LeetCode problems and ${pit.items.length} pitfalls — Anki-style, in the browser.` },
     pitfalls: { kicker: 'Road to an Offer', title: 'Pitfalls I hit', sub: `${pit.items.length} real mistakes: what I saw, the cause, and the fix.` }
   }
   for (const p of Object.values(problems) as any[]) {

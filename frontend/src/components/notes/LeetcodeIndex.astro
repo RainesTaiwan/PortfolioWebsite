@@ -14,7 +14,7 @@ const ready = Object.keys(problems).length
   <p class="crumbs"><a href={href('/journey', lang)}>← {ui.journey}</a></p>
   <h1>{ui.title}</h1>
   <p class="lead-text">{ui.lead}</p>
-  <p class="hint" style="margin-top:8px">{ui.done(ready, total)} · <a href={href('/pitfalls', lang)} style="color:var(--accent)">{ui.pitfalls}</a></p>
+  <p class="hint" style="margin-top:8px">{ui.done(ready, total)} · <a href={href('/pitfalls', lang)} style="color:var(--accent)">{ui.pitfalls}</a> · <a href={href('/flashcards', lang)} style="color:var(--accent)">{lang === 'zh' ? '閃卡複習' : 'Review flashcards'} →</a></p>
   {groups.map((g) => (
     <section class="grp">
       <h2>{t(g.name, lang)}</h2>
