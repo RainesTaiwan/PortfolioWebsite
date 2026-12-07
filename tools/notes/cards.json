@@ -1,0 +1,164 @@
+{
+ "1047": {
+  "title": "Remove All Adjacent Duplicates In String",
+  "code": "def removeDuplicates(s):\n    stack = []\n    for c in s:\n        if [[c1::stack and stack[-1] == c::stack not empty AND top equals c]]:\n            [[c2::stack.pop()::remove the top]]\n        else:\n            [[c3::stack.append(c)::push c]]\n    return [[c4::\"\".join(stack)::turn the list back into a string]]",
+  "notes": "Stack: the top is the most recent letter kept. If the new letter equals the top, they cancel out.",
+  "src": "D18",
+  "ds": "Stack",
+  "idea": "The stack top is the most recent letter kept; a new letter equal to the top cancels it (pop), otherwise push.",
+  "diagram": " [LeetCode 1047 stack]            [Real world: undo stack in an editor]\n s = \"abbaca\"\n read a: push      | a |          | type \"b\" |  <-- Ctrl+Z removes the top\n read b: push      | b |          | type \"a\" |      (most recent first)\n                   | a |          +----------+\n read b: top==b -> pop  | a |\n read a: top==a -> pop  (empty)\n read c, a: push   | a |\n                   | c |   -> \"ca\""
+ },
+ "20": {
+  "title": "Valid Parentheses",
+  "code": "def isValid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for c in s:\n        if [[c1::c in pairs::is c a CLOSING bracket? (check the dict, not the stack)]]:\n            if [[c2::not stack or stack.pop() != pairs[c]::empty stack, or top is not the matching opener]]:\n                return False\n        else:\n            [[c3::stack.append(c)::opening bracket → push]]\n    return [[c4::not stack::valid only if nothing is left open]]",
+  "notes": "pairs maps closer → opener. Common mistake: writing <code>c in stack</code> instead of <code>c in pairs</code>.",
+  "src": "D18",
+  "ds": "Stack + dict (closer → opener)",
+  "idea": "The most recently opened bracket must be closed first (LIFO), so each closer must match the stack top.",
+  "diagram": " [LeetCode 20 stack]              [Real IDE / compiler stack]\n s = \"{[]\"                        |  ('[', line 15, col 8) | <-- points to the\n read {  push   | '[' |           |  ('{', line 12, col 4) |     unclosed bracket\n read [  push   | '{' |           +------------------------+\n                +-----+\n read ]  pairs[']']=='[' == top -> pop\n end: stack not empty -> False ('{' never closed)"
+ },
+ "933": {
+  "title": "Number of Recent Calls",
+  "code": "from collections import deque\nclass RecentCounter:\n    def __init__(self):\n        self.q = [[c1::deque()::a queue]]\n    def ping(self, t):\n        [[c2::self.q.append(t)::add the new request at the right]]\n        while [[c3::self.q[0] < t - 3000::oldest request is out of the window]]:\n            [[c4::self.q.popleft()::remove from the LEFT (FIFO)]]\n        return len(self.q)",
+  "notes": "Queue (FIFO): old requests leave from the left, new ones enter on the right.",
+  "src": "D18",
+  "ds": "Queue (deque)",
+  "idea": "Requests arrive in time order, so expired ones are always at the front; drop them from the left (FIFO) to keep only [t-3000, t].",
+  "diagram": " [LeetCode 933 queue, window = 3000 ms]   [Real world: bank number line]\n  ping(3002):  window [2, 3002]\n  front -> | 1 | 100 | 3001 | 3002 | <- back    first in line is served\n            ^ 1 < 2: popleft()                   (leaves) first: FIFO\n           | 100 | 3001 | 3002 |  -> return 3"
+ },
+ "876": {
+  "title": "Middle of the Linked List",
+  "code": "def middleNode(head):\n    slow = fast = head\n    while [[c1::fast and fast.next::fast can still take 2 steps]]:\n        slow = [[c2::slow.next::1 step]]\n        fast = [[c3::fast.next.next::2 steps]]\n    return [[c4::slow::who is in the middle?]]",
+  "notes": "Fast/slow pointers: when fast reaches the end, slow has walked half the distance.",
+  "src": "D19",
+  "ds": "Linked list + fast/slow pointers",
+  "idea": "Fast moves 2 steps while slow moves 1; when fast reaches the end, slow has covered half the list.",
+  "diagram": " [LeetCode 876 fast/slow pointers]       [Real world: two runners]\n  1 -> 2 -> 3 -> 4 -> 5 -> None          runner B is 2x as fast as A;\n  S,F                                    when B finishes the track,\n       S    F                            A is exactly at the halfway mark\n            S         F\n  F.next is None -> stop, slow = 3"
+ },
+ "83": {
+  "title": "Remove Duplicates from Sorted List",
+  "code": "def deleteDuplicates(head):\n    cur = head\n    while cur and cur.next:\n        if [[c1::cur.val == cur.next.val::next node has the same value]]:\n            [[c2::cur.next = cur.next.next::skip (unlink) the duplicate]]\n        else:\n            [[c3::cur = cur.next::move forward only when different]]\n    return [[c4::head::return the start of the list]]",
+  "notes": "Sorted ⇒ duplicates are adjacent. Do NOT move cur after skipping — there may be 3 equal values in a row.",
+  "src": "D19",
+  "ds": "Linked list",
+  "idea": "The list is sorted, so duplicates are adjacent; unlink the next node while it has the same value.",
+  "diagram": " [LeetCode 83 sorted linked list]        [Real world: sorted shelf]\n  cur\n  1 -> 1 -> 1 -> 2 -> 3                  same SKUs stand next to each other,\n  cur.val == cur.next.val                so you only compare neighbours\n  1 ---------> 1 -> 2 -> 3   (unlink)\n  1 ---------------> 2 -> 3   (unlink again, cur stays)\n  then cur moves to 2, 3"
+ },
+ "705": {
+  "title": "Design HashSet",
+  "code": "class MyHashSet:\n    def __init__(self):\n        self.size = 1000\n        self.buckets = [[c1::[[] for _ in range(self.size)]::one NEW empty list per bucket]]\n    def _bucket(self, key):\n        return self.buckets[[[c2::key % self.size::which bucket index?]]]\n    def add(self, key):\n        b = self._bucket(key)\n        if [[c3::key not in b::avoid duplicates]]:\n            b.append(key)\n    def remove(self, key):\n        b = self._bucket(key)\n        if key in b:\n            [[c4::b.remove(key)::delete the value from the bucket list]]\n    def contains(self, key):\n        return key in self._bucket(key)",
+  "notes": "Separate chaining: each bucket is a list. Never write <code>[[]] * n</code> (all buckets would be the same list).",
+  "src": "D20",
+  "ds": "Hash table with separate chaining (array of lists)",
+  "idea": "key % size picks a bucket; each bucket is a list that stores the keys that land there.",
+  "diagram": " [LeetCode 705 hash set, separate chaining]  [Real world: locker room]\n  size = 1000, bucket = key % size           locker number = key % 1000\n  buckets[0]   -> [ ]                        several people may share a\n  buckets[1]   -> [1, 1001]   <- collision   locker; check the items inside\n  buckets[2]   -> [2]\n  ...\n  contains(1001): go to bucket 1, scan the list"
+ },
+ "706": {
+  "title": "Design HashMap",
+  "code": "class MyHashMap:\n    def __init__(self):\n        self.size = 1000\n        self.buckets = [[] for _ in range(self.size)]\n    def put(self, key, value):\n        b = self.buckets[key % self.size]\n        for pair in b:\n            if pair[0] == key:\n                [[c1::pair[1] = value::key exists → update its value]]\n                return\n        [[c2::b.append([key, value])::new key → store a [key, value] pair]]\n    def get(self, key):\n        for k, v in self.buckets[key % self.size]:\n            if k == key:\n                [[c3::return v::found]]\n        return [[c4::-1::value for a missing key]]\n    def remove(self, key):\n        b = self.buckets[key % self.size]\n        for i, (k, v) in enumerate(b):\n            if k == key:\n                b.pop(i)\n                return",
+  "notes": "Each bucket stores [key, value] lists (a list, not a tuple, so the value can be updated in place).",
+  "src": "D20",
+  "ds": "Hash table with separate chaining (buckets of [key, value])",
+  "idea": "key % size picks a bucket; search the bucket for the key to update, read, or delete its pair.",
+  "diagram": " [LeetCode 706 hash map, buckets of [key, value]]   [Real world: warehouse zone]\n  buckets[1] -> [ [1, 10], [1001, 7] ]              zone = SKU % 1000\n  buckets[2] -> [ [2, 5] ]                          each zone has a list of\n  put(1001, 9): bucket 1, key found -> value = 9    (SKU, quantity) cards\n  get(3): bucket 3 empty -> -1"
+ },
+ "217": {
+  "title": "Contains Duplicate",
+  "code": "def containsDuplicate(nums):\n    seen = [[c1::set()::an empty set (not {})]]\n    for n in nums:\n        if [[c2::n in seen::already seen?]]:\n            return True\n        [[c3::seen.add(n)::remember it (sets use add, not append)]]\n    return False",
+  "notes": "set lookup is O(1) on average, so the whole thing is O(n). Note: <code>{}</code> is an empty dict, not a set.",
+  "src": "D21",
+  "ds": "Hash set",
+  "idea": "Set membership is O(1) on average; if a number was already seen, it is a duplicate.",
+  "diagram": " [LeetCode 217 hash set]                 [Real world: guest check-in list]\n  nums = [1, 2, 3, 1]                    \"Have I seen this ID today?\"\n  seen = {}        -> add 1              O(1) lookup instead of\n  seen = {1}       -> add 2              re-reading the whole list\n  seen = {1,2}     -> add 3\n  seen = {1,2,3}   -> 1 in seen -> True"
+ },
+ "242": {
+  "title": "Valid Anagram",
+  "code": "def isAnagram(s, t):\n    if [[c1::len(s) != len(t)::quick reject]]:\n        return False\n    count = {}\n    for c in s:\n        count[c] = [[c2::count.get(c, 0) + 1::add one; missing key starts at 0]]\n    for c in t:\n        count[c] = [[c3::count.get(c, 0) - 1::subtract one]]\n    return [[c4::all(v == 0 for v in count.values())::every letter must cancel out]]",
+  "notes": "Count up for s, count down for t; an anagram leaves every count at 0.",
+  "src": "D21",
+  "ds": "Hash map (character counts)",
+  "idea": "Count up for s and down for t; anagrams leave every count at exactly 0.",
+  "diagram": " [LeetCode 242 count map]                [Real world: stock-take]\n  s = \"anagram\"  t = \"nagaram\"           goods in (+1) / goods out (-1);\n  after s: {a:3, n:1, g:1, r:1, m:1}     a perfect match leaves every\n  after t: {a:0, n:0, g:0, r:0, m:0}     SKU count at 0\n  all zero -> True"
+ },
+ "1": {
+  "title": "Two Sum",
+  "code": "def twoSum(nums, target):\n    seen = {}                      # value -> index\n    for i, n in [[c1::enumerate(nums)::loop with index AND value]]:\n        if [[c2::target - n in seen::is the partner already seen?]]:\n            return [[c3::[seen[target - n], i]::partner's index first, then current]]\n        [[c4::seen[n] = i::remember this value's index]]",
+  "notes": "Check BEFORE storing, so a number never pairs with itself.",
+  "src": "D21",
+  "ds": "Hash map (value → index)",
+  "idea": "For each number, look up its complement target - n among numbers already seen.",
+  "diagram": " [LeetCode 1 hash map value -> index]    [Real world: find a partner]\n  nums = [2, 7, 11, 15], target = 9      \"I need 7. Has anyone with 7\n  i=0 n=2: need 7, seen={}   -> store {2:0}    already checked in?\"\n  i=1 n=7: need 2, 2 in seen -> [0, 1]"
+ },
+ "144": {
+  "title": "Binary Tree Preorder Traversal",
+  "code": "def preorderTraversal(root):\n    res = []\n    def dfs(node):\n        if [[c1::not node::base case: empty spot]]:\n            return\n        [[c2::res.append(node.val)::visit ROOT first]]\n        [[c3::dfs(node.left)::then left subtree]]\n        [[c4::dfs(node.right)::then right subtree]]\n    dfs(root)\n    return res",
+  "notes": "Same DFS template for all three orders; only the position of <code>res.append(node.val)</code> changes: preorder = before both calls, inorder = between, postorder = after.",
+  "src": "D22",
+  "ds": "Binary tree + recursive DFS",
+  "idea": "Preorder visits the root BEFORE both recursive calls (root → left → right).",
+  "diagram": " [LeetCode 144 preorder: ROOT, left, right]   [Real world: org chart briefing]\n\n        1\n         \\\n          2          example root = [1,null,2,3]\n         /\n        3\n\n  visit 1 -> go left (none) -> go right: visit 2 -> left: visit 3\n  result [1, 2, 3]          manager speaks first, then each team in order"
+ },
+ "94": {
+  "title": "Binary Tree Inorder Traversal",
+  "code": "def inorderTraversal(root):\n    res = []\n    def dfs(node):\n        if not node:\n            return\n        [[c1::dfs(node.left)::left subtree first]]\n        [[c2::res.append(node.val)::root in the MIDDLE (value, not the node)]]\n        [[c3::dfs(node.right)::right subtree last]]\n    dfs(root)\n    return res",
+  "notes": "Same DFS template for all three orders; only the position of <code>res.append(node.val)</code> changes: preorder = before both calls, inorder = between, postorder = after.",
+  "src": "D23",
+  "ds": "Binary tree + recursive DFS",
+  "idea": "Inorder visits the root BETWEEN the two recursive calls (left → root → right).",
+  "diagram": " [LeetCode 94 inorder: left, ROOT, right]     [Real world: BST = sorted shelf]\n\n        1\n         \\\n          2          example root = [1,null,2,3]\n         /\n        3\n\n  left of 1 (none) -> 1 -> subtree 2: left 3 -> 2\n  result [1, 3, 2]          on a BST, inorder reads values in sorted order"
+ },
+ "145": {
+  "title": "Binary Tree Postorder Traversal",
+  "code": "def postorderTraversal(root):\n    res = []\n    def dfs(node):\n        if not node:\n            return\n        [[c1::dfs(node.left)::left subtree]]\n        [[c2::dfs(node.right)::right subtree]]\n        [[c3::res.append(node.val)::root LAST]]\n    dfs(root)\n    return res",
+  "notes": "Same DFS template for all three orders; only the position of <code>res.append(node.val)</code> changes: preorder = before both calls, inorder = between, postorder = after.",
+  "src": "D22",
+  "ds": "Binary tree + recursive DFS",
+  "idea": "Postorder visits the root AFTER both recursive calls (left → right → root).",
+  "diagram": " [LeetCode 145 postorder: left, right, ROOT]  [Real world: delete folders]\n\n        1\n         \\\n          2          example root = [1,null,2,3]\n         /\n        3\n\n  children first: 3 -> 2 -> then root 1\n  result [3, 2, 1]          you must empty sub-folders before the parent"
+ },
+ "102": {
+  "title": "Binary Tree Level Order Traversal",
+  "code": "from collections import deque\ndef levelOrder(root):\n    if not root:\n        return [[c1::[]::empty tree]]\n    res = []\n    q = deque([root])\n    while q:\n        level = []\n        for _ in [[c2::range(len(q))::fix this level's size BEFORE adding children]]:\n            node = [[c3::q.popleft()::FIFO]]\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        [[c4::res.append(level)::after the for loop, still inside while]]\n    return res",
+  "notes": "Forgetting the empty-tree check puts None into the queue → 'NoneType' has no attribute 'val'.",
+  "src": "D23",
+  "ds": "Binary tree + BFS with a queue",
+  "idea": "Freeze len(q) at the start of each round so exactly one level is processed per loop.",
+  "diagram": " [LeetCode 102 BFS, one level per round]      [Real world: call by batch]\n        3                  round 1: q=[3]       -> level [3]\n       / \\                 round 2: q=[9,20]    -> level [9,20]\n      9   20               round 3: q=[15,7]    -> level [15,7]\n         /  \\              len(q) is frozen at the start of each round,\n        15   7             so children added now wait for the next round"
+ },
+ "111": {
+  "title": "Minimum Depth of Binary Tree",
+  "code": "from collections import deque\ndef minDepth(root):\n    if not root:\n        return 0\n    q = deque([root])\n    depth = 1\n    while q:\n        for _ in range(len(q)):\n            node = q.popleft()\n            if [[c1::not node.left and not node.right::leaf test (and, not or)]]:\n                return [[c2::depth::first leaf found = shallowest]]\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        [[c3::depth += 1::after finishing a whole level]]",
+  "notes": "BFS goes shallow → deep, so the first leaf reached is the answer. A root with only one child is NOT a leaf.",
+  "src": "D23",
+  "ds": "Binary tree + BFS with a queue",
+  "idea": "BFS explores shallow to deep, so the first leaf reached is at the minimum depth.",
+  "diagram": " [LeetCode 111 BFS stops at the first leaf]   [Real world: nearest exit]\n        3        depth 1                      search the building floor by\n       / \\                                    floor; the first exit you\n      9   20     depth 2: 9 is a leaf -> 2    find is the closest one\n         /  \\\n        15   7\n  trap: 2 -> 3 -> 4 -> 5 -> 6 (only right children): answer 5, not 1"
+ },
+ "49": {
+  "title": "Group Anagrams",
+  "code": "from collections import defaultdict\ndef groupAnagrams(strs):\n    groups = [[c1::defaultdict(list)::missing key → automatic empty list]]\n    for s in strs:\n        key = [[c2::\"\".join(sorted(s))::sorted letters as a STRING]]\n        [[c3::groups[key].append(s)::put s into its group]]\n    return [[c4::list(groups.values())::only the groups, as a list]]",
+  "notes": "sorted() returns a list; a list can't be a dict key (unhashable), so join it into a string.",
+  "src": "D24",
+  "ds": "Hash map (sorted letters → list of words)",
+  "idea": "Anagrams have identical sorted letters, so the sorted string is a shared group key.",
+  "diagram": " [LeetCode 49 hash map: sorted letters -> group]  [Real world: SKU code]\n  \"eat\" -> \"aet\"  \\                            different box labels, same\n  \"tea\" -> \"aet\"   >-- groups[\"aet\"]           contents -> same SKU, same shelf\n  \"ate\" -> \"aet\"  /\n  \"tan\",\"nat\" -> \"ant\" -> groups[\"ant\"]\n  \"bat\"       -> \"abt\" -> groups[\"abt\"]"
+ },
+ "347": {
+  "title": "Top K Frequent Elements",
+  "code": "def topKFrequent(nums, k):\n    count = {}\n    for n in nums:\n        count[n] = [[c1::count.get(n, 0) + 1::frequency count]]\n    buckets = [[c2::[[] for _ in range(len(nums) + 1)]::index = frequency, 0..len(nums)]]\n    for n, c in count.items():\n        [[c3::buckets[c].append(n)::bucket by FREQUENCY, not by value]]\n    res = []\n    for i in [[c4::range(len(buckets) - 1, 0, -1)::highest frequency down to 1]]:\n        for n in buckets[i]:\n            res.append(n)\n            if len(res) == k:\n                [[c5::return res::stop both loops at once]]",
+  "notes": "Bucket sort is O(n): the frequency itself is the bucket index, so no sorting is needed.",
+  "src": "D25",
+  "ds": "Hash map (counts) + bucket array",
+  "idea": "Use the frequency itself as the array index (bucket sort), then scan from high to low: O(n), no sorting.",
+  "diagram": " [LeetCode 347 bucket sort by frequency]      [Real world: pick fast movers]\n  nums = [1,1,1,2,2,3], k = 2                 shelf level = how many times\n  count = {1:3, 2:2, 3:1}                     an item sold; pick from the\n  index : 0    1    2    3    4  5  6         top level down\n  bucket: []  [3]  [2]  [1]   [] [] []\n                         <-- scan from 6 down: take 1, take 2 -> [1, 2]"
+ },
+ "238": {
+  "title": "Product of Array Except Self",
+  "code": "def productExceptSelf(nums):\n    n = len(nums)\n    res = [[c1::[1] * n::multiplication starts from 1]]\n    left = 1\n    for i in range(n):\n        [[c2::res[i] = left::write BEFORE multiplying itself in]]\n        left *= nums[i]\n    right = 1\n    for i in [[c3::range(n - 1, -1, -1)::right to left, including index 0]]:\n        [[c4::res[i] *= right::multiply, don't overwrite]]\n        right *= nums[i]\n    return res",
+  "notes": "answer[i] = (product of everything left of i) × (product of everything right of i).",
+  "src": "D26",
+  "ds": "Array + prefix/suffix products",
+  "idea": "answer[i] = product of everything left of i × product of everything right of i, built in two passes.",
+  "diagram": " [LeetCode 238 prefix x suffix]               [Real world: conveyor belt]\n  nums      [ 1,  2,  3,  4 ]\n  left  ->  [ 1,  1,  2,  6 ]   product of everything to the LEFT of i\n  right <-  [24, 12,  4,  1 ]   product of everything to the RIGHT of i\n  answer    [24, 12,  8,  6 ]   = left x right   (no division needed)"
+ }
+}

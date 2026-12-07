@@ -78,14 +78,14 @@ export const projects = [
 // 專案區額外的卡片：直接連到外部頁面（不產生案例頁，也不進簡報）。
 export const projectLinks = [
   {
-    id: 'leetcode-visual-notes',
-    title: 'LeetCode Visual Notes',
-    summary: 'Step-by-step interactive walkthroughs of classic LeetCode problems: the data structure is drawn and the running line of Python code is highlighted at every step.',
-    role: 'Learning notes',
-    period: '2026',
-    tech: ['Python', 'Data Structures', 'JavaScript'],
+    id: 'road-to-an-offer',
+    title: 'Road to an Offer — Learning Map',
+    summary: 'Goal: get an offer. An 84-day public learning log — Python & LeetCode with interactive visual notes and flashcards, GCP and a cloud AI project, system design and interview prep — plus every pitfall hit along the way.',
+    role: 'Learning log',
+    period: '2026–2027',
+    tech: ['Python', 'LeetCode', 'GCP', 'RAG'],
     image: '',
-    href: '/leetcode/',
-    cta: 'Open the notes →'
+    href: '/learn/',
+    cta: 'Open the learning map →'
   }
 ]

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road to an Offer · 學習地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../leetcode/assets/viz.css">
+<style>
+.goal{background:light-dark(#0f2a1a,#0c2216);color:#eafff1;border-radius:18px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.goal{grid-template-columns:minmax(0,1fr)}}
+.goal .crumb a{color:#9ff0bf}
+.goal h1{font-size:clamp(34px,5vw,52px);margin:6px 0}
+.goal h1 span{color:#4ade80}
+.goal p{margin:6px 0;color:#c6efd5;max-width:60ch}
+.meter{background:rgba(255,255,255,.12);border-radius:999px;height:14px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:#4ade80;border-radius:999px}
+.big{font:700 clamp(40px,6vw,64px)/1 'JetBrains Mono',monospace;color:#4ade80}
+.small{font-size:14px;color:#a7d9b9}
+.lanes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lanes a{background:rgba(255,255,255,.1);color:#eafff1;border-color:rgba(255,255,255,.2)}
+.wkbar{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+.wkbar a{flex:1 1 56px;text-align:center;padding:8px 4px;border-radius:8px;background:var(--card);border:1px solid var(--line);font:600 13px 'JetBrains Mono',monospace;text-decoration:none;color:var(--ink);min-height:44px}
+.wkbar a.on{background:var(--donebg);border-color:var(--done)}
+.wkbar a.cur{background:var(--curbg);border-color:var(--cur)}
+.wk{margin-top:22px}
+.wk header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wk h2{font-size:22px;margin:0}
+.wk header p{margin:0;color:var(--mute)}
+.wp{margin-left:auto;font:600 14px 'JetBrains Mono',monospace;color:var(--mute)}
+.wk ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.wk li{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:6px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px 14px}
+@media(max-width:760px){.wk li{grid-template-columns:minmax(0,1fr)}}
+.wk li.done{border-left-color:var(--done)}
+.wk li.now{border-left-color:var(--cur);background:var(--curbg)}
+.dn{display:flex;flex-direction:column;gap:2px}
+.dn b{font:700 18px 'JetBrains Mono',monospace}
+.dn span{font-size:13px;color:var(--mute)}
+.dn em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
+li.done .dn em{color:var(--done)} li.now .dn em{color:var(--cur)}
+.tr{font-size:15px}
+.k{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.finish{margin-top:26px;text-align:center;padding:24px;border-radius:16px;background:var(--donebg);border:2px dashed var(--done);font-size:20px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="goal">
+    <div>
+      <div class="crumb"><a href="/">← 回到作品集</a></div>
+      <h1>Goal: <span>Get an offer</span></h1>
+      <p>3 個月、84 天的學習地圖，目標只有一個：拿到 AI / FDE / 後端工程師的 offer。每天兩條線同時前進——<b>A 程式與演算法</b>（Python、LeetCode）和 <b>B 藍圖</b>（GCP、雲端 AI 專案、系統設計、履歷、面試）。</p>
+      <p>完成標準：A 程式題跑過全部測資＋觀念題 100%；B 當天產出完成。兩條都完成才算一天。</p>
+      <div class="lanes"><a class="btn" href="../leetcode/">LeetCode 視覺化筆記 →</a><a class="btn" href="../leetcode/pitfalls.html">踩過的坑 →</a><a class="btn" href="#d26">跳到今天 D26 →</a></div>
+    </div>
+    <div>
+      <div class="big">16<span style="font-size:.5em">/84</span></div>
+      <div class="meter"><i style="width:19%"></i></div>
+      <div class="small">已完成 19% · 截止 2027-02-15 · Updated until I get an offer</div>
+    </div>
+  </section>
+  <nav class="wkbar" aria-label="週次"><a href="#w1" class="on">W1</a><a href="#w2" class="on">W2</a><a href="#w3" class="cur">W3</a><a href="#w4" class="">W4</a><a href="#w5" class="">W5</a><a href="#w6" class="">W6</a><a href="#w7" class="">W7</a><a href="#w8" class="">W8</a><a href="#w9" class="">W9</a><a href="#w10" class="">W10</a><a href="#w11" class="">W11</a><a href="#w12" class="">W12</a></nav>
+  <section class="wk" id="w1"><header><h2>Week 1</h2><p>Python 基礎＋GCP 環境</p><span class="wp">7 / 7</span></header><ol><li class="done" id="d10"><div class="dn"><b>D10</b><span>11/24</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>Python 程式結構、print、變數與型別</div><div class="tr"><span class="k">B 藍圖</span>GCP 帳號、建立專案、預算警示、gcloud CLI；Obsidian 筆記庫＋git 第一次 commit</div></li><li class="done" id="d11"><div class="dn"><b>D11</b><span>11/25</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>if / elif / else、比較與邏輯運算</div><div class="tr"><span class="k">B 藍圖</span>FastAPI Hello World（本機）</div></li><li class="done" id="d12"><div class="dn"><b>D12</b><span>11/26</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>for / while / range、break / continue</div><div class="tr"><span class="k">B 藍圖</span>Cloud Run：把 FastAPI 部署上雲</div></li><li class="done" id="d13"><div class="dn"><b>D13</b><span>11/27</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>list：索引、len、走訪、加總／計數／找最大</div><div class="tr"><span class="k">B 藍圖</span>Cloud Storage：上傳／讀取檔案</div></li><li class="done" id="d14"><div class="dn"><b>D14</b><span>11/28</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>函式 def＋dict / set 查表與計數</div><div class="tr"><span class="k">B 藍圖</span>IAM（服務帳號、最小權限）＋BigQuery</div></li><li class="done" id="d15"><div class="dn"><b>D15</b><span>11/29</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>class 與物件入門</div><div class="tr"><span class="k">B 藍圖</span>整理第 1 週筆記</div></li><li class="done" id="d16"><div class="dn"><b>D16</b><span>11/30</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>字串常用操作；倉庫小專案</div><div class="tr"><span class="k">B 藍圖</span>白話說明 GCP 如何滿足金融／製造業資安合規</div></li></ol></section><section class="wk" id="w2"><header><h2>Week 2</h2><p>資料結構入門＋Vertex AI</p><span class="wp">7 / 7</span></header><ol><li class="done" id="d17"><div class="dn"><b>D17</b><span>12/01</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>遞迴入門：看懂「進去、出來」</div><div class="tr"><span class="k">B 藍圖</span>VPC Service Controls 與資料外洩防護</div></li><li class="done" id="d18"><div class="dn"><b>D18</b><span>12/02</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>deque 佇列與堆疊、Big-O；LeetCode <a href="../leetcode/1047.html">1047</a>、<a href="../leetcode/20.html">20</a>、<a href="../leetcode/933.html">933</a></div><div class="tr"><span class="k">B 藍圖</span>Vertex AI 入門：用 Python 呼叫 Gemini API</div></li><li class="done" id="d19"><div class="dn"><b>D19</b><span>12/03</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>Linked List：LeetCode 876、83</div><div class="tr"><span class="k">B 藍圖</span>Vertex AI 的資料使用與隱私條款</div></li><li class="done" id="d20"><div class="dn"><b>D20</b><span>12/04</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>Hash 原理：LeetCode 705、706</div><div class="tr"><span class="k">B 藍圖</span>Python async / await 基礎</div></li><li class="done" id="d21"><div class="dn"><b>D21</b><span>12/05</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 217、242、1；不看骨架重寫 1047、20、933</div><div class="tr"><span class="k">B 藍圖</span>第 1–2 週檢核：GCP 基礎環境、資安合規說明</div></li><li class="done" id="d22"><div class="dn"><b>D22</b><span>12/06</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>二元樹 DFS：LeetCode 144、145</div><div class="tr"><span class="k">B 藍圖</span>PKM AI 專案規劃：需求、範圍、架構</div></li><li class="done" id="d23"><div class="dn"><b>D23</b><span>12/07</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>二元樹 BFS：LeetCode 94、102、111</div><div class="tr"><span class="k">B 藍圖</span>GitHub repo、FastAPI 骨架、CI/CD（GitHub Actions＋WIF）、Secret Manager</div></li></ol></section><section class="wk" id="w3"><header><h2>Week 3</h2><p>Arrays &amp; Hashing＋RAG</p><span class="wp">2 / 7</span></header><ol><li class="done" id="d24"><div class="dn"><b>D24</b><span>12/08</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 49</div><div class="tr"><span class="k">B 藍圖</span>RAG 基礎：切塊、Embedding、向量檢索</div></li><li class="done" id="d25"><div class="dn"><b>D25</b><span>12/09</span><em>完成</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 347</div><div class="tr"><span class="k">B 藍圖</span>文件匯入：Cloud Storage、Markdown 依標題切塊、PDF</div></li><li class="now" id="d26"><div class="dn"><b>D26</b><span>12/10</span><em>進行中</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 238</div><div class="tr"><span class="k">B 藍圖</span>Hybrid Search（關鍵字＋向量）</div></li><li class="todo" id="d27"><div class="dn"><b>D27</b><span>12/11</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 128</div><div class="tr"><span class="k">B 藍圖</span>Reranking</div></li><li class="todo" id="d28"><div class="dn"><b>D28</b><span>12/12</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 11；本週錯題重做；第一次計時 25 分鐘</div><div class="tr"><span class="k">B 藍圖</span>README 與架構圖第一版</div></li><li class="todo" id="d29"><div class="dn"><b>D29</b><span>12/13</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 125、167（Two Pointers 入門）</div><div class="tr"><span class="k">B 藍圖</span>Grounding：回答附引用來源</div></li><li class="todo" id="d30"><div class="dn"><b>D30</b><span>12/14</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 15</div><div class="tr"><span class="k">B 藍圖</span>PKM 筆記問答 MVP 上線：登入驗證、執行個體上限、專用服務帳號</div></li></ol></section><section class="wk" id="w4"><header><h2>Week 4</h2><p>Sliding Window / Stack＋Agent</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d31"><div class="dn"><b>D31</b><span>12/15</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 121（Sliding Window 入門）</div><div class="tr"><span class="k">B 藍圖</span>Agent 基礎：tool calling、ReAct</div></li><li class="todo" id="d32"><div class="dn"><b>D32</b><span>12/16</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 3</div><div class="tr"><span class="k">B 藍圖</span>Multi-Agent：LangGraph 或 Google ADK 入門</div></li><li class="todo" id="d33"><div class="dn"><b>D33</b><span>12/17</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode <a href="../leetcode/20.html">20</a>、155</div><div class="tr"><span class="k">B 藍圖</span>工具代理：查錯題卡、查進度、建立新筆記</div></li><li class="todo" id="d34"><div class="dn"><b>D34</b><span>12/18</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 739（單調堆疊）</div><div class="tr"><span class="k">B 藍圖</span>多代理協作：檢索代理＋出題代理</div></li><li class="todo" id="d35"><div class="dn"><b>D35</b><span>12/19</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 424、150；錯題重做</div><div class="tr"><span class="k">B 藍圖</span>評估報告第一版；修正最差的 3 類錯誤</div></li><li class="todo" id="d36"><div class="dn"><b>D36</b><span>12/20</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 704</div><div class="tr"><span class="k">B 藍圖</span>防幻覺護欄：拒答、引用檢查、輸入驗證</div></li><li class="todo" id="d37"><div class="dn"><b>D37</b><span>12/21</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 74、153</div><div class="tr"><span class="k">B 藍圖</span>自動化評估：測試問題集、準確率與引用正確率</div></li></ol></section><section class="wk" id="w5"><header><h2>Week 5</h2><p>Linked List / Tree＋履歷與投遞</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d38"><div class="dn"><b>D38</b><span>12/22</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 206、21</div><div class="tr"><span class="k">B 藍圖</span>可觀測性：log、延遲、token 用量</div></li><li class="todo" id="d39"><div class="dn"><b>D39</b><span>12/23</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 141、19</div><div class="tr"><span class="k">B 藍圖</span>README、架構圖、評估報告定稿</div></li><li class="todo" id="d40"><div class="dn"><b>D40</b><span>12/24</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 226、104</div><div class="tr"><span class="k">B 藍圖</span>履歷：用 XYZ 寫法寫 PKM AI 專案</div></li><li class="todo" id="d41"><div class="dn"><b>D41</b><span>12/25</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 100、572</div><div class="tr"><span class="k">B 藍圖</span>履歷：過往經歷補上量化數據</div></li><li class="todo" id="d42"><div class="dn"><b>D42</b><span>12/26</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 143、105；錯題重做；計時 30 分鐘</div><div class="tr"><span class="k">B 藍圖</span>履歷英文版、LinkedIn 更新、內推準備</div></li><li class="todo" id="d43"><div class="dn"><b>D43</b><span>12/27</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 235、98</div><div class="tr"><span class="k">B 藍圖</span>寫內推請求訊息</div></li><li class="todo" id="d44"><div class="dn"><b>D44</b><span>12/28</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 230、199</div><div class="tr"><span class="k">B 藍圖</span>投遞目標職缺；列出其他 AI / FDE / 後端職缺</div></li></ol></section><section class="wk" id="w6"><header><h2>Week 6</h2><p>Heap / 回溯＋AI 系統設計</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d45"><div class="dn"><b>D45</b><span>12/29</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 703（heapq 入門）</div><div class="tr"><span class="k">B 藍圖</span>AI 系統設計：延遲 vs. 成本</div></li><li class="todo" id="d46"><div class="dn"><b>D46</b><span>12/30</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 215、973</div><div class="tr"><span class="k">B 藍圖</span>AI 系統設計：多租戶資料隔離</div></li><li class="todo" id="d47"><div class="dn"><b>D47</b><span>12/31</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 208</div><div class="tr"><span class="k">B 藍圖</span>AI 系統設計：快取策略、語意快取</div></li><li class="todo" id="d48"><div class="dn"><b>D48</b><span>01/01</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 78（回溯入門）</div><div class="tr"><span class="k">B 藍圖</span>LLMOps：監控 token、延遲、幻覺率</div></li><li class="todo" id="d49"><div class="dn"><b>D49</b><span>01/02</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 79；第一次模擬面試（45 分鐘）</div><div class="tr"><span class="k">B 藍圖</span>架構筆記 #1：金融業端到端 AI 部署</div></li><li class="todo" id="d50"><div class="dn"><b>D50</b><span>01/03</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 46</div><div class="tr"><span class="k">B 藍圖</span>Agentic 系統設計：擴展、安全、防無窮迴圈</div></li><li class="todo" id="d51"><div class="dn"><b>D51</b><span>01/04</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 39</div><div class="tr"><span class="k">B 藍圖</span>投遞其他公司 3–5 間</div></li></ol></section><section class="wk" id="w7"><header><h2>Week 7</h2><p>Graph＋產業架構筆記</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d52"><div class="dn"><b>D52</b><span>01/05</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 200（網格 DFS / BFS）</div><div class="tr"><span class="k">B 藍圖</span>架構筆記 #2：零售業</div></li><li class="todo" id="d53"><div class="dn"><b>D53</b><span>01/06</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 133</div><div class="tr"><span class="k">B 藍圖</span>架構筆記 #3：製造業</div></li><li class="todo" id="d54"><div class="dn"><b>D54</b><span>01/07</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 695、994</div><div class="tr"><span class="k">B 藍圖</span>系統設計模擬：口頭講解 30 分鐘並錄音</div></li><li class="todo" id="d55"><div class="dn"><b>D55</b><span>01/08</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 207（拓撲排序）</div><div class="tr"><span class="k">B 藍圖</span>英文：2 分鐘講完 PKM AI（給工程師）</div></li><li class="todo" id="d56"><div class="dn"><b>D56</b><span>01/09</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 743（Dijkstra 入門）；錯題重做</div><div class="tr"><span class="k">B 藍圖</span>系統設計模擬 #2</div></li><li class="todo" id="d57"><div class="dn"><b>D57</b><span>01/10</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 684（Union Find）</div><div class="tr"><span class="k">B 藍圖</span>英文：同一專案講給高階主管聽</div></li><li class="todo" id="d58"><div class="dn"><b>D58</b><span>01/11</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 417</div><div class="tr"><span class="k">B 藍圖</span>追蹤投遞進度、回覆 Recruiter</div></li></ol></section><section class="wk" id="w8"><header><h2>Week 8</h2><p>DP＋需求訪談</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d59"><div class="dn"><b>D59</b><span>01/12</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 70、746（DP 入門）</div><div class="tr"><span class="k">B 藍圖</span>需求訪談演練：先問商業目標與限制</div></li><li class="todo" id="d60"><div class="dn"><b>D60</b><span>01/13</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 198、213</div><div class="tr"><span class="k">B 藍圖</span>需求訪談演練：排除不合理範圍</div></li><li class="todo" id="d61"><div class="dn"><b>D61</b><span>01/14</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 322</div><div class="tr"><span class="k">B 藍圖</span>需求訪談演練：提出 1 個月可落地的 MVP</div></li><li class="todo" id="d62"><div class="dn"><b>D62</b><span>01/15</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 300</div><div class="tr"><span class="k">B 藍圖</span>英文錄音 #1：架構說明＋需求訪談</div></li><li class="todo" id="d63"><div class="dn"><b>D63</b><span>01/16</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 139；模擬面試 #2</div><div class="tr"><span class="k">B 藍圖</span>完整模擬：需求訪談＋系統設計（60 分鐘）</div></li><li class="todo" id="d64"><div class="dn"><b>D64</b><span>01/17</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 62（2D DP）</div><div class="tr"><span class="k">B 藍圖</span>英文錄音 #2</div></li><li class="todo" id="d65"><div class="dn"><b>D65</b><span>01/18</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>LeetCode 1143</div><div class="tr"><span class="k">B 藍圖</span>英文錄音 #3：回顧太囉嗦、術語太多的地方</div></li></ol></section><section class="wk" id="w9"><header><h2>Week 9</h2><p>計時混合題＋STAR 故事</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d66"><div class="dn"><b>D66</b><span>01/19</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>計時混合題：Arrays / Hashing</div><div class="tr"><span class="k">B 藍圖</span>STAR 故事 #1：從 0 到 1 交付</div></li><li class="todo" id="d67"><div class="dn"><b>D67</b><span>01/20</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>計時混合題：Two Pointers / Sliding Window</div><div class="tr"><span class="k">B 藍圖</span>STAR 故事 #2：跨部門需求溝通</div></li><li class="todo" id="d68"><div class="dn"><b>D68</b><span>01/21</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>計時混合題：Trees</div><div class="tr"><span class="k">B 藍圖</span>STAR 故事 #3：衝突解決</div></li><li class="todo" id="d69"><div class="dn"><b>D69</b><span>01/22</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>計時混合題：Graphs</div><div class="tr"><span class="k">B 藍圖</span>STAR 故事 #4：WMS / ERP 資料一致性難題</div></li><li class="todo" id="d70"><div class="dn"><b>D70</b><span>01/23</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>模擬面試 #3、#4（含模糊需求的小功能實作）</div><div class="tr"><span class="k">B 藍圖</span>行為面試模擬</div></li><li class="todo" id="d71"><div class="dn"><b>D71</b><span>01/24</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>計時混合題：DP</div><div class="tr"><span class="k">B 藍圖</span>STAR 故事 #5：失敗與學到的事</div></li><li class="todo" id="d72"><div class="dn"><b>D72</b><span>01/25</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>錯題庫重做</div><div class="tr"><span class="k">B 藍圖</span>5 個故事英文版定稿（各 2–3 分鐘）</div></li></ol></section><section class="wk" id="w10"><header><h2>Week 10</h2><p>面試模擬</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d73"><div class="dn"><b>D73</b><span>01/26</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（限時 30 分鐘、邊寫邊講）</div><div class="tr"><span class="k">B 藍圖</span>Recruiter screen 常見問題</div></li><li class="todo" id="d74"><div class="dn"><b>D74</b><span>01/27</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（限時 30 分鐘、邊寫邊講）</div><div class="tr"><span class="k">B 藍圖</span>GCP / AI 專業知識複習</div></li><li class="todo" id="d75"><div class="dn"><b>D75</b><span>01/28</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>讀陌生程式碼與系統化除錯</div><div class="tr"><span class="k">B 藍圖</span>專案深挖：面試官會追問的 10 個問題</div></li><li class="todo" id="d76"><div class="dn"><b>D76</b><span>01/29</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（限時 30 分鐘、邊寫邊講）</div><div class="tr"><span class="k">B 藍圖</span>行為面試模擬</div></li><li class="todo" id="d77"><div class="dn"><b>D77</b><span>01/30</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>模擬面試 #5、#6</div><div class="tr"><span class="k">B 藍圖</span>完整模擬面試日</div></li><li class="todo" id="d78"><div class="dn"><b>D78</b><span>01/31</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（限時 30 分鐘、邊寫邊講）</div><div class="tr"><span class="k">B 藍圖</span>系統設計模擬</div></li><li class="todo" id="d79"><div class="dn"><b>D79</b><span>02/01</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>錯題庫重做</div><div class="tr"><span class="k">B 藍圖</span>追蹤所有投遞、安排面試時間</div></li></ol></section><section class="wk" id="w11"><header><h2>Week 11</h2><p>依面試回饋補強</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d80"><div class="dn"><b>D80</b><span>02/02</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（挑弱項）</div><div class="tr"><span class="k">B 藍圖</span>依面試回饋補強</div></li><li class="todo" id="d81"><div class="dn"><b>D81</b><span>02/03</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（挑弱項）</div><div class="tr"><span class="k">B 藍圖</span>依面試回饋補強</div></li><li class="todo" id="d82"><div class="dn"><b>D82</b><span>02/04</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>讀陌生程式碼與系統化除錯</div><div class="tr"><span class="k">B 藍圖</span>系統設計模擬</div></li><li class="todo" id="d83"><div class="dn"><b>D83</b><span>02/05</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（挑弱項）</div><div class="tr"><span class="k">B 藍圖</span>行為面試模擬</div></li><li class="todo" id="d84"><div class="dn"><b>D84</b><span>02/06</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>模擬面試 #7、#8</div><div class="tr"><span class="k">B 藍圖</span>完整模擬面試日</div></li><li class="todo" id="d85"><div class="dn"><b>D85</b><span>02/07</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（挑弱項）</div><div class="tr"><span class="k">B 藍圖</span>Agentic 系統設計模擬</div></li><li class="todo" id="d86"><div class="dn"><b>D86</b><span>02/08</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>錯題庫重做</div><div class="tr"><span class="k">B 藍圖</span>追蹤進度；薪資與條件資料蒐集</div></li></ol></section><section class="wk" id="w12"><header><h2>Week 12</h2><p>維持手感＋Offer 準備</p><span class="wp">0 / 7</span></header><ol><li class="todo" id="d87"><div class="dn"><b>D87</b><span>02/09</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（維持手感）</div><div class="tr"><span class="k">B 藍圖</span>依面試回饋補強</div></li><li class="todo" id="d88"><div class="dn"><b>D88</b><span>02/10</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（維持手感）</div><div class="tr"><span class="k">B 藍圖</span>依面試回饋補強</div></li><li class="todo" id="d89"><div class="dn"><b>D89</b><span>02/11</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（維持手感）</div><div class="tr"><span class="k">B 藍圖</span>Offer 談判準備：條件比較表</div></li><li class="todo" id="d90"><div class="dn"><b>D90</b><span>02/12</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（維持手感）</div><div class="tr"><span class="k">B 藍圖</span>系統設計模擬</div></li><li class="todo" id="d91"><div class="dn"><b>D91</b><span>02/13</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>總複習：最常錯的 10 題重做</div><div class="tr"><span class="k">B 藍圖</span>總回顧，決定下一步</div></li><li class="todo" id="d92"><div class="dn"><b>D92</b><span>02/14</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>每日 1 題 Medium（維持手感）</div><div class="tr"><span class="k">B 藍圖</span>行為面試模擬</div></li><li class="todo" id="d93"><div class="dn"><b>D93</b><span>02/15</span><em>未開始</em></div>
+<div class="tr"><span class="k">A 程式</span>錯題庫重做</div><div class="tr"><span class="k">B 藍圖</span>追蹤所有流程</div></li></ol></section>
+  <div class="finish">D93 · 2027-02-15 → Get an offer</div>
+  <p class="foot">進度由每日完成紀錄更新。LeetCode 題號有視覺化頁面的會直接連過去。</p>
+</div>
+</body>
+</html>
