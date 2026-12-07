@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /present
 
-Sitemap: https://gentle-mushroom-00c01fd00.5.azurestaticapps.net/sitemap-index.xml
+Sitemap: https://raineschen.dev/sitemap-index.xml
