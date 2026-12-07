@@ -1,0 +1,48 @@
+{
+ "slug": "hybrid-search",
+ "day": 26,
+ "title": {
+  "en": "Hybrid search: BM25 + vectors, merged with RRF",
+  "zh": "Hybrid Search：BM25 ＋ 向量，用 RRF 合併"
+ },
+ "tags": [
+  "Hybrid search",
+  "BM25",
+  "Embeddings",
+  "RRF"
+ ],
+ "lead": {
+  "en": "Keyword search is exact but misses paraphrases; vector search understands meaning but always returns something. Run both and merge the rankings with Reciprocal Rank Fusion.",
+  "zh": "關鍵字搜尋很精確但換個說法就找不到；向量搜尋懂意思，但一定會回傳東西。兩個都跑，再用 Reciprocal Rank Fusion 合併排名。"
+ },
+ "notes": {
+  "en": "1. **BM25** = Σ IDF × saturated term frequency. Rare terms (an error code like `E1024`) get a high IDF; long documents are normalised down. No shared term → score 0 → no result.\n2. **Tokenising Chinese** without a word segmenter: keep ASCII runs whole (`E1024`, `SKU-77812`) and split Chinese into character bigrams.\n3. **Vector search** ranks by cosine similarity — it always ranks every chunk, so irrelevant chunks still appear at the bottom of the top-k (in practice add a similarity threshold).\n4. **RRF**: score = Σ 1 / (60 + rank). It uses ranks, not raw scores, because BM25 scores (unbounded) and cosine (−1…1) are on different scales.\n5. **Run 1** (6 notes, 16 sentences, 295 tokens ≈ $0.00004) — \"How should food shipments be ordered?\": BM25 only matched the sentence containing \"food\"; vectors found the FIFO sentences. RRF put the \"food\" sentence first because it appeared in **both** lists — hybrid recalls more but does not always order best.\n6. **Run 2** — `E1024`, `SKU-77812`: both methods found the exact sentence on this small set; vectors also pulled in unrelated codes below it.\n7. **Next (D27)**: reranking — reorder the merged top-k by relevance to the question.",
+  "zh": "1. **BM25** = Σ IDF × 飽和的詞頻。罕見的詞（例如錯誤碼 `E1024`）IDF 高；長文件會被扣分。沒有共同的詞 → 0 分 → 不會出現在結果裡。\n2. **中文分詞**（不用分詞套件）：英數字串整段當一個詞（`E1024`、`SKU-77812`），中文切成相鄰兩字（bigram）。\n3. **向量搜尋**依餘弦相似度排序，**每一塊都一定會有名次**，所以不相關的也會出現在前 k 名的後段（實務上要加相似度門檻）。\n4. **RRF**：分數 = Σ 1 / (60 + 名次)。只用名次不用原始分數，因為 BM25 分數沒有上限、cosine 在 −1 到 1，尺度不同。\n5. **第一次測試**（6 份筆記、16 句、295 token ≈ $0.00004）「食品要怎麼安排出貨順序？」：BM25 只找到含「食品」那句；向量找到先進先出的句子。RRF 把「食品」那句排第 1，因為它**兩邊都有**——Hybrid 撈得比較全，但不一定排得最好。\n6. **第二次測試**「`E1024`」「`SKU-77812`」：在這麼小的資料上兩種方法都找到正確的句子；向量搜尋的後幾名是不相關的代碼。\n7. **下一步（D27）**：Reranking，把合併後的前幾名依問題相關性重排。"
+ },
+ "cards": [
+  {
+   "q": "Why does BM25 weight \"E1024\" more than a common word?",
+   "a": "IDF: a term that appears in few documents distinguishes them well, so it gets a higher weight."
+  },
+  {
+   "q": "Why did keyword search miss \"FIFO means goods received first ship first\" for \"how should food shipments be ordered?\"",
+   "a": "The question and the sentence share almost no terms — same meaning, different words. BM25 only matches shared terms."
+  },
+  {
+   "q": "Why does RRF use ranks instead of adding BM25 and cosine scores?",
+   "a": "The scores are on different scales (BM25 unbounded, cosine -1…1); adding them lets BM25 dominate. Ranks put both lists on equal footing."
+  },
+  {
+   "q": "Compute RRF (k=60): doc A is #1 in keyword and #3 in vector; doc B is only #1 in vector. Which wins?",
+   "a": "A: 1/61 + 1/63 ≈ 0.0323 vs B: 1/61 ≈ 0.0164. Appearing in both lists adds two shares."
+  },
+  {
+   "q": "Why does vector search return unrelated chunks while BM25 returns nothing?",
+   "a": "Every chunk has a cosine similarity, so vectors always produce a ranking; BM25 gives 0 when no term is shared and those are filtered out. Add a similarity threshold to vectors."
+  },
+  {
+   "q": "Hybrid recalled the right chunks but ordered them poorly. What fixes ordering?",
+   "a": "Reranking: score each (question, candidate) pair with a finer model and reorder the merged top-k."
+  }
+ ]
+}

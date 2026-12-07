@@ -1,6 +1,7 @@
 ---
 import j from '../../../content/journey.json'
 import { problems } from '../../leetcode'
+import { topicByDay } from '../../cloud'
 import { t, href } from '../../utils/i18n'
 const { lang } = Astro.props
 const UI = {
@@ -58,7 +59,9 @@ const weeks = Array.from({ length: 12 }, (_, i) => i + 1)
                 </span>
               )}
             </div>
-            <div class="tr"><span class="k">{ui.b}</span>{t(d.b, lang)}</div>
+            <div class="tr"><span class="k">{ui.b}</span>{t(d.b, lang)}
+              {topicByDay[d.day] && <span class="lc"><a href={href(`/cloud/${topicByDay[d.day].slug}`, lang)} class="chip">{lang === 'zh' ? '筆記與閃卡' : 'Notes & flashcards'} →</a></span>}
+            </div>
           </li>
         ))}
       </ol>

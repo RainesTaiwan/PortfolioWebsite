@@ -9,8 +9,8 @@
  },
  "start": "2026-11-24",
  "deadline": "2027-02-15",
- "doneUntil": 25,
- "current": 26,
+ "doneUntil": 26,
+ "current": 27,
  "rule": {
   "en": "A day counts only when all three are done: A — all tests pass and the concept quiz is 100%; B — that day's deliverable is finished; C — this site is updated (that day's walkthroughs and flashcards, progress, pitfalls). Flashcards are reviewed daily on this site.",
   "zh": "三項都完成才算一天：A 程式題跑過全部測資＋觀念題 100%；B 當天產出完成；C 更新這個網站（當天的互動解說與閃卡、進度、踩過的坑）。閃卡每天在這個網站上複習。"

@@ -3,6 +3,7 @@ export const UI = {
   navJourney: { en: 'Road to an Offer', zh: '求職之路' },
   navLeetcode: { en: 'LeetCode', zh: 'LeetCode' },
   navFlashcards: { en: 'Flashcards', zh: '閃卡' },
+  navCloud: { en: 'Cloud & AI', zh: 'Cloud & AI' },
   navExperience: { en: 'Experience', zh: '經歷' },
   navProjects: { en: 'Projects', zh: '專案' },
   navSkills: { en: 'Skills', zh: '技能' },

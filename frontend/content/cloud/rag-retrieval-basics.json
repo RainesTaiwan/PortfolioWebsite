@@ -1,0 +1,44 @@
+{
+ "slug": "rag-retrieval-basics",
+ "day": 24,
+ "title": {
+  "en": "RAG retrieval basics: chunks, embeddings, cosine",
+  "zh": "RAG 檢索基礎：切塊、Embedding、餘弦相似度"
+ },
+ "tags": [
+  "RAG",
+  "Embeddings",
+  "Vertex AI",
+  "Cosine similarity"
+ ],
+ "lead": {
+  "en": "Retrieval is the \"R\" in RAG: split notes into chunks, turn each chunk and the question into vectors, and return the chunks whose vectors point the same way as the question.",
+  "zh": "檢索就是 RAG 的「R」：把筆記切成小塊，把每一塊和問題都轉成向量，回傳方向最接近問題的那幾塊。"
+ },
+ "notes": {
+  "en": "1. **Chunking** with overlap: size 40, overlap 10 — neighbouring chunks share text so a sentence cut in half keeps its context. `overlap` must be smaller than `size`, or the loop never advances.\n2. **Embeddings**: `gemini-embedding-001`, 768 dimensions. Use task type `RETRIEVAL_DOCUMENT` for notes and `RETRIEVAL_QUERY` for the question.\n3. **Cosine similarity** = dot product ÷ (length × length): compares direction, not length. Sort by it and keep the top k.\n4. **Region matters**: the model returned **404 in `global`** and worked in `asia-east1` and `us-central1` — so pin a region (also keeps data in Taiwan). A fallback that retried on any error was hiding the 404; it now only retries on **400**.\n5. **Cost**: 208 tokens for the demo (≈ $0.00003). A managed vector index that stays deployed bills even when idle, so in-memory retrieval is enough while learning.",
+  "zh": "1. **切塊**加重疊：每塊 40 字、重疊 10 字，相鄰兩塊共用一段文字，一句話被切斷也不會失去上下文。`overlap` 一定要小於 `size`，不然迴圈不會往前走。\n2. **Embedding**：`gemini-embedding-001`，768 維。筆記用 task type `RETRIEVAL_DOCUMENT`，問題用 `RETRIEVAL_QUERY`。\n3. **餘弦相似度** = 內積 ÷（長度 × 長度）：比較的是方向，不是長度。依它排序，取前 k 名。\n4. **區域很重要**：模型在 **`global` 回 404**，在 `asia-east1`、`us-central1` 可以用，所以要固定區域（資料也留在台灣）。原本任何錯誤都會重試的備援把 404 蓋掉了，改成只有 **400** 才重試。\n5. **費用**：這個 demo 用了 208 個 token（約 $0.00003）。部署著的託管向量索引就算閒置也會計費，學習階段在記憶體裡檢索就夠了。"
+ },
+ "cards": [
+  {
+   "q": "Why do chunks overlap, and what breaks if overlap >= size?",
+   "a": "Overlap keeps context when a sentence is cut at a chunk boundary. If overlap >= size the start index never moves forward, so the loop never ends."
+  },
+  {
+   "q": "Which embedding task types go with notes and with the question?",
+   "a": "`RETRIEVAL_DOCUMENT` for the stored chunks, `RETRIEVAL_QUERY` for the user question."
+  },
+  {
+   "q": "What does cosine similarity measure, and why not raw distance?",
+   "a": "The angle between two vectors (direction), from -1 to 1. It ignores vector length, so texts with the same meaning score high even if their embeddings differ in magnitude."
+  },
+  {
+   "q": "The embedding call returned 404. What was the cause and the fix?",
+   "a": "The model was not served in the `global` location. Probing regions showed it works in `asia-east1`; pin that region."
+  },
+  {
+   "q": "Why was the retry-on-error fallback dangerous?",
+   "a": "Retrying on every error hid the real 404. Retry only on errors that the retry can fix (here 400 for request shape)."
+  }
+ ]
+}

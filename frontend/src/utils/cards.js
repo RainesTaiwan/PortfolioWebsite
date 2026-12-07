@@ -39,3 +39,13 @@ export function pitfallCard(p) {
     back: `<p><b>Cause:</b> ${inline(p.cause.en)}</p><p><b>Fix:</b> ${inline(p.fix.en)}</p>`
   }
 }
+
+// A plain question/answer card (Part B notes). Text may use `code` and **bold**.
+export function qaCard(c) {
+  return {
+    id: `qa-${c.id}`,
+    kind: 'Q&A',
+    front: `<div class="q">${esc(c.title)}</div><p><b>${inline(c.q)}</b></p>`,
+    back: `<p>${inline(c.a)}</p>`
+  }
+}

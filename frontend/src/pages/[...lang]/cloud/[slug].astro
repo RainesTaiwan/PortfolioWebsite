@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { topics } from '../../../cloud'
+import { t, href } from '../../../utils/i18n'
+import { md, inline } from '../../../utils/md'
+export function getStaticPaths() {
+  return topics.flatMap((x) => [
+    { params: { lang: undefined, slug: x.slug }, props: { lang: 'en', topic: x } },
+    { params: { lang: 'zh', slug: x.slug }, props: { lang: 'zh', topic: x } }
+  ])
+}
+const { lang, topic } = Astro.props
+const i = topics.indexOf(topic)
+const prev = topics[i - 1]
+const next = topics[i + 1]
+const ui = {
+  en: { back: 'Cloud & AI Notes', notes: 'Notes', cards: 'Flashcards', cardsHint: 'Try to answer, then open the card. Review all of them with spaced repetition on the cloud flashcards page.', review: 'Review cloud flashcards', day: 'Day' },
+  zh: { back: 'Cloud & AI 筆記', notes: '重點整理', cards: '閃卡', cardsHint: '先自己回答，再打開看答案。全部的雲端閃卡可以到閃卡頁用間隔重複複習。', review: '複習雲端閃卡', day: '第' }
+}[lang]
+---
+<Base lang={lang} path={`/cloud/${topic.slug}`} title={t(topic.title, lang)} description={t(topic.lead, lang)}>
+  <div class="page container">
+    <p class="crumbs"><a href={href('/cloud', lang)}>← {ui.back}</a> · D{topic.day}</p>
+    <h1>{t(topic.title, lang)}</h1>
+    <div class="tags">{topic.tags.map((tg) => <span class="chip">{tg}</span>)}</div>
+    <p class="lead-text">{t(topic.lead, lang)}</p>
+    <section class="panel mdx notes">
+      <h2>{ui.notes}</h2>
+      <div set:html={md(t(topic.notes, lang))} />
+    </section>
+    <section class="panel qa" lang="en">
+      <h2>{ui.cards}</h2>
+      <p class="hint">{ui.cardsHint}</p>
+      {topic.cards.map((c) => (
+        <details class="fcard">
+          <summary set:html={inline(c.q)} />
+          <p set:html={inline(c.a)} />
+        </details>
+      ))}
+      <p class="hint"><a href={href('/cloud/flashcards', lang)}>{ui.review} →</a></p>
+    </section>
+    <nav class="pager">
+      {prev ? <a href={href(`/cloud/${prev.slug}`, lang)}>← D{prev.day} {t(prev.title, lang)}</a> : <span></span>}
+      {next && <a href={href(`/cloud/${next.slug}`, lang)}>D{next.day} {t(next.title, lang)} →</a>}
+    </nav>
+  </div>
+</Base>
+<style>
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.notes, .qa { margin-top: 20px; }
+.qa details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-top: 8px; background: var(--bg); }
+.qa details[open] { border-color: var(--n-done); }
+.qa summary { cursor: pointer; font-weight: 600; }
+.qa details p { margin: 8px 0 0; color: var(--text); }
+.qa a { color: var(--accent); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; font-size: 14px; color: var(--accent); }
+</style>

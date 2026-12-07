@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
 import { problems } from '../../leetcode'
+import { topics } from '../../cloud'
 import { projects, profile } from '../../data/profile'
 import j from '../../../content/journey.json'
 import pit from '../../../content/pitfalls.json'
@@ -31,6 +32,11 @@ function cards(): Record<string, Card> {
   }
   for (const p of Object.values(problems) as any[]) {
     c[`leetcode/${p.num}`] = { kicker: `LeetCode ${p.num}`, title: p.title, sub: p.tags.join(' · '), badge: p.difficulty }
+  }
+  c['cloud'] = { kicker: 'Road to an Offer · Track B', title: 'Cloud & AI Notes', sub: `${topics.length} topics on Google Cloud: CI/CD, RAG retrieval, ingestion, hybrid search.` }
+  c['cloud/flashcards'] = { kicker: 'Road to an Offer · Track B', title: 'Cloud & AI Flashcards', sub: 'Spaced repetition for cloud and AI concepts, in the browser.' }
+  for (const x of topics as any[]) {
+    c[`cloud/${x.slug}`] = { kicker: `Day ${x.day} · Cloud & AI`, title: x.title.en, sub: x.tags.join(' · ') }
   }
   for (const p of projects as any[]) {
     const en = (x: any) => (typeof x === 'string' ? x : x?.en ?? '')

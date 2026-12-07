@@ -1,0 +1,49 @@
+{
+ "slug": "cicd-wif-cloud-run",
+ "day": 23,
+ "title": {
+  "en": "CI/CD to Cloud Run with Workload Identity Federation",
+  "zh": "用 Workload Identity Federation 做 CI/CD 部署到 Cloud Run"
+ },
+ "tags": [
+  "Cloud Run",
+  "GitHub Actions",
+  "Workload Identity Federation",
+  "IAM",
+  "Secret Manager"
+ ],
+ "lead": {
+  "en": "Push to main → tests → deploy, with no service-account key anywhere. GitHub proves who it is with a short-lived OIDC token; Google trades it for a short-lived credential of one deployer service account.",
+  "zh": "推到 main → 跑測試 → 部署，全程沒有任何服務帳號金鑰。GitHub 用短期的 OIDC token 證明身分，Google 換給它一個部署用服務帳號的短期憑證。"
+ },
+ "notes": {
+  "en": "1. **Two jobs**: `test` runs `pytest`; `deploy` has `needs: test`, so a failing test never deploys.\n2. **Workload Identity Federation (WIF)**: a pool + provider trust GitHub's OIDC tokens. The provider's **attribute condition** limits it to one repository, so other repos cannot use it.\n3. **Two service accounts, least privilege**: a deployer (used by CI) and a runtime account (what the service runs as). The deployer needs Cloud Run source-deploy rights, Service Usage Consumer, and **Service Account User** on the runtime account — so it may \"act as\" it.\n4. **Deploy flags that matter**: `--no-allow-unauthenticated` (callers need IAM), `--max-instances 1` (caps cost if flooded), `--service-account` (never the default compute account), `--update-secrets NAME=secret:version` (secret injected at runtime, not in code).\n5. **Secret Manager**: replication pinned to one region; only the runtime account can read the secret.\n6. **Pitfalls hit**: a deploy failed with act as service account — the deployer also needed Service Account User on the Compute Engine default service account. A workflow failed with 0 jobs — the annotations showed a YAML error from pasted preview text.\n\n**Verified**: an unauthenticated request returns **403**; the service reads its secret at runtime.",
+  "zh": "1. **兩個 job**：`test` 跑 `pytest`；`deploy` 設 `needs: test`，測試沒過就不會部署。\n2. **Workload Identity Federation（WIF）**：用 pool 和 provider 信任 GitHub 的 OIDC token。provider 的 **attribute condition** 限制只有一個 repo 能用，別的 repo 拿不到權限。\n3. **兩個服務帳號、最小權限**：部署用（CI 用）和 執行用（服務本身的身分）。部署帳號需要 Cloud Run 從原始碼部署的權限、Service Usage Consumer，以及對執行帳號的 **Service Account User**，才能「代表」它部署。\n4. **重要的部署參數**：`--no-allow-unauthenticated`（呼叫者要有 IAM 權限）、`--max-instances 1`（被灌流量時限制費用）、`--service-account`（不用預設的 compute 帳號）、`--update-secrets 名稱=secret:版本`（密鑰在執行時注入，不寫在程式裡）。\n5. **Secret Manager**：複寫區域固定一個；只有執行帳號能讀這個密鑰。\n6. **踩過的坑**：部署失敗，錯誤是 act as service account，原因是部署帳號還需要對 Compute Engine 預設服務帳號有 Service Account User 權限。Workflow 0 個 job 就失敗，Annotations 顯示是誤貼預覽文字造成的 YAML 錯誤。\n\n**驗證過**：未驗證的請求回 **403**；服務在執行時讀得到密鑰。"
+ },
+ "cards": [
+  {
+   "q": "Why does the deploy job never run when a test fails?",
+   "a": "The deploy job declares `needs: test`, so it only starts after the test job succeeds."
+  },
+  {
+   "q": "What does Workload Identity Federation replace, and why is that safer?",
+   "a": "It replaces long-lived service-account key files. GitHub presents a short-lived OIDC token and Google exchanges it for a short-lived credential — there is no secret to leak."
+  },
+  {
+   "q": "How do you stop other GitHub repos from using your WIF provider?",
+   "a": "Set an attribute condition on the provider that matches only your repository (e.g. `assertion.repository == 'owner/repo'`)."
+  },
+  {
+   "q": "The deployer needs which role on the runtime service account, and why?",
+   "a": "Service Account User (`iam.serviceAccountUser`) — to deploy a service that runs as that account, the caller must be allowed to act as it."
+  },
+  {
+   "q": "Name four Cloud Run deploy flags you used and what each protects.",
+   "a": "`--no-allow-unauthenticated` (only IAM-authorized callers), `--max-instances 1` (cost cap), `--service-account` (least-privilege identity, not the default compute account), `--update-secrets` (secret injected at runtime, not in code)."
+  },
+  {
+   "q": "A deploy failed with \"act as service account\". What fixed it?",
+   "a": "Granting the deployer Service Account User on the Compute Engine default service account as well."
+  }
+ ]
+}

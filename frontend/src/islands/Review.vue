@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import { problemCards, pitfallCard } from '../utils/cards'
+import { problemCards, pitfallCard, qaCard } from '../utils/cards'
 
 // Simplified SM-2 spaced repetition. Intervals are in days; progress lives in this browser only.
 const KEY = 'flashcards-v1'
@@ -65,9 +65,11 @@ const UI = {
 export default {
   name: 'Review',
   props: {
-    problems: { type: Array, required: true }, // [{ num, title, group, fc }]
-    groups: { type: Array, required: true }, // [{ id, label }]
-    pitfalls: { type: Array, required: true },
+    collection: { type: String, default: 'leetcode' }, // remembers the last deck per collection
+    problems: { type: Array, default: () => [] }, // [{ num, title, group, fc }]
+    groups: { type: Array, default: () => [] }, // [{ id, label }] — deck order
+    qa: { type: Array, default: () => [] }, // [{ id, group, q, a, title }]
+    pitfalls: { type: Array, default: () => [] },
     lang: { type: String, default: 'en' }
   },
   data() {
@@ -78,8 +80,9 @@ export default {
     allCards() {
       const label = Object.fromEntries(this.groups.map((g) => [g.id, g.label]))
       const lc = this.problems.flatMap((p) => problemCards(p.num, p.title, p.fc).map((c) => ({ ...c, deck: p.group, deckLabel: label[p.group] || p.group })))
+      const qa = this.qa.map((c) => ({ ...qaCard(c), deck: c.group, deckLabel: label[c.group] || c.group }))
       const pit = this.pitfalls.map((p) => ({ ...pitfallCard(p), deck: 'pitfalls', deckLabel: this.ui.pitfalls }))
-      return [...lc, ...pit]
+      return [...lc, ...qa, ...pit]
     },
     deckList() {
       const n = (id) => this.allCards.filter((c) => c.deck === id).length
@@ -103,7 +106,7 @@ export default {
   },
   mounted() {
     try { this.store = JSON.parse(localStorage.getItem(KEY) || '{}') } catch (e) { this.store = {} }
-    try { const d = localStorage.getItem(KEY + ':deck'); if (d) this.deck = d } catch (e) { /* storage unavailable */ }
+    try { const d = localStorage.getItem(KEY + ':deck:' + this.collection); if (d && this.deckList.some((x) => x.id === d)) this.deck = d } catch (e) { /* storage unavailable */ }
     this.now = Date.now()
     // re-check what is due (cards rated Again come back after a minute)
     this.timer = setInterval(() => { this.now = Date.now() }, 30000)
@@ -117,7 +120,7 @@ export default {
     pick(id) {
       this.deck = id
       this.flipped = false
-      try { localStorage.setItem(KEY + ':deck', id) } catch (e) { /* storage unavailable */ }
+      try { localStorage.setItem(KEY + ':deck:' + this.collection, id) } catch (e) { /* storage unavailable */ }
     },
     flip() { this.flipped = !this.flipped },
     rate(r) {
