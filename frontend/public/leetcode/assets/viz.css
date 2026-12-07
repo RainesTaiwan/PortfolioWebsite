@@ -1,0 +1,105 @@
+/* VOICE: calm tutor — one step at a time, Chinese explanations, English problem text
+   IDEA: a debugger stepping through code; the data structure is the picture
+   PICTURE: per-problem stage (stack column, queue strip, tree, buckets) + synced code panel
+   COLOUR: white/ink; blue = active, amber = waiting/next, green = done, violet = just touched
+   TYPE: Noto Sans TC + JetBrains Mono; LAYOUT: stage left, code right; stacks below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#11151b);--card:light-dark(#fff,#1a2029);--ink:light-dark(#1b2230,#e6eaf0);--mute:light-dark(#5b6676,#9aa6b6);--line:light-dark(#dfe3ea,#2c3542);--soft:light-dark(#f1f3f7,#222a35);
+--cur:#2563eb;--curbg:light-dark(#dbe7ff,#1d3366);--nxt:#d97706;--nxtbg:light-dark(#fff0d6,#4a3510);--done:#16a34a;--donebg:light-dark(#dcf5e4,#163d24);--pop:#7c3aed;--popbg:light-dark(#ede4ff,#35225f);--bad:#dc2626;--badbg:light-dark(#fde2e2,#4a1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cur)}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+button,.btn{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cur);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{text-decoration:none}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:6px 0 8px;text-wrap:balance}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.lead{margin:0;color:var(--mute);max-width:70ch}
+
+/* problem */
+.prob{margin-top:18px}
+.prob h2,.notes h2{font-size:20px;margin:0 0 10px}
+.prob .src{font-size:14px;color:var(--mute);margin:0 0 12px}
+.prob .ex{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.prob .ex pre{margin:0;white-space:pre-wrap;font:14px/1.6 'JetBrains Mono',monospace}
+.prob ul{padding-left:1.2em;margin:6px 0}
+
+/* viz layout */
+.viz{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start;margin-top:18px}
+@media(max-width:900px){.viz{grid-template-columns:minmax(0,1fr)}}
+.inrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.inrow .lbl{font-size:13px;color:var(--mute)}
+.inrow button.on{border-color:var(--cur);background:var(--curbg)}
+.inrow input{font:16px 'JetBrains Mono',monospace;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(300px,100%)}
+.err{color:var(--bad);font-size:14px;min-height:1.3em}
+.stepbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.phase{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--curbg)}
+.count{font-size:13px;color:var(--mute)}
+.stitle{font-size:19px;margin:6px 0 4px}
+.sdesc{margin:0;color:var(--mute)}
+.formula{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--soft);font:14px/1.6 'JetBrains Mono',monospace;overflow-x:auto;white-space:pre}
+.stage{margin-top:14px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;align-items:center}
+.row>b{font:600 14px 'JetBrains Mono',monospace}
+.cells{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;align-items:center}
+.cell{min-width:42px;height:42px;padding:0 9px;border-radius:9px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:600 15px 'JetBrains Mono',monospace;position:relative;background:var(--card)}
+.cell.cur{border-color:var(--cur);background:var(--curbg)}
+.cell.nxt{border-color:var(--nxt);background:var(--nxtbg)}
+.cell.done{border-color:var(--done);background:var(--donebg)}
+.cell.pop{border-color:var(--pop);background:var(--popbg)}
+.cell.bad{border-color:var(--bad);background:var(--badbg)}
+.cell.dim{opacity:.35}
+.cell small{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute);font-weight:400}
+.empty{color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}
+.ctrl .go{background:var(--cur);border-color:var(--cur);color:#fff;font-weight:700}
+.slider{width:100%;accent-color:var(--cur);margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+
+/* vertical stack (bottom = first pushed) */
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-height:60px;padding:6px 10px 0;border:2px solid var(--line);border-top:0;border-radius:0 0 12px 12px;width:max-content;min-width:120px}
+.stack .cell{width:96px}
+
+/* code panel */
+.code{background:#0f172a;color:#cbd5e1;border-radius:14px;overflow:hidden;border:1px solid #1e293b}
+.code .bar{padding:10px 14px;background:#1e293b;font-size:13px;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.code pre{margin:0;padding:10px 6px;font:13.5px/1.75 'JetBrains Mono',monospace;overflow-x:auto}
+.ln{display:block;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.ln span{display:inline-block;width:2em;color:#475569;user-select:none}
+.ln.hot{background:rgba(37,99,235,.3);border-left-color:#60a5fa;color:#fff}
+.ln.warm{background:rgba(148,163,184,.12);color:#e2e8f0}
+
+/* notes */
+.notes{margin-top:16px}
+.notes ol,.notes ul{padding-left:1.2em;margin:6px 0;color:var(--ink)}
+.notes li{margin-bottom:6px}
+.notes .cx{font-size:15px;color:var(--mute)}
+.foot{margin-top:24px;font-size:13px;color:var(--mute)}
+
+/* flashcards (English, same content as the Anki deck) */
+.fcwrap{margin-top:16px}
+.fcwrap h2{font-size:20px;margin:0 0 4px}
+.fc-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px}
+.fc-card{margin-top:10px;min-height:180px;padding:16px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.fc-card.back{border-color:var(--done)}
+.fc-side{font-size:12px;color:var(--mute);margin-bottom:6px}
+.fc-q{font-weight:700;margin-bottom:6px}
+.fc-card p{margin:8px 0}
+.fc-concept{background:var(--nxtbg);border-left:4px solid var(--nxt);border-radius:8px;padding:10px 12px;margin:8px 0}
+.fc-diagram,.fc-code{margin:8px 0 0;padding:10px 12px;border-radius:8px;font:13px/1.55 'JetBrains Mono',monospace;overflow-x:auto;white-space:pre}
+.fc-diagram{background:transparent;border:1px dashed var(--nxt)}
+.fc-code{background:var(--card);border:1px solid var(--line)}
+.fc-blank{background:var(--curbg);color:var(--cur);font-weight:700;border-radius:4px;padding:0 3px}
+.fc-ans{background:var(--donebg);color:var(--ink);font-weight:700;border-radius:4px;padding:0 3px;outline:2px solid var(--done)}

@@ -5,9 +5,9 @@
       <h2 class="section-title">Selected projects</h2>
       <div class="grid">
         <a
-          v-for="project in projects"
+          v-for="project in cards"
           :key="project.id"
-          :href="`#/projects/${project.id}`"
+          :href="project.href || `#/projects/${project.id}`"
           class="card"
         >
           <div class="thumb">
@@ -20,7 +20,7 @@
             <ul class="tags">
               <li v-for="(t, i) in project.tech" :key="i">{{ t }}</li>
             </ul>
-            <span class="more">Read case study →</span>
+            <span class="more">{{ project.cta || 'Read case study →' }}</span>
           </div>
         </a>
       </div>
@@ -29,12 +29,12 @@
 </template>
 
 <script>
-import { projects } from '../data/profile'
+import { projects, projectLinks } from '../data/profile'
 
 export default {
   name: 'ProjectsSection',
   data() {
-    return { projects }
+    return { cards: [...projects, ...projectLinks] }
   }
 }
 </script>

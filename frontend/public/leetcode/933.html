@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode 933 Number of Recent Calls · 視覺化筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/viz.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="crumb"><a href="./">← LeetCode 視覺化筆記</a> · Easy</div>
+    <h1>933. Number of Recent Calls</h1>
+    <ul class="tags"><li>Queue</li><li>Design</li><li>Sliding Window</li></ul>
+    <p class="lead">用佇列（Queue，先進先出）存最近的請求時間。時間是遞增的，所以最舊的一定在最前面：新請求排到後面，再從前面把超過 3000 毫秒的舊請求移走，剩下的數量就是答案。</p>
+  </header>
+
+  <section class="card prob" lang="en">
+    <h2>Problem</h2>
+    <p class="src">Restated in my own words — see the <a href="https://leetcode.com/problems/number-of-recent-calls/" rel="noopener">original problem on LeetCode</a> for the official text.</p>
+    <p>Design a class <code>RecentCounter</code> that counts how many requests arrived in a recent time window.</p>
+<ul><li><code>RecentCounter()</code> creates a counter with no requests recorded yet.</li>
+<li><code>int ping(int t)</code> records a new request at time <code>t</code> (in milliseconds) and returns how many requests happened in the last 3000 milliseconds, the new one included — in other words, how many requests have a time in the inclusive range <code>[t - 3000, t]</code>.</li></ul>
+<p>Every call to <code>ping</code> is guaranteed to use a strictly larger <code>t</code> than the call before it.</p>
+<div class="ex"><b>Example 1</b><pre>Input:  ["RecentCounter", "ping", "ping", "ping", "ping"]
+        [[], [1], [100], [3001], [3002]]
+Output: [null, 1, 2, 3, 3]
+
+ping(1)    requests [1]                 window [-2999, 1]  → 1
+ping(100)  requests [1, 100]            window [-2900, 100] → 2
+ping(3001) requests [1, 100, 3001]      window [1, 3001]   → 3
+ping(3002) requests [1, 100, 3001, 3002] window [2, 3002]  → 3</pre></div>
+<p><b>Constraints</b></p>
+<ul><li><code>1 &lt;= t &lt;= 10^9</code></li><li>Each test case calls <code>ping</code> with strictly increasing values of <code>t</code>.</li><li>At most <code>10^4</code> calls are made to <code>ping</code>.</li></ul>
+  </section>
+
+  <div class="viz" id="viz"></div>
+
+  <section class="card fcwrap" lang="en">
+    <h2>Flashcards</h2>
+    <p class="note">Concept first, then one card per code blank, then the full solution. Click the card or press Flip.</p>
+    <div id="fc"></div>
+  </section>
+
+  <section class="card notes">
+    <h2>重點整理</h2>
+<ol>
+<li><b>為什麼用 Queue</b>：時間嚴格遞增，所以佇列從前到後一定是由舊到新。要淘汰的舊請求永遠在最前面，用 <code>popleft()</code> 拿掉就好（先進先出）。</li>
+<li><code>while self.q[0] &lt; t - 3000</code>：視窗是 <code>[t-3000, t]</code>，含兩端。所以剛好等於 <code>t-3000</code> 的請求要留下，只有「小於」才移除。</li>
+<li>不會發生空佇列取 <code>q[0]</code> 的錯誤：剛 append 的 <code>t</code> 一定在視窗內，while 最多把它前面的都拿掉。</li>
+</ol>
+<p class="cx">每次 ping 平均 O(1)：每個時間只會被 append 一次、popleft 一次。空間最多存 3001 毫秒內的請求。</p>
+  </section>
+  <p class="foot"><a href="pitfalls.html">踩過的坑</a> · 題目敘述為自行改寫；程式碼與每一步的數值皆由頁面依程式邏輯即時計算。</p>
+</div>
+<script src="assets/viz.js"></script>
+<script>
+{
+
+const CODE = [
+'from collections import deque',
+'class RecentCounter:',
+'    def __init__(self):',
+'        self.q = deque()',
+'    def ping(self, t):',
+'        self.q.append(t)',
+'        while self.q[0] < t - 3000:',
+'            self.q.popleft()',
+'        return len(self.q)'];
+
+function generate(calls){
+  const S=[], q=[], out=[];
+  const snap=o=>S.push(Object.assign({calls, q:[...q], out:[...out], k:null, t:null, act:null}, o));
+  snap({phase:'初始化', lines:[3,4], title:'建立空佇列', desc:'q 會依時間順序存放請求；左邊是最舊的，右邊是最新的。', formula:'self.q = deque()'});
+  calls.forEach((t,k)=>{
+    const lo=t-3000;
+    q.push(t);
+    snap({phase:`ping(${t})`, lines:[5,6], k, t, act:'append', title:`ping(${t})：新請求排到最後面`, desc:`這次要算的視窗是 [${lo}, ${t}]。`, formula:`self.q.append(${t})`});
+    while(q[0]<lo){
+      snap({phase:`ping(${t})`, lines:[7], k, t, act:'check', title:`最前面的 ${q[0]} < ${lo}：太舊了`, desc:`${q[0]} 不在視窗 [${lo}, ${t}] 內，要移除。`, formula:`self.q[0] < t - 3000   # ${q[0]} < ${lo} → True`});
+      const old=q.shift();
+      snap({phase:`ping(${t})`, lines:[8], k, t, act:'pop', removed:old, title:`popleft()：移除 ${old}`, desc:'從左邊（最舊的一端）拿掉。', formula:`self.q.popleft()   # 移除 ${old}`});
+    }
+    snap({phase:`ping(${t})`, lines:[7], k, t, act:'stop', title:`最前面的 ${q[0]} >= ${lo}：停止`, desc:`${q[0]} 在視窗內；後面的都比它新，也一定在視窗內，所以不用再檢查。`, formula:`self.q[0] < t - 3000   # ${q[0]} < ${lo} → False`});
+    out.push(q.length);
+    snap({phase:`ping(${t})`, lines:[9], k, t, act:'ret', title:`回傳 ${q.length}`, desc:`視窗 [${lo}, ${t}] 內有 ${q.length} 個請求。`, formula:`return len(self.q)   # ${q.length}`});
+  });
+  return S;
+}
+
+function render(st){
+  const calls=Viz.cells(st.calls.map(String),(v,i)=>i===st.k?'pop':(st.k!==null&&i<st.k?'dim':''));
+  const lo=st.t!==null?st.t-3000:null;
+  const q=Viz.cells(st.q.map(String),(v,i)=>{const x=Number(v); if(st.act==='check'&&i===0)return 'bad'; if(st.act==='append'&&i===st.q.length-1)return 'cur'; return lo!==null&&x>=lo?'done':'';});
+  const win=st.t!==null?`<div class="cells"><div class="cell nxt">[${lo}, ${st.t}]</div></div>`:'<span class="empty">—</span>';
+  const out=st.out.length?`[null, ${st.out.join(', ')}]`:'[null]';
+  return `<div class="row"><b>calls</b><div class="cells">${calls}</div></div>
+  <div class="row"><b>window</b>${win}</div>
+  <div class="row"><b>q</b><div><div class="cells">${q}</div><div class="note">左邊最舊（popleft 的那一端），右邊最新</div></div></div>
+  ${st.removed!==undefined?`<div class="row"><b>移除</b><div class="cells"><div class="cell bad">${st.removed}</div></div></div>`:''}
+  <div class="row"><b>output</b><div class="cells"><div class="cell">${out}</div></div></div>`;
+}
+
+function parse(t){
+  const p=t.split(/[,，\s]+/).filter(Boolean);
+  if(!p.length||p.length>8) return {error:'請輸入 1–8 個時間，用逗號分隔。'};
+  const v=[]; for(const x of p){ if(!/^\d{1,9}$/.test(x)||Number(x)<1) return {error:`「${x}」不是 1 到 10^9 之間的整數。`}; v.push(Number(x)); }
+  for(let i=1;i<v.length;i++) if(v[i]<=v[i-1]) return {error:'時間必須嚴格遞增（每次都比上一次大）。'};
+  return {value:v};
+}
+
+Viz.mount({code:CODE, file:'recent_counter.py', cx:'ping 平均 O(1) · 空間 O(視窗內請求數)',
+  presets:[{label:'1,100,3001,3002',value:'1,100,3001,3002'},{label:'1,2,3001,3002,6003',value:'1,2,3001,3002,6003'},{label:'642,1849,4921,5936,5957',value:'642,1849,4921,5936,5957'}],
+  inputLabel:'ping 的時間（遞增）', placeholder:'1,100,3001,3002', parse, generate, render,
+  legend:'<span><i style="border-color:var(--pop);background:var(--popbg)"></i>目前這次 ping</span><span><i style="border-color:var(--cur);background:var(--curbg)"></i>剛排進佇列</span><span><i style="border-color:var(--done);background:var(--donebg)"></i>在視窗內</span><span><i style="border-color:var(--bad);background:var(--badbg)"></i>太舊，要移除</span>'});
+
+}
+{
+const FC = {"title": "Number of Recent Calls", "code": "from collections import deque\nclass RecentCounter:\n    def __init__(self):\n        self.q = [[c1::deque()::a queue]]\n    def ping(self, t):\n        [[c2::self.q.append(t)::add the new request at the right]]\n        while [[c3::self.q[0] < t - 3000::oldest request is out of the window]]:\n            [[c4::self.q.popleft()::remove from the LEFT (FIFO)]]\n        return len(self.q)", "notes": "Queue (FIFO): old requests leave from the left, new ones enter on the right.", "src": "D18", "ds": "Queue (deque)", "idea": "Requests arrive in time order, so expired ones are always at the front; drop them from the left (FIFO) to keep only [t-3000, t].", "diagram": " [LeetCode 933 queue, window = 3000 ms]   [Real world: bank number line]\n  ping(3002):  window [2, 3002]\n  front -> | 1 | 100 | 3001 | 3002 | <- back    first in line is served\n            ^ 1 < 2: popleft()                   (leaves) first: FIFO\n           | 100 | 3001 | 3002 |  -> return 3"};
+Viz.flashcards(document.getElementById('fc'), '933', FC);
+}
+</script>
+</body>
+</html>

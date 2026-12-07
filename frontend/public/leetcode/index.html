@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode 視覺化筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/viz.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grp{margin-top:22px}
+.upd{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:var(--donebg);color:var(--ink);font-weight:700;font-size:15px}
+.grp h2{font-size:20px;margin:0}
+.sub{margin:2px 0 10px;color:var(--mute);font-size:15px}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.grp li a,.grp li div{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:14px 16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.grp li a:hover{border-color:var(--cur)}
+.num{font:600 15px 'JetBrains Mono',monospace;color:var(--cur)}
+.t{font-weight:500}
+.d{font-size:12px;color:var(--mute);grid-column:2}
+.go{grid-row:1/3;grid-column:3;font-size:14px;color:var(--cur)}
+.soon div{opacity:.55} .soon .go{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="crumb"><a href="/">← 回到作品集</a></div>
+      <h1>LeetCode 視覺化筆記</h1>
+      <p class="upd">Updated until I get an offer</p>
+      <p class="lead">把每一題的資料結構畫出來，一步一步跟著程式碼執行：哪一行正在跑、堆疊或佇列裡有什麼、為什麼這樣做是對的。每題附英文閃卡（觀念 → 程式碼挖空 → 完整作答）。題目敘述為英文改寫並附原題連結；說明以中文撰寫。</p>
+      <p style="margin:10px 0 0"><a class="btn" href="pitfalls.html">踩過的坑 →</a></p>
+      <p class="note" style="margin-top:10px">已完成 3 / 18 題 · 依資料結構分類</p>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <div class="row"><b>stack</b><div class="stack"><div class="cell">a</div><div class="cell">c</div><div class="cell nxt">a</div></div></div>
+      <div class="row" style="margin-top:12px"><b>queue</b><div class="cells"><div class="cell done">3001</div><div class="cell done">3002</div><div class="cell cur">6003</div></div></div>
+    </div>
+  </div>
+  <section class=grp><h2>Stack &amp; Queue</h2><p class=sub>後進先出的堆疊、先進先出的佇列</p><ul><li><a href="1047.html"><span class=num>1047</span><span class=t>Remove All Adjacent Duplicates In String</span><span class=d>Easy</span><span class=go>開啟 →</span></a></li><li><a href="20.html"><span class=num>20</span><span class=t>Valid Parentheses</span><span class=d>Easy</span><span class=go>開啟 →</span></a></li><li><a href="933.html"><span class=num>933</span><span class=t>Number of Recent Calls</span><span class=d>Easy</span><span class=go>開啟 →</span></a></li></ul></section><section class=grp><h2>Linked List</h2><p class=sub>節點用指標串起來；快慢指標</p><ul><li class=soon><div><span class=num>876</span><span class=t>Middle of the Linked List</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>83</span><span class=t>Remove Duplicates from Sorted List</span><span class=d>Easy</span><span class=go>製作中</span></div></li></ul></section><section class=grp><h2>Hash Table</h2><p class=sub>用 key 直接找到位置：set、dict、計數</p><ul><li class=soon><div><span class=num>705</span><span class=t>Design HashSet</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>706</span><span class=t>Design HashMap</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>217</span><span class=t>Contains Duplicate</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>242</span><span class=t>Valid Anagram</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>1</span><span class=t>Two Sum</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>49</span><span class=t>Group Anagrams</span><span class=d>Medium</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>347</span><span class=t>Top K Frequent Elements</span><span class=d>Medium</span><span class=go>製作中</span></div></li></ul></section><section class=grp><h2>Binary Tree · DFS</h2><p class=sub>遞迴走訪：前序、中序、後序</p><ul><li class=soon><div><span class=num>144</span><span class=t>Binary Tree Preorder Traversal</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>94</span><span class=t>Binary Tree Inorder Traversal</span><span class=d>Easy</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>145</span><span class=t>Binary Tree Postorder Traversal</span><span class=d>Easy</span><span class=go>製作中</span></div></li></ul></section><section class=grp><h2>Binary Tree · BFS</h2><p class=sub>用佇列一層一層走</p><ul><li class=soon><div><span class=num>102</span><span class=t>Binary Tree Level Order Traversal</span><span class=d>Medium</span><span class=go>製作中</span></div></li><li class=soon><div><span class=num>111</span><span class=t>Minimum Depth of Binary Tree</span><span class=d>Easy</span><span class=go>製作中</span></div></li></ul></section><section class=grp><h2>Array · Prefix / Suffix</h2><p class=sub>左右各走一趟的累積乘積</p><ul><li class=soon><div><span class=num>238</span><span class=t>Product of Array Except Self</span><span class=d>Medium</span><span class=go>製作中</span></div></li></ul></section>
+  <p class="foot">程式碼皆為 Python。每一頁的步驟與數值都由頁面依程式邏輯即時計算，可以自己輸入測資。</p>
+</div>
+</body>
+</html>

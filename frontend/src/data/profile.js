@@ -74,3 +74,18 @@ export const projects = [
   placeholderProject('project-b', 'B'),
   placeholderProject('project-c', 'C')
 ]
+
+// 專案區額外的卡片：直接連到外部頁面（不產生案例頁，也不進簡報）。
+export const projectLinks = [
+  {
+    id: 'leetcode-visual-notes',
+    title: 'LeetCode Visual Notes',
+    summary: 'Step-by-step interactive walkthroughs of classic LeetCode problems: the data structure is drawn and the running line of Python code is highlighted at every step.',
+    role: 'Learning notes',
+    period: '2026',
+    tech: ['Python', 'Data Structures', 'JavaScript'],
+    image: '',
+    href: '/leetcode/',
+    cta: 'Open the notes →'
+  }
+]

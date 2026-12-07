@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode 20 Valid Parentheses · 視覺化筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/viz.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="crumb"><a href="./">← LeetCode 視覺化筆記</a> · Easy</div>
+    <h1>20. Valid Parentheses</h1>
+    <ul class="tags"><li>Stack</li><li>String</li><li>Hash Map</li></ul>
+    <p class="lead">用堆疊（Stack）記住「還沒關上的左括號」。最晚打開的必須最早關上（後進先出），所以每遇到右括號，就檢查堆疊頂端是不是對應的左括號。</p>
+  </header>
+
+  <section class="card prob" lang="en">
+    <h2>Problem</h2>
+    <p class="src">Restated in my own words — see the <a href="https://leetcode.com/problems/valid-parentheses/" rel="noopener">original problem on LeetCode</a> for the official text.</p>
+    <p>You get a string <code>s</code> made up only of the six characters <code>( ) [ ] { }</code>. Decide whether the brackets are valid. A string is valid when all of these hold:</p>
+<ol><li>Every opening bracket is closed by a closing bracket of the same type.</li>
+<li>Opening brackets are closed in the right order — the one opened most recently must be closed first.</li>
+<li>Every closing bracket has a matching opening bracket of the same type before it.</li></ol>
+<div class="ex"><b>Example 1</b><pre>Input: s = "()"      Output: true</pre></div>
+<div class="ex"><b>Example 2</b><pre>Input: s = "()[]{}"  Output: true</pre></div>
+<div class="ex"><b>Example 3</b><pre>Input: s = "(]"      Output: false</pre></div>
+<div class="ex"><b>Example 4</b><pre>Input: s = "([])"    Output: true</pre></div>
+<div class="ex"><b>Example 5</b><pre>Input: s = "([)]"    Output: false</pre></div>
+<p><b>Constraints</b></p>
+<ul><li><code>1 &lt;= s.length &lt;= 10^4</code></li><li><code>s</code> contains only the characters <code>'()[]{}'</code>.</li></ul>
+  </section>
+
+  <div class="viz" id="viz"></div>
+
+  <section class="card fcwrap" lang="en">
+    <h2>Flashcards</h2>
+    <p class="note">Concept first, then one card per code blank, then the full solution. Click the card or press Flip.</p>
+    <div id="fc"></div>
+  </section>
+
+  <section class="card notes">
+    <h2>重點整理</h2>
+<ol>
+<li><b>pairs 是「右括號 → 左括號」</b>的對照表。<code>c in pairs</code> 判斷 c 是不是右括號；查的是這張表，不是堆疊。</li>
+<li><code>not stack or stack.pop() != pairs[c]</code>：堆疊空了（右括號沒有對象）就直接 False；否則 pop 出頂端，不是對應的左括號也是 False。因為 <code>or</code> 會短路，堆疊空的時候不會執行 pop。</li>
+<li>最後要 <code>return not stack</code>：掃完還有左括號沒被關上（例如 <code>"(("</code>）也是 False。</li>
+</ol>
+<p class="cx">時間 O(n)：每個字元處理一次。額外空間 O(n)：最壞情況全是左括號。</p>
+  </section>
+  <p class="foot"><a href="pitfalls.html">踩過的坑</a> · 題目敘述為自行改寫；程式碼與每一步的數值皆由頁面依程式邏輯即時計算。</p>
+</div>
+<script src="assets/viz.js"></script>
+<script>
+{
+
+const CODE = [
+'def isValid(s):',
+'    pairs = {")": "(", "]": "[", "}": "{"}',
+'    stack = []',
+'    for c in s:',
+'        if c in pairs:',
+'            if not stack or stack.pop() != pairs[c]:',
+'                return False',
+'        else:',
+'            stack.append(c)',
+'    return not stack'];
+const PAIRS={')':'(',']':'[','}':'{'};
+
+function generate(s){
+  const S=[], st=[];
+  const snap=o=>S.push(Object.assign({s, stack:[...st], i:null, act:null, result:null}, o));
+  snap({phase:'初始化', lines:[2,3], title:'準備對照表和空堆疊', desc:'pairs 把每個右括號對應到它的左括號；stack 存還沒關上的左括號。', formula:'pairs = {")": "(", "]": "[", "}": "{"}\nstack = []'});
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c in PAIRS){
+      snap({phase:`第 ${i} 個字元`, lines:[4,5], i, act:'look', title:`'${c}' 是右括號`, desc:`c in pairs 成立，要檢查它能不能關上最近打開的左括號（堆疊頂端）。它需要的是 '${PAIRS[c]}'。`, formula:`'${c}' in pairs → True   # 需要 '${PAIRS[c]}'`});
+      if(!st.length){
+        snap({phase:'結束', lines:[6,7], i, act:'bad', result:false, title:`堆疊是空的：'${c}' 沒有對象 → False`, desc:'沒有任何還沒關上的左括號，這個右括號多出來了。or 短路，不會執行 pop。', formula:'not stack → True → return False'});
+        return S;
+      }
+      const top=st.pop();
+      if(top!==PAIRS[c]){
+        snap({phase:'結束', lines:[6,7], i, act:'bad', popped:top, result:false, title:`pop 出 '${top}'，不是 '${PAIRS[c]}' → False`, desc:`最近打開的是 '${top}'，卻被 '${c}' 關上，順序或種類不對。`, formula:`stack.pop() != pairs['${c}']   # '${top}' != '${PAIRS[c]}' → return False`});
+        return S;
+      }
+      snap({phase:`第 ${i} 個字元`, lines:[6], i, act:'match', popped:top, title:`pop 出 '${top}'：配對成功`, desc:`'${top}' 和 '${c}' 是一對，這組括號關好了，從堆疊移除。`, formula:`stack.pop() != pairs['${c}']   # '${top}' == '${PAIRS[c]}' → 繼續`});
+    } else {
+      st.push(c);
+      snap({phase:`第 ${i} 個字元`, lines:[8,9], i, act:'push', title:`'${c}' 是左括號：push`, desc:'左括號先放進堆疊，等之後的右括號來關。', formula:`stack.append('${c}')   # stack = [${st.map(x=>`'${x}'`).join(', ')}]`});
+    }
+  }
+  const ok=st.length===0;
+  snap({phase:'結束', lines:[10], i:s.length, result:ok, title: ok?'掃完了，堆疊是空的 → True':`掃完了，還剩 ${st.length} 個沒關上 → False`, desc: ok?'每個左括號都被正確關上。':'有左括號一直沒有被關上。', formula:`return not stack   # ${ok}`});
+  return S;
+}
+
+function render(st){
+  const sRow=Viz.cells([...st.s],(v,i)=>i===st.i?(st.act==='bad'?'bad':st.act==='match'?'done':st.act==='push'?'cur':'pop'):(st.i!==null&&i<st.i?'dim':''),(v,i)=>i);
+  const stack=st.stack.length?st.stack.map((v,k)=>`<div class="cell ${k===st.stack.length-1?'nxt':''}">${Viz.esc(v)}</div>`).join(''):'<span class="empty">（空）</span>';
+  const popped=st.popped?`<div class="row"><b>pop 出</b><div class="cells"><div class="cell ${st.act==='bad'?'bad':'done'}">${Viz.esc(st.popped)}</div></div></div>`:'';
+  const res=st.result!==null?`<div class="row"><b>return</b><div class="cells"><div class="cell ${st.result?'done':'bad'}">${st.result?'True':'False'}</div></div></div>`:'';
+  return `<div class="row"><b>s</b><div class="cells">${sRow}</div></div>
+  <div class="row"><b>stack</b><div><div class="stack">${stack}</div><div class="note">還沒關上的左括號；最上面是最晚打開的</div></div></div>${popped}${res}`;
+}
+
+function parse(t){
+  if(!/^[()[\]{}]{1,16}$/.test(t)) return {error:'只能輸入 ()[]{} 這六種字元，1–16 個。'};
+  return {value:t};
+}
+
+Viz.mount({code:CODE, file:'valid_parentheses.py', cx:'O(n) 時間 · O(n) 空間',
+  presets:[{label:'"()[]{}"',value:'()[]{}'},{label:'"([])"',value:'([])'},{label:'"([)]"',value:'([)]'},{label:'"(]"',value:'(]'},{label:'"(("',value:'(('}],
+  inputLabel:'括號字串 s', placeholder:'([])', parse, generate, render,
+  legend:'<span><i style="border-color:var(--pop);background:var(--popbg)"></i>正在檢查</span><span><i style="border-color:var(--cur);background:var(--curbg)"></i>剛 push</span><span><i style="border-color:var(--done);background:var(--donebg)"></i>配對成功</span><span><i style="border-color:var(--bad);background:var(--badbg)"></i>不合法</span>'});
+
+}
+{
+const FC = {"title": "Valid Parentheses", "code": "def isValid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for c in s:\n        if [[c1::c in pairs::is c a CLOSING bracket? (check the dict, not the stack)]]:\n            if [[c2::not stack or stack.pop() != pairs[c]::empty stack, or top is not the matching opener]]:\n                return False\n        else:\n            [[c3::stack.append(c)::opening bracket → push]]\n    return [[c4::not stack::valid only if nothing is left open]]", "notes": "pairs maps closer → opener. Common mistake: writing <code>c in stack<\/code> instead of <code>c in pairs<\/code>.", "src": "D18", "ds": "Stack + dict (closer → opener)", "idea": "The most recently opened bracket must be closed first (LIFO), so each closer must match the stack top.", "diagram": " [LeetCode 20 stack]              [Real IDE / compiler stack]\n s = \"{[]\"                        |  ('[', line 15, col 8) | <-- points to the\n read {  push   | '[' |           |  ('{', line 12, col 4) |     unclosed bracket\n read [  push   | '{' |           +------------------------+\n                +-----+\n read ]  pairs[']']=='[' == top -> pop\n end: stack not empty -> False ('{' never closed)"};
+Viz.flashcards(document.getElementById('fc'), '20', FC);
+}
+</script>
+</body>
+</html>
