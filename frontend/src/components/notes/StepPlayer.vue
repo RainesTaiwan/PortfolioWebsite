@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import { i18n, t } from '../../lib/i18n'
+import { i18n, t } from '../../utils/i18n'
 
 const UI = {
   en: { examples: 'Examples:', apply: 'Apply', step: 'Step', progress: 'Step progress', reset: 'Restart', play: 'Play', pause: 'Pause', prev: 'Prev', next: 'Next', keys: 'Tip: use the ← → keys to step.' },

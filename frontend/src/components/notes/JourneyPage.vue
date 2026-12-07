@@ -45,7 +45,7 @@
 <script>
 import j from '../../../content/journey.json'
 import { problems } from '../../leetcode'
-import { i18n, t } from '../../lib/i18n'
+import { i18n, t } from '../../utils/i18n'
 
 const UI = {
   en: { goal: 'Goal:', lead: (r) => `An 84-day plan with one goal: an offer as an ${r}. Two tracks move forward every day — A: coding and algorithms (Python, LeetCode); B: the blueprint (GCP, a cloud AI project, system design, résumé, interviews).`, leetcode: 'LeetCode visual notes', pitfalls: 'Pitfalls I hit', today: (n) => `Jump to today (D${n})`, progress: (p, d) => `${p}% done · deadline ${d}`, weeks: 'Weeks', a: 'A · Coding', b: 'B · Blueprint', status: { done: 'Done', now: 'In progress', todo: 'Upcoming' } },

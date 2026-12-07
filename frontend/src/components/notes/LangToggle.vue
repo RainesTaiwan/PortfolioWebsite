@@ -6,7 +6,7 @@
 </template>
 
 <script>
-import { i18n, setLang } from '../../lib/i18n'
+import { i18n, setLang } from '../../utils/i18n'
 
 export default {
   name: 'LangToggle',

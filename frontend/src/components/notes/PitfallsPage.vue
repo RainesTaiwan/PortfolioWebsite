@@ -21,9 +21,9 @@
 </template>
 
 <script>
-import { inline as mdInline } from '../../lib/md'
+import { inline as mdInline } from '../../utils/md'
 import data from '../../../content/pitfalls.json'
-import { i18n, t } from '../../lib/i18n'
+import { i18n, t } from '../../utils/i18n'
 
 const UI = {
   en: { journey: 'Road to an Offer', title: 'Pitfalls I hit', lead: 'Real mistakes from studying: what I saw, the actual cause, and the fix. Anything marked "not verified" or "assumption" was not confirmed at the time.', symptom: 'Saw', cause: 'Cause', fix: 'Fix' },

@@ -1,4 +1,4 @@
-import { esc } from '../../lib/md'
+import { esc } from '../../utils/md'
 
 export const L = (en, zh) => ({ en, zh })
 export const E = { empty: L('(empty)', '（空）') }

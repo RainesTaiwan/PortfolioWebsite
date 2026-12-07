@@ -23,7 +23,7 @@
 import j from '../../../content/journey.json'
 import pit from '../../../content/pitfalls.json'
 import { problems } from '../../leetcode'
-import { i18n } from '../../lib/i18n'
+import { i18n } from '../../utils/i18n'
 
 const UI = {
   en: { title: 'Goal: get an offer — learning in public', lead: 'An 84-day plan run in the open: Python and LeetCode with interactive visual notes and flashcards, a cloud AI project on GCP, system design and interview prep — and every mistake along the way.', days: 'days completed', lc: 'LeetCode problems solved', pages: 'interactive walkthroughs', pits: 'pitfalls documented', open: 'Open the learning map', notes: 'LeetCode visual notes', pitsBtn: 'Pitfalls I hit' },

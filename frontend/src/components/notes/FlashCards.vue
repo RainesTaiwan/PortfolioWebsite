@@ -17,7 +17,7 @@
 </template>
 
 <script>
-import { esc } from '../../lib/md'
+import { esc } from '../../utils/md'
 
 const RE = /\[\[c(\d+)::(.*?)(?:::(.*?))?\]\]/g
 

@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import { i18n, t } from '../../lib/i18n'
+import { i18n, t } from '../../utils/i18n'
 import { problems, groups } from '../../leetcode'
 
 const UI = {

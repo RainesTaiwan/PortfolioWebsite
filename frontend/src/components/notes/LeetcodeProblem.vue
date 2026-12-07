@@ -26,8 +26,8 @@
 <script>
 import StepPlayer from './StepPlayer.vue'
 import FlashCards from './FlashCards.vue'
-import { i18n, t } from '../../lib/i18n'
-import { md } from '../../lib/md'
+import { i18n, t } from '../../utils/i18n'
+import { md } from '../../utils/md'
 
 const UI = {
   en: { back: 'LeetCode Visual Notes', notes: 'Key points', pitfalls: 'Pitfalls I hit', foot: 'Problem text is my own restatement; every step and value is computed live from the code.' },
