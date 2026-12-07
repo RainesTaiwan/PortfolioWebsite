@@ -12,7 +12,14 @@
  "items": [
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "deque / stack",
+    "days": [
+     "D18",
+     "D23"
+    ],
+    "basis": "guess"
+   },
    "title": {
     "en": "Forgot the call parentheses",
     "zh": "方法忘了加括號"
@@ -32,7 +39,10 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "練習骨架檔",
+    "basis": "none"
+   },
    "title": {
     "en": "Typos in names",
     "zh": "打錯字"
@@ -52,7 +62,13 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "練習骨架檔",
+    "days": [
+     "D11"
+    ],
+    "basis": "guess"
+   },
    "title": {
     "en": "Mixing up `=` and `==`",
     "zh": "`=` 和 `==` 搞混"
@@ -72,7 +88,14 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "Binary Tree",
+    "days": [
+     "D22",
+     "D23"
+    ],
+    "basis": "guess"
+   },
    "title": {
     "en": "Storing the node instead of its value",
     "zh": "存成節點而不是值"
@@ -92,7 +115,10 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "練習骨架檔",
+    "basis": "none"
+   },
    "title": {
     "en": "Used `if` where `while` was needed",
     "zh": "該用 while 卻用 if"
@@ -112,7 +138,14 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "list / set",
+    "days": [
+     "D18",
+     "D24"
+    ],
+    "basis": "guess"
+   },
    "title": {
     "en": "Lists have no `push`",
     "zh": "list 沒有 push"
@@ -132,7 +165,10 @@
   },
   {
    "category": "code",
-   "where": "LeetCode 20",
+   "where": {
+    "lc": "20",
+    "basis": "log"
+   },
    "title": {
     "en": "Checked the wrong thing: `c in stack`",
     "zh": "查錯對象：c in stack"
@@ -152,7 +188,13 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "lc": "102",
+    "days": [
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "Wrong indentation level",
     "zh": "縮排放錯層"
@@ -172,7 +214,13 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "練習骨架檔",
+    "days": [
+     "D21"
+    ],
+    "basis": "guess"
+   },
    "title": {
     "en": "Naming a variable `str` or `list`",
     "zh": "變數取名 str、list"
@@ -192,7 +240,15 @@
   },
   {
    "category": "code",
-   "where": "練習骨架檔",
+   "where": {
+    "topic": "練習骨架檔",
+    "days": [
+     "D23",
+     "D24",
+     "D25"
+    ],
+    "basis": "guess"
+   },
    "title": {
     "en": "Forgot to `return`",
     "zh": "忘了 return"
@@ -212,7 +268,13 @@
   },
   {
    "category": "code",
-   "where": "LeetCode 102",
+   "where": {
+    "lc": "102",
+    "days": [
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "No empty-tree check",
     "zh": "空樹沒有先檢查"
@@ -232,7 +294,14 @@
   },
   {
    "category": "env",
-   "where": "GCP · Cloud Run / IAM",
+   "where": {
+    "topic": "gcloud",
+    "days": [
+     "D12",
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "gcloud SSL certificate error",
     "zh": "gcloud SSL 憑證錯誤"
@@ -252,7 +321,13 @@
   },
   {
    "category": "env",
-   "where": "Python 環境",
+   "where": {
+    "topic": "Python 環境",
+    "days": [
+     "D15"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "Packages won't install on Windows ARM64",
     "zh": "Windows ARM64 裝不起套件"
@@ -272,7 +347,13 @@
   },
   {
    "category": "env",
-   "where": "Python 環境",
+   "where": {
+    "topic": "Python 環境",
+    "days": [
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "PowerShell can't find python.exe",
     "zh": "PowerShell 找不到 python.exe"
@@ -292,7 +373,10 @@
   },
   {
    "category": "env",
-   "where": "練習檔案",
+   "where": {
+    "topic": "練習檔案",
+    "basis": "none"
+   },
    "title": {
     "en": "PowerShell syntax pasted into a .py file",
     "zh": "把 PowerShell 語法貼進 .py"
@@ -312,7 +396,13 @@
   },
   {
    "category": "env",
-   "where": "CI/CD",
+   "where": {
+    "topic": "CI/CD",
+    "days": [
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "GitHub Actions fails at startup with 0 jobs",
     "zh": "GitHub Actions 啟動就失敗、0 個 job"
@@ -332,7 +422,13 @@
   },
   {
    "category": "env",
-   "where": "Git",
+   "where": {
+    "topic": "Git",
+    "days": [
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "Git line-ending warnings",
     "zh": "Git 換行符號警告"
@@ -352,7 +448,13 @@
   },
   {
    "category": "env",
-   "where": "Cloud Run + WIF",
+   "where": {
+    "topic": "Cloud Run + WIF",
+    "days": [
+     "D23"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "Deploy can't act as the build service account",
     "zh": "部署時沒權限扮演 build 用的帳號"
@@ -372,7 +474,10 @@
   },
   {
    "category": "env",
-   "where": "IAM",
+   "where": {
+    "topic": "IAM",
+    "basis": "none"
+   },
    "title": {
     "en": "Still 403 right after granting IAM",
     "zh": "剛加的 IAM 權限還是 403"
@@ -392,7 +497,13 @@
   },
   {
    "category": "env",
-   "where": "Vertex AI",
+   "where": {
+    "topic": "Vertex AI",
+    "days": [
+     "D24"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "Embedding model 404",
     "zh": "Embedding 模型 404"
@@ -412,7 +523,10 @@
   },
   {
    "category": "env",
-   "where": "GCP 認證",
+   "where": {
+    "topic": "GCP 認證",
+    "basis": "none"
+   },
    "title": {
     "en": "ADC scope not consented",
     "zh": "ADC 登入權限不足"
@@ -432,7 +546,10 @@
   },
   {
    "category": "env",
-   "where": "GCP 帳單",
+   "where": {
+    "topic": "GCP 帳單",
+    "basis": "none"
+   },
    "title": {
     "en": "Billing account not found",
     "zh": "找不到帳單帳戶"
@@ -452,7 +569,10 @@
   },
   {
    "category": "env",
-   "where": "GitHub",
+   "where": {
+    "topic": "GitHub",
+    "basis": "none"
+   },
    "title": {
     "en": "Repo was public by accident",
     "zh": "repo 意外是 public"
@@ -472,7 +592,13 @@
   },
   {
    "category": "env",
-   "where": "Anki",
+   "where": {
+    "topic": "Anki",
+    "days": [
+     "D26"
+    ],
+    "basis": "log"
+   },
    "title": {
     "en": "Anki new-card order wrong",
     "zh": "Anki 新卡順序不對"
