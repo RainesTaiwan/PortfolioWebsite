@@ -1,0 +1,35 @@
+{
+ "slug": "gcp-project-setup",
+ "day": 10,
+ "title": {
+  "en": "Google Cloud project setup: billing, budget alert, gcloud",
+  "zh": "建立 Google Cloud 專案：帳單、預算警示、gcloud"
+ },
+ "tags": [
+  "Google Cloud",
+  "Billing",
+  "gcloud CLI"
+ ],
+ "lead": {
+  "en": "Everything in Google Cloud lives in a project. Before building anything: create the project, link billing, set a budget alert, and point the gcloud command-line tool at it.",
+  "zh": "Google Cloud 的所有東西都放在「專案」裡。開始做之前：建立專案、連結帳單、設定預算警示，並讓 gcloud 指令工具指向這個專案。"
+ },
+ "notes": {
+  "en": "1. **Project** = the container for resources, permissions and billing. Deleting the project deletes everything in it.\n2. **Budget alert** at 50%, 90% and 100% of a small monthly budget. An alert only sends an email — it does not stop spending, so practice services are still shut down after each session.\n3. **gcloud CLI**: `gcloud init` to log in, `gcloud config set project <id>` to choose the project, `gcloud config list` to check.\n4. Also set up the notes vault in Obsidian and made the first git commit — these notes later become the data for the PKM AI project.\n\n**Verified**: `gcloud config list` showed the right project; the budget alert exists with three thresholds.",
+  "zh": "1. **專案** = 放資源、權限和帳單的容器。刪掉專案，裡面的東西全部一起刪掉。\n2. **預算警示**：小額月預算的 50%、90%、100%。警示只會寄信，**不會**幫你停止花費，所以練習用的服務每次練完都要自己關掉。\n3. **gcloud CLI**：`gcloud init` 登入、`gcloud config set project <id>` 選專案、`gcloud config list` 檢查。\n4. 另外在 Obsidian 開好筆記庫、做了第一次 git commit，這些筆記之後就是 PKM AI 專案的資料。\n\n**驗證過**：`gcloud config list` 顯示的是正確專案；預算警示已建立，有三個門檻。"
+ },
+ "cards": [
+  {
+   "q": "In Google Cloud, what is a project?",
+   "a": "The container that holds resources, permissions (IAM) and billing. Deleting it deletes everything inside."
+  },
+  {
+   "q": "Does a Google Cloud budget alert stop spending when it hits 100%?",
+   "a": "No. It only sends a notification. You still have to shut services down yourself (or automate it)."
+  },
+  {
+   "q": "Which gcloud command shows the active account and project?",
+   "a": "`gcloud config list`."
+  }
+ ]
+}

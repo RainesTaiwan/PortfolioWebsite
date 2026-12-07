@@ -1,0 +1,35 @@
+{
+ "slug": "cloud-run-deploy",
+ "day": 12,
+ "title": {
+  "en": "Cloud Run: deploy FastAPI to the cloud",
+  "zh": "Cloud Run：把 FastAPI 部署上雲"
+ },
+ "tags": [
+  "Cloud Run",
+  "Containers",
+  "gcloud CLI"
+ ],
+ "lead": {
+  "en": "Cloud Run runs a container and gives it an HTTPS URL. You pay while requests are handled, and it can scale down to zero.",
+  "zh": "Cloud Run 幫你執行容器並給一個 HTTPS 網址。有請求在處理時才收費，沒人用時可以縮到 0 台。"
+ },
+ "notes": {
+  "en": "1. `gcloud run deploy --source .` builds a container image from the code (Cloud Build) and deploys it — no Dockerfile needed for a simple Python app.\n2. Deployed to the `asia-east1` (Taiwan) region.\n3. **Cost habit**: turn the practice service on only while practising and delete it afterwards.\n4. **Pitfall**: gcloud sometimes failed with `CERTIFICATE_VERIFY_FAILED`. Re-running worked; never disable SSL checks. If a retried create says \"already exists\", the first try succeeded.\n\n**Verified**: the service answered over HTTPS in asia-east1. (Later, D23 locked it down: login required, max 1 instance, own service account.)",
+  "zh": "1. `gcloud run deploy --source .` 會用 Cloud Build 把程式打包成容器映像再部署，簡單的 Python 程式不用自己寫 Dockerfile。\n2. 部署在 `asia-east1`（台灣）區域。\n3. **省錢習慣**：練習時才開，練完就刪。\n4. **踩過的坑**：gcloud 有時出現 `CERTIFICATE_VERIFY_FAILED`。重跑就好，不要關閉 SSL 驗證。重跑 create 出現 already exists，代表第一次其實成功了。\n\n**驗證過**：服務在 asia-east1 可以用 HTTPS 連到。（之後 D23 加強安全：要登入、最多 1 台、用專用服務帳號。）"
+ },
+ "cards": [
+  {
+   "q": "What is Cloud Run?",
+   "a": "A Google Cloud service that runs your container and gives it an HTTPS URL. It scales with traffic, down to zero, and you pay mainly while it handles requests."
+  },
+  {
+   "q": "What does `gcloud run deploy --source .` do?",
+   "a": "Builds a container image from the source code with Cloud Build, then deploys it to Cloud Run."
+  },
+  {
+   "q": "gcloud fails with CERTIFICATE_VERIFY_FAILED. What should you NOT do?",
+   "a": "Do not turn off SSL verification. Retry the command (it was intermittent here) and check for network interception."
+  }
+ ]
+}

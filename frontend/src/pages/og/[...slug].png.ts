@@ -33,7 +33,7 @@ function cards(): Record<string, Card> {
   for (const p of Object.values(problems) as any[]) {
     c[`leetcode/${p.num}`] = { kicker: `LeetCode ${p.num}`, title: p.title, sub: p.tags.join(' · '), badge: p.difficulty }
   }
-  c['cloud'] = { kicker: 'Road to an Offer · Track B', title: 'Cloud & AI Notes', sub: `${topics.length} topics on Google Cloud: CI/CD, RAG retrieval, ingestion, hybrid search.` }
+  c['cloud'] = { kicker: 'Road to an Offer · Track B', title: 'Cloud & AI Notes', sub: `${topics.length} topics on Google Cloud: Cloud Run, IAM, compliance, Vertex AI, RAG, hybrid search.` }
   c['cloud/flashcards'] = { kicker: 'Road to an Offer · Track B', title: 'Cloud & AI Flashcards', sub: 'Spaced repetition for cloud and AI concepts, in the browser.' }
   for (const x of topics as any[]) {
     c[`cloud/${x.slug}`] = { kicker: `Day ${x.day} · Cloud & AI`, title: x.title.en, sub: x.tags.join(' · ') }

@@ -1,0 +1,39 @@
+{
+ "slug": "vpc-service-controls",
+ "day": 17,
+ "title": {
+  "en": "VPC Service Controls: stopping data exfiltration",
+  "zh": "VPC Service Controls：防止資料外洩"
+ },
+ "tags": [
+  "VPC Service Controls",
+  "Security",
+  "IAM"
+ ],
+ "lead": {
+  "en": "IAM asks \"who are you?\". VPC Service Controls adds \"where is this request coming from, and where is the data going?\" by drawing a perimeter around Google Cloud services.",
+  "zh": "IAM 問的是「你是誰」。VPC Service Controls 再加一層「請求從哪來、資料要去哪」，在 Google Cloud 服務外面畫一道邊界。"
+ },
+ "notes": {
+  "en": "1. **Service perimeter**: a boundary around chosen projects and services (e.g. Cloud Storage, BigQuery). Data cannot be copied to resources outside it.\n2. **Why on top of IAM**: even if an IAM policy is misconfigured or a credential is stolen, requests from outside the perimeter are still denied.\n3. A blocked request fails with **403** \"Request is prohibited by organization's policy.\"\n4. **Needs an organization**: perimeters are set in an access policy for an organization (or a folder/project inside one). This personal project has no organization, so the sample configuration was written but **not applied**.\n5. Limits: it does not fully control metadata, and turning it on can also block developers' own laptops unless access levels allow them.\n\nSource: [VPC Service Controls overview](https://cloud.google.com/vpc-service-controls/docs/overview).",
+  "zh": "1. **服務邊界（perimeter）**：把選定的專案和服務（例如 Cloud Storage、BigQuery）圍起來，資料不能被複製到邊界外的資源。\n2. **為什麼 IAM 之外還要它**：就算 IAM 設錯、或帳號憑證被偷，從邊界外來的請求一樣會被擋。\n3. 被擋的請求會回 **403**「Request is prohibited by organization's policy.」\n4. **需要組織（organization）**：邊界設定在組織（或組織底下的資料夾／專案）的存取政策裡。這個個人專案沒有組織，所以範例設定只寫好，**沒有套用**。\n5. 限制：不完全控制中繼資料；開啟後，連開發者自己的筆電也可能被擋，要用 access level 放行。\n\n來源：[VPC Service Controls 概觀](https://cloud.google.com/vpc-service-controls/docs/overview)。"
+ },
+ "cards": [
+  {
+   "q": "What does VPC Service Controls add on top of IAM?",
+   "a": "A context-based perimeter: requests from outside it are denied and data cannot be copied out, even if IAM is misconfigured or a credential is stolen."
+  },
+  {
+   "q": "What is \"data exfiltration\"?",
+   "a": "Data being copied out to a place it should not go — by an attacker, a malicious insider, or a mistake."
+  },
+  {
+   "q": "Why could the sample VPC Service Controls config not be applied to this personal project?",
+   "a": "Perimeters live in an access policy that belongs to a Google Cloud organization, and this project has no organization."
+  },
+  {
+   "q": "What error does a request blocked by a service perimeter return?",
+   "a": "HTTP 403 with \"Request is prohibited by organization's policy.\""
+  }
+ ]
+}

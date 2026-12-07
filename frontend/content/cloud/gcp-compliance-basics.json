@@ -1,0 +1,40 @@
+{
+ "slug": "gcp-compliance-basics",
+ "day": 16,
+ "title": {
+  "en": "How Google Cloud helps meet finance / manufacturing compliance",
+  "zh": "Google Cloud 如何協助滿足金融／製造業資安合規"
+ },
+ "tags": [
+  "Compliance",
+  "Shared responsibility",
+  "Encryption",
+  "Audit logs"
+ ],
+ "lead": {
+  "en": "A plain-language explanation for non-engineers: what Google protects, what the customer must still do, and which controls answer the usual questions from banks and factories.",
+  "zh": "給非工程師的白話說明：Google 負責保護什麼、客戶自己還要做什麼、銀行和工廠常問的問題分別用哪些控制來回答。"
+ },
+ "notes": {
+  "en": "1. **Shared responsibility**: Google secures the infrastructure; the customer is responsible for who has access, how services are configured, and their data.\n2. **\"Where is my data?\"** → choose the region (e.g. Taiwan) for storage and processing.\n3. **\"Is it encrypted?\"** → data is encrypted at rest by default; customer-managed keys (CMEK) give the customer control of the key.\n4. **\"Who did what?\"** → Cloud Audit Logs record admin actions and data access.\n5. **\"Can data leak out?\"** → IAM least privilege, plus VPC Service Controls perimeters (D17).\n6. **\"Is my data used to train AI?\"** → Vertex AI terms: no training without permission (D19).\n\nWritten as a plain-language draft; checked with a 7-question quiz. Sources: [VPC Service Controls](https://cloud.google.com/vpc-service-controls/docs/overview), [Vertex AI data governance](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance).",
+  "zh": "1. **責任共擔**：Google 保護底層基礎設施；誰能存取、服務怎麼設定、資料本身，是客戶的責任。\n2. **「資料放在哪？」** → 選區域（例如台灣）來存放和處理。\n3. **「有加密嗎？」** → 靜態資料預設就加密；客戶自管金鑰（CMEK）讓客戶自己控制金鑰。\n4. **「誰做了什麼？」** → Cloud Audit Logs 記錄管理操作和資料存取。\n5. **「資料會不會外流？」** → IAM 最小權限，加上 VPC Service Controls 邊界（D17）。\n6. **「資料會被拿去訓練 AI 嗎？」** → Vertex AI 條款：沒有你的允許不會拿來訓練（D19）。\n\n寫成白話草稿，用 7 題測驗確認。來源：[VPC Service Controls](https://cloud.google.com/vpc-service-controls/docs/overview)、[Vertex AI 資料治理](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance)。"
+ },
+ "cards": [
+  {
+   "q": "What is the shared responsibility model in the cloud?",
+   "a": "The provider secures the underlying infrastructure; the customer secures access, configuration and their own data."
+  },
+  {
+   "q": "A bank asks \"who changed this setting and when?\" Which Google Cloud feature answers it?",
+   "a": "Cloud Audit Logs, which record admin activity and data access."
+  },
+  {
+   "q": "What is CMEK, and why do regulated customers ask for it?",
+   "a": "Customer-managed encryption keys: the customer controls (and can disable) the key that protects their data, instead of only Google-managed keys."
+  },
+  {
+   "q": "How do you answer \"where is my data stored?\" on Google Cloud?",
+   "a": "Choose the region for each resource (e.g. asia-east1 in Taiwan) so data is stored and processed there."
+  }
+ ]
+}

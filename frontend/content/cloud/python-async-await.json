@@ -1,0 +1,39 @@
+{
+ "slug": "python-async-await",
+ "day": 20,
+ "title": {
+  "en": "Python async / await basics",
+  "zh": "Python async / await 基礎"
+ },
+ "tags": [
+  "Python",
+  "asyncio",
+  "FastAPI"
+ ],
+ "lead": {
+  "en": "An AI backend spends most of its time waiting for other services. async/await lets one program keep working on other requests while it waits.",
+  "zh": "AI 後端大部分時間都在等別的服務回應。async/await 讓程式在等待的時候，先去處理別的請求。"
+ },
+ "notes": {
+  "en": "1. `async def` defines a coroutine; `await` pauses it until the result is ready and lets other tasks run meanwhile.\n2. `asyncio.gather(a(), b())` runs several waits at the same time — total time is about the longest one, not the sum.\n3. **Trap**: a blocking call such as `time.sleep()` inside `async def` freezes everything; use `await asyncio.sleep()` or async libraries.\n4. Helps with waiting (network, disk), not with heavy CPU work.\n5. FastAPI accepts both `def` and `async def` endpoints.\n\n**Verified**: the demo's output matched the expected order, and the concept quiz was 6/6.",
+  "zh": "1. `async def` 定義一個協程；`await` 先暫停在這裡等結果，等待期間讓其他工作先跑。\n2. `asyncio.gather(a(), b())` 讓好幾個等待同時進行，總時間大約是最久的那一個，而不是全部加起來。\n3. **陷阱**：在 `async def` 裡呼叫會卡住的函式（例如 `time.sleep()`），會讓全部一起卡住；要用 `await asyncio.sleep()` 或非同步的套件。\n4. 適合「等待」（網路、磁碟），不適合大量 CPU 計算。\n5. FastAPI 的端點可以用 `def`，也可以用 `async def`。\n\n**驗證過**：demo 的輸出順序和預期一樣，觀念題 6/6。"
+ },
+ "cards": [
+  {
+   "q": "What does `await` do?",
+   "a": "Pauses the current coroutine until the awaited result is ready, letting other tasks run in the meantime."
+  },
+  {
+   "q": "Three API calls take 1 s, 2 s and 3 s. About how long do they take with asyncio.gather?",
+   "a": "About 3 s — they wait at the same time, so the total is roughly the longest one."
+  },
+  {
+   "q": "Why is `time.sleep()` inside `async def` a bug?",
+   "a": "It blocks the whole event loop, so no other task can run. Use `await asyncio.sleep()`."
+  },
+  {
+   "q": "Does async make CPU-heavy work faster?",
+   "a": "No. It helps when the program is waiting on I/O (network, disk), not when it is computing."
+  }
+ ]
+}

@@ -6,8 +6,8 @@ export const getStaticPaths = langParams
 const { lang } = Astro.props
 const cards = topics.reduce((n, x) => n + x.cards.length, 0)
 const ui = {
-  en: { title: 'Cloud & AI Notes', lead: 'Track B of the plan: building a cloud AI service on Google Cloud step by step — what I built each day, why, and what broke. Each topic ends with flashcards.', back: 'Road to an Offer', review: `Review ${cards} cloud flashcards`, open: 'Open', desc: `Notes from building a cloud AI service on Google Cloud: CI/CD with Workload Identity Federation, RAG retrieval, document ingestion, hybrid search — with ${cards} flashcards.` },
-  zh: { title: 'Cloud & AI 筆記', lead: '計畫的 B 線：一步一步在 Google Cloud 上做雲端 AI 服務——每天做了什麼、為什麼這樣做、哪裡壞掉。每個主題最後都有閃卡。', back: '求職之路', review: `複習 ${cards} 張雲端閃卡`, open: '開啟', desc: `在 Google Cloud 上做雲端 AI 服務的筆記：WIF 的 CI/CD、RAG 檢索、文件匯入、Hybrid Search，附 ${cards} 張閃卡。` }
+  en: { title: 'Cloud & AI Notes', lead: 'Track B of the plan: building a cloud AI service on Google Cloud step by step — what I built each day, why, and what broke. Each topic ends with flashcards.', back: 'Road to an Offer', review: `Review ${cards} cloud flashcards`, open: 'Open', desc: `${topics.length} topics from building a cloud AI service on Google Cloud — project setup, Cloud Run, IAM, compliance, Vertex AI, RAG retrieval, hybrid search — with ${cards} flashcards.` },
+  zh: { title: 'Cloud & AI 筆記', lead: '計畫的 B 線：一步一步在 Google Cloud 上做雲端 AI 服務——每天做了什麼、為什麼這樣做、哪裡壞掉。每個主題最後都有閃卡。', back: '求職之路', review: `複習 ${cards} 張雲端閃卡`, open: '開啟', desc: `在 Google Cloud 上做雲端 AI 服務的 ${topics.length} 個主題：專案設定、Cloud Run、IAM、資安合規、Vertex AI、RAG 檢索、Hybrid Search，附 ${cards} 張閃卡。` }
 }[lang]
 ---
 <Base lang={lang} path="/cloud" title={ui.title} description={ui.desc}>

@@ -1,0 +1,36 @@
+{
+ "slug": "vertex-ai-gemini",
+ "day": 18,
+ "title": {
+  "en": "Vertex AI: calling Gemini from Python",
+  "zh": "Vertex AI：用 Python 呼叫 Gemini"
+ },
+ "tags": [
+  "Vertex AI",
+  "Gemini",
+  "Tokens",
+  "Python"
+ ],
+ "lead": {
+  "en": "First call to a Gemini model through Vertex AI, Google Cloud's AI platform — and a first look at what a call costs, counted in tokens.",
+  "zh": "第一次透過 Vertex AI（Google Cloud 的 AI 平台）呼叫 Gemini 模型，也第一次看一次呼叫要花多少錢（用 token 計算）。"
+ },
+ "notes": {
+  "en": "1. **Vertex AI vs a consumer chatbot**: calls run inside your Google Cloud project, with its IAM, region and billing — and the enterprise data terms (D19).\n2. **Token** = a small piece of text; billing counts input and output tokens.\n3. The response metadata reported **26 input, 63 output and 387 thinking tokens**.\n4. **Thinking tokens** are the model's internal reasoning before the answer. They are billed, so here they cost more than the answer itself. For simple tasks, lower the thinking budget/level.\n\nSource: [Vertex AI thinking](https://cloud.google.com/vertex-ai/generative-ai/docs/thinking).",
+  "zh": "1. **Vertex AI 跟一般聊天機器人的差別**：呼叫是在你自己的 Google Cloud 專案裡跑，用專案的 IAM、區域和帳單，也適用企業版的資料條款（D19）。\n2. **Token** = 一小段文字；計費算的是輸入和輸出的 token。\n3. 回應的 metadata 顯示：**輸入 26、輸出 63、思考 387 個 token**。\n4. **思考 token** 是模型回答前的內部推理，也要收費，所以這次思考的花費比答案本身還多。簡單的工作可以把思考預算／等級調低。\n\n來源：[Vertex AI thinking](https://cloud.google.com/vertex-ai/generative-ai/docs/thinking)。"
+ },
+ "cards": [
+  {
+   "q": "What is a token?",
+   "a": "A small chunk of text (part of a word, a word, or punctuation). Model usage is billed per token, for both input and output."
+  },
+  {
+   "q": "What are thinking tokens, and are they billed?",
+   "a": "Tokens the model spends reasoning before it answers. Yes — they are charged, so they can cost more than the visible answer."
+  },
+  {
+   "q": "Why call Gemini through Vertex AI instead of a consumer app?",
+   "a": "It runs in your own Google Cloud project with IAM, region choice, billing and enterprise data terms."
+  }
+ ]
+}

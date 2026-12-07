@@ -1,0 +1,34 @@
+{
+ "slug": "cloud-storage-basics",
+ "day": 13,
+ "title": {
+  "en": "Cloud Storage: buckets and objects",
+  "zh": "Cloud Storage：bucket 與物件"
+ },
+ "tags": [
+  "Cloud Storage",
+  "gcloud CLI"
+ ],
+ "lead": {
+  "en": "Cloud Storage keeps files (\"objects\") in containers called buckets. It is where the notes for the AI project will be stored.",
+  "zh": "Cloud Storage 把檔案（「物件」）放在叫 bucket 的容器裡。之後 AI 專案的筆記就放在這裡。"
+ },
+ "notes": {
+  "en": "1. **Bucket names are global**: no two buckets anywhere can share a name.\n2. Pick one region for the bucket (data location matters for compliance and latency).\n3. Basic commands: `gcloud storage buckets create`, `cp` (upload/download), `ls`, `cat`, `rm`.\n4. \"Folders\" are only name prefixes like `notes/a.md` — there are no real directories.\n\n**Verified**: create → upload → list → read → delete all worked. Reading from Python came later (D25).",
+  "zh": "1. **bucket 名稱是全球唯一**：全世界不能有兩個同名的 bucket。\n2. bucket 要選一個區域（資料放哪裡，跟合規和速度都有關）。\n3. 基本指令：`gcloud storage buckets create`、`cp`（上傳／下載）、`ls`、`cat`、`rm`。\n4. 「資料夾」其實只是名稱前綴，例如 `notes/a.md`，沒有真的目錄。\n\n**驗證過**：建立 → 上傳 → 列出 → 讀取 → 刪除都成功。用 Python 讀取是之後 D25 做的。"
+ },
+ "cards": [
+  {
+   "q": "In Cloud Storage, what are a bucket and an object?",
+   "a": "A bucket is a named container in one location; an object is a file stored in it."
+  },
+  {
+   "q": "Why might creating a bucket fail even though you have never used that name?",
+   "a": "Bucket names are globally unique — someone else may already use it."
+  },
+  {
+   "q": "Does Cloud Storage have real folders?",
+   "a": "No. \"Folders\" are just name prefixes such as `notes/a.md`."
+  }
+ ]
+}

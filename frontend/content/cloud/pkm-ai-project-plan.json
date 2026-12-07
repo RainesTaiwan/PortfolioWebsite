@@ -1,0 +1,35 @@
+{
+ "slug": "pkm-ai-project-plan",
+ "day": 22,
+ "title": {
+  "en": "PKM AI project plan: requirements, scope, architecture",
+  "zh": "PKM AI 專案規劃：需求、範圍、架構"
+ },
+ "tags": [
+  "Project planning",
+  "MVP",
+  "RAG"
+ ],
+ "lead": {
+  "en": "Before writing code: who is it for, what is in the first version, and what is left out on purpose.",
+  "zh": "寫程式之前先決定：給誰用、第一版做什麼、刻意不做什麼。"
+ },
+ "notes": {
+  "en": "1. **Problem**: years of study notes that are hard to search and review.\n2. **MVP scope**: personal use first; reads only the learning-notes folder; interface = API + a simple web page.\n3. **Features, in phases**: Q&A over the notes with citations → quiz questions from mistake cards → study-schedule lookup → add a new note.\n4. **Out of scope for now**: other users and the private parts of the notes vault.\n5. **Architecture**: Cloud Storage (notes) → ingestion & chunking (D25) → retrieval (D24, D26) → Gemini answers with citations → Cloud Run API.\n\nSee the [project case study](/projects/pkm-ai).",
+  "zh": "1. **問題**：好幾年的學習筆記，很難搜尋、也很難複習。\n2. **MVP 範圍**：先給自己用；只讀學習筆記那個資料夾；介面 = API + 簡單網頁。\n3. **功能分階段**：筆記問答（附引用）→ 用錯題卡出複習題 → 查課表進度 → 新增筆記。\n4. **目前刻意不做**：其他使用者、筆記庫裡私人的部分。\n5. **架構**：Cloud Storage（筆記）→ 匯入與切塊（D25）→ 檢索（D24、D26）→ Gemini 附引用回答 → Cloud Run API。\n\n詳見[專案介紹](/zh/projects/pkm-ai)。"
+ },
+ "cards": [
+  {
+   "q": "What is an MVP, and why define what is out of scope?",
+   "a": "Minimum viable product: the smallest version that solves the core problem. Listing what is left out keeps the first version small enough to finish."
+  },
+  {
+   "q": "Why ship PKM AI features in phases instead of all at once?",
+   "a": "Each phase can be built, tested and shown on its own; Q&A with citations comes first because the other features build on retrieval."
+  },
+  {
+   "q": "Name the main stages of the PKM AI architecture.",
+   "a": "Notes in Cloud Storage → ingestion and chunking → retrieval → Gemini answer with citations → API on Cloud Run."
+  }
+ ]
+}

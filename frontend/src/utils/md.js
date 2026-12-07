@@ -16,6 +16,7 @@ export function inline(text) {
   return esc(masked)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener" target="_blank">$1</a>')
+    .replace(/\[([^\]]+)\]\((\/[^\s)]*)\)/g, '<a href="$2">$1</a>')
     .replace(/\uE000(\d+)\uE000/g, (m, n) => codes[Number(n)])
 }
 

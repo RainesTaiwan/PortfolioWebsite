@@ -1,0 +1,35 @@
+{
+ "slug": "vertex-ai-data-governance",
+ "day": 19,
+ "title": {
+  "en": "Vertex AI data usage and privacy",
+  "zh": "Vertex AI 的資料使用與隱私"
+ },
+ "tags": [
+  "Vertex AI",
+  "Data governance",
+  "Privacy"
+ ],
+ "lead": {
+  "en": "The questions every enterprise customer asks before sending data to an AI model — answered from Google's official documentation, not from memory.",
+  "zh": "企業客戶把資料送進 AI 模型前一定會問的問題，用 Google 官方文件回答，不憑印象。"
+ },
+ "notes": {
+  "en": "1. **Training restriction**: Google does not use customer data to train or fine-tune AI/ML models without the customer's prior permission or instruction.\n2. **Caching**: by default, Gemini models cache inputs to answer faster. It is a project-level setting; for zero data retention, turn caching off.\n3. **Abuse monitoring**: prompts may be logged to detect policy abuse for some customers; an exception can be requested.\n4. **Grounding with Google Search**: prompts and outputs are stored for 30 days and this cannot be turned off — avoid it for sensitive data.\n5. Rules change, so re-check the official page before quoting it to a customer.\n\nSource: [Vertex AI data governance and zero data retention](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance) (checked 2026-12-07).",
+  "zh": "1. **訓練限制**：沒有客戶事先允許或指示，Google 不會用客戶資料訓練或微調 AI／機器學習模型。\n2. **快取**：Gemini 模型預設會快取輸入來加快回應。這是專案層級的設定；要做到零資料保留，就要把快取關掉。\n3. **濫用監控**：部分客戶的提示可能被記錄，用來偵測違規使用；可以申請例外。\n4. **用 Google 搜尋建立基準（Grounding）**：提示和輸出會保存 30 天，而且不能關閉，敏感資料不要用。\n5. 規定會變，引用給客戶前要重新確認官方頁面。\n\n來源：[Vertex AI 資料治理與零資料保留](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance)（2026-12-07 查證）。"
+ },
+ "cards": [
+  {
+   "q": "Does Google use your Vertex AI prompts to train its models?",
+   "a": "No — not without your prior permission or instruction (the \"training restriction\" in the service terms)."
+  },
+  {
+   "q": "What must you turn off to get zero data retention for Gemini on Vertex AI?",
+   "a": "Data caching (a project-level setting). Abuse-monitoring logging may also need an exception."
+  },
+  {
+   "q": "Which Vertex AI feature keeps prompts for 30 days with no way to turn it off?",
+   "a": "Grounding with Google Search."
+  }
+ ]
+}
