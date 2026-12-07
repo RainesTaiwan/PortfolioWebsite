@@ -1,0 +1,40 @@
+{
+ "num": "20",
+ "slug": "valid-parentheses",
+ "title": "Valid Parentheses",
+ "difficulty": "Easy",
+ "group": "stack-queue",
+ "tags": [
+  "Stack",
+  "String",
+  "Hash Map"
+ ],
+ "lead": {
+  "en": "Keep a stack of opening brackets that are still open. The most recently opened one must close first (last in, first out), so every closing bracket must match the stack top.",
+  "zh": "用堆疊（Stack）記住「還沒關上的左括號」。最晚打開的必須最早關上（後進先出），所以每遇到右括號，就檢查堆疊頂端是不是對應的左括號。"
+ },
+ "problem": "You get a string `s` made up only of the six characters `( ) [ ] { }`. Decide whether the brackets are valid. A string is valid when all of these hold:\n\n1. Every opening bracket is closed by a closing bracket of the same type.\n2. Opening brackets are closed in the right order — the one opened most recently must be closed first.\n3. Every closing bracket has a matching opening bracket of the same type before it.\n\n**Examples**\n\n```\nInput: s = \"()\"      Output: true\nInput: s = \"()[]{}\"  Output: true\nInput: s = \"(]\"      Output: false\nInput: s = \"([])\"    Output: true\nInput: s = \"([)]\"    Output: false\n```\n\n**Constraints**\n\n- `1 <= s.length <= 10^4`\n- `s` contains only the characters `'()[]{}'`.",
+ "notes": {
+  "en": "1. **`pairs` maps closer → opener.** `c in pairs` asks \"is `c` a closing bracket?\" — it checks the dict, not the stack.\n2. `not stack or stack.pop() != pairs[c]`: an empty stack means the closer has no partner → `False`; otherwise pop the top, and a wrong opener is also `False`. Because `or` short-circuits, `pop()` never runs on an empty stack.\n3. Finish with `return not stack`: brackets still open at the end (e.g. `\"((\"`) also make the string invalid.\n\n**Complexity:** O(n) time, O(n) extra space (all openers in the worst case).",
+  "zh": "1. **pairs 是「右括號 → 左括號」的對照表。** `c in pairs` 判斷 c 是不是右括號；查的是這張表，不是堆疊。\n2. `not stack or stack.pop() != pairs[c]`：堆疊空了（右括號沒有對象）就直接 False；否則 pop 出頂端，不是對應的左括號也是 False。因為 `or` 會短路，堆疊空的時候不會執行 pop。\n3. 最後要 `return not stack`：掃完還有左括號沒被關上（例如 `\"((\"`）也是 False。\n\n**複雜度**：時間 O(n)，額外空間 O(n)（最壞情況全是左括號）。"
+ },
+ "file": "valid_parentheses.py",
+ "cx": "O(n) time · O(n) space",
+ "presets": [
+  "()[]{}",
+  "([])",
+  "([)]",
+  "(]",
+  "(("
+ ],
+ "inputLabel": {
+  "en": "bracket string s",
+  "zh": "括號字串 s"
+ },
+ "flashcards": {
+  "ds": "Stack + dict (closer → opener)",
+  "idea": "The most recently opened bracket must be closed first (LIFO), so each closer must match the stack top.",
+  "diagram": " [LeetCode 20 stack]              [Real IDE / compiler stack]\n s = \"{[]\"                        |  ('[', line 15, col 8) | <-- points to the\n read {  push   | '[' |           |  ('{', line 12, col 4) |     unclosed bracket\n read [  push   | '{' |           +------------------------+\n                +-----+\n read ]  pairs[']']=='[' == top -> pop\n end: stack not empty -> False ('{' never closed)",
+  "cloze": "def isValid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for c in s:\n        if [[c1::c in pairs::is c a CLOSING bracket? (check the dict, not the stack)]]:\n            if [[c2::not stack or stack.pop() != pairs[c]::empty stack, or top is not the matching opener]]:\n                return False\n        else:\n            [[c3::stack.append(c)::opening bracket → push]]\n    return [[c4::not stack::valid only if nothing is left open]]"
+ }
+}

@@ -1,12 +1,15 @@
 <template>
   <header class="header no-print" :class="{ scrolled }">
     <div class="container header-inner">
-      <a href="#top" class="brand">{{ profile.name }}</a>
+      <a href="#/" class="brand">{{ profile.name }}</a>
       <nav class="nav">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="#/journey">Road to an Offer</a>
+        <a href="#/leetcode" class="hide-sm">LeetCode</a>
+        <a href="#experience" class="hide-sm">Experience</a>
+        <a href="#projects" class="hide-sm">Projects</a>
         <a href="#skills" class="hide-sm">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" class="hide-sm">Contact</a>
+        <LangToggle />
         <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost btn-sm hide-sm" download>
           Résumé
         </a>
@@ -17,9 +20,11 @@
 
 <script>
 import { profile } from '../data/profile'
+import LangToggle from './notes/LangToggle.vue'
 
 export default {
   name: 'SiteHeader',
+  components: { LangToggle },
   data() {
     return { profile, scrolled: false }
   },

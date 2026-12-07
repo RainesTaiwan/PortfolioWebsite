@@ -1,0 +1,37 @@
+{
+ "num": "1047",
+ "slug": "remove-all-adjacent-duplicates-in-string",
+ "title": "Remove All Adjacent Duplicates In String",
+ "difficulty": "Easy",
+ "group": "stack-queue",
+ "tags": [
+  "Stack",
+  "String"
+ ],
+ "lead": {
+  "en": "Keep a stack of the letters that survive so far. A new letter equal to the stack top cancels it (pop); otherwise it is pushed. One left-to-right pass is enough — no rescanning.",
+  "zh": "用堆疊（Stack）記住「目前保留下來的字母」。新字母如果跟堆疊頂端一樣就互相抵銷（pop），不一樣就放上去（push）。一次掃描就完成，不用一直重頭找重複。"
+ },
+ "problem": "You get a string `s` that contains only lowercase English letters. A single removal step picks two letters that sit right next to each other and are identical, and deletes both of them.\n\nKeep applying removal steps until no two neighbouring letters are equal, then return what is left. The final string is the same no matter which order the removals happen in.\n\n**Example 1**\n\n```\nInput:  s = \"abbaca\"\nOutput: \"ca\"\nWhy:    \"bb\" is the only removable pair → \"aaca\";\n        then \"aa\" is the only pair → \"ca\", and nothing more can go.\n```\n\n**Example 2**\n\n```\nInput:  s = \"azxxzy\"\nOutput: \"ay\"\n```\n\n**Constraints**\n\n- `1 <= s.length <= 10^5`\n- `s` consists of lowercase English letters only.",
+ "notes": {
+  "en": "1. **Why a stack:** after a pair is deleted, the new neighbour is always the last letter that was kept — the stack top. So each letter only needs to be compared with the top; nothing is rescanned.\n2. `stack and stack[-1] == c`: check the stack is non-empty *before* reading `stack[-1]`; reading the top of an empty list raises an error.\n3. `\"\".join(stack)`: the stack is a list, so join it back into a string for the answer.\n\n**Complexity:** O(n) time — each letter is pushed at most once and popped at most once. O(n) extra space in the worst case (nothing cancels).",
+  "zh": "1. **為什麼用 Stack**：刪掉一對字母後，新的「鄰居」一定是剛剛保留下來的最後一個字母，也就是堆疊頂端。所以只要跟頂端比就好，不用回頭重掃。\n2. `stack and stack[-1] == c`：先確認堆疊不是空的，才能看 `stack[-1]`（頂端）。順序不能反，空堆疊取 `[-1]` 會出錯。\n3. `\"\".join(stack)`：堆疊是 list，最後要接回字串才是答案。\n\n**複雜度**：時間 O(n)，每個字母最多 push 一次、pop 一次。額外空間 O(n)，最壞情況全部留在堆疊裡。"
+ },
+ "file": "remove_duplicates.py",
+ "cx": "O(n) time · O(n) space",
+ "presets": [
+  "abbaca",
+  "azxxzy",
+  "aabccb"
+ ],
+ "inputLabel": {
+  "en": "string s",
+  "zh": "字串 s"
+ },
+ "flashcards": {
+  "ds": "Stack",
+  "idea": "The stack top is the most recent letter kept; a new letter equal to the top cancels it (pop), otherwise push.",
+  "diagram": " [LeetCode 1047 stack]            [Real world: undo stack in an editor]\n s = \"abbaca\"\n read a: push      | a |          | type \"b\" |  <-- Ctrl+Z removes the top\n read b: push      | b |          | type \"a\" |      (most recent first)\n                   | a |          +----------+\n read b: top==b -> pop  | a |\n read a: top==a -> pop  (empty)\n read c, a: push   | a |\n                   | c |   -> \"ca\"",
+  "cloze": "def removeDuplicates(s):\n    stack = []\n    for c in s:\n        if [[c1::stack and stack[-1] == c::stack not empty AND top equals c]]:\n            [[c2::stack.pop()::remove the top]]\n        else:\n            [[c3::stack.append(c)::push c]]\n    return [[c4::\"\".join(stack)::turn the list back into a string]]"
+ }
+}

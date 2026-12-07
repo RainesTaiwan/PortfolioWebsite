@@ -10,7 +10,8 @@
       </h1>
       <p class="lead">{{ profile.summary }}</p>
       <div class="actions no-print">
-        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#/journey" class="btn btn-primary">Road to an Offer</a>
+        <a href="#projects" class="btn btn-ghost">View projects</a>
         <a v-if="profile.resumeUrl" :href="profile.resumeUrl" class="btn btn-ghost" download>
           Download résumé
         </a>

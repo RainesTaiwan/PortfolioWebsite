@@ -4,8 +4,13 @@
     <SiteHeader />
     <main>
       <ProjectDetail v-if="route.name === 'project' && currentProject" :project="currentProject" />
+      <JourneyPage v-else-if="route.name === 'journey'" />
+      <LeetcodeProblem v-else-if="route.name === 'leetcode' && currentProblem" :problem="currentProblem" />
+      <LeetcodeIndex v-else-if="route.name === 'leetcode'" />
+      <PitfallsPage v-else-if="route.name === 'pitfalls'" />
       <template v-else>
         <HeroSection />
+        <JourneySection />
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
@@ -26,18 +31,29 @@ import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import ProjectDetail from './components/ProjectDetail.vue'
 import PresentationMode from './components/PresentationMode.vue'
+import JourneySection from './components/notes/JourneySection.vue'
+import JourneyPage from './components/notes/JourneyPage.vue'
+import LeetcodeIndex from './components/notes/LeetcodeIndex.vue'
+import LeetcodeProblem from './components/notes/LeetcodeProblem.vue'
+import PitfallsPage from './components/notes/PitfallsPage.vue'
+import { problems } from './leetcode'
 import { profile, projects } from './data/profile'
 
 // Routes live in the hash so the site works on static hosting without rewrites:
 //   #/projects/<id>  case study page
 //   #/present        full interview deck
 //   #/present/<id>   one project's slides
+//   #/journey        Road to an Offer learning map
+//   #/leetcode       LeetCode visual notes (#/leetcode/<num> one problem)
+//   #/pitfalls       pitfalls hit while studying
 //   anything else    home page (plain anchors like #projects scroll to a section)
+const VIEWS = { projects: 'project', present: 'present', journey: 'journey', leetcode: 'leetcode', pitfalls: 'pitfalls' }
 function parseHash(hash) {
-  const m = hash.match(/^#\/(projects|present)(?:\/([\w-]+))?\/?$/)
+  const m = hash.match(/^#\/(projects|present|journey|leetcode|pitfalls)(?:\/([\w-]+))?\/?$/)
   if (!m) return { name: 'home', id: '' }
-  return { name: m[1] === 'projects' ? 'project' : 'present', id: m[2] || '' }
+  return { name: VIEWS[m[1]], id: m[2] || '' }
 }
+const TITLES = { journey: 'Road to an Offer', leetcode: 'LeetCode Visual Notes', pitfalls: 'Pitfalls' }
 
 export default {
   name: 'App',
@@ -50,7 +66,12 @@ export default {
     ContactSection,
     SiteFooter,
     ProjectDetail,
-    PresentationMode
+    PresentationMode,
+    JourneySection,
+    JourneyPage,
+    LeetcodeIndex,
+    LeetcodeProblem,
+    PitfallsPage
   },
   data() {
     return { route: parseHash(window.location.hash) }
@@ -58,6 +79,9 @@ export default {
   computed: {
     currentProject() {
       return projects.find((p) => p.id === this.route.id)
+    },
+    currentProblem() {
+      return this.route.name === 'leetcode' ? problems[this.route.id] : null
     }
   },
   mounted() {
@@ -77,7 +101,7 @@ export default {
       this.route = parseHash(window.location.hash)
       this.updateTitle()
 
-      if (this.route.name === 'project') {
+      if (this.route.name !== 'home' && this.route.name !== 'present') {
         window.scrollTo(0, 0)
       } else if (this.route.name === 'home' && prev !== 'home') {
         // Coming back from another view: the section anchor did not exist
@@ -90,10 +114,11 @@ export default {
       }
     },
     updateTitle() {
-      document.title =
-        this.route.name === 'project' && this.currentProject
-          ? `${this.currentProject.title} · ${profile.name}`
-          : profile.name
+      let page = ''
+      if (this.route.name === 'project' && this.currentProject) page = this.currentProject.title
+      else if (this.currentProblem) page = `LeetCode ${this.currentProblem.num}. ${this.currentProblem.title}`
+      else if (TITLES[this.route.name]) page = TITLES[this.route.name]
+      document.title = page ? `${page} · ${profile.name}` : profile.name
     }
   }
 }

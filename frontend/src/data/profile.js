@@ -85,7 +85,7 @@ export const projectLinks = [
     period: '2026–2027',
     tech: ['Python', 'LeetCode', 'GCP', 'RAG'],
     image: '',
-    href: '/learn/',
+    href: '#/journey',
     cta: 'Open the learning map →'
   }
 ]

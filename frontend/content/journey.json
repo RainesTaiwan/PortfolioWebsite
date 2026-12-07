@@ -1,0 +1,1366 @@
+{
+ "goal": {
+  "en": "Get an offer",
+  "zh": "拿到 offer"
+ },
+ "roles": {
+  "en": "AI / FDE / backend engineer",
+  "zh": "AI / FDE / 後端工程師"
+ },
+ "start": "2026-11-24",
+ "deadline": "2027-02-15",
+ "doneUntil": 25,
+ "current": 26,
+ "rule": {
+  "en": "A day counts only when both tracks are done: A — all tests pass and the concept quiz is 100%; B — that day's deliverable is finished.",
+  "zh": "兩條線都完成才算一天：A 程式題跑過全部測資＋觀念題 100%；B 當天產出完成。"
+ },
+ "weeks": {
+  "1": {
+   "en": "Python basics + GCP setup",
+   "zh": "Python 基礎＋GCP 環境"
+  },
+  "2": {
+   "en": "Data structures + Vertex AI",
+   "zh": "資料結構入門＋Vertex AI"
+  },
+  "3": {
+   "en": "Arrays & hashing + RAG",
+   "zh": "Arrays & Hashing＋RAG"
+  },
+  "4": {
+   "en": "Sliding window / stack + agents",
+   "zh": "Sliding Window / Stack＋Agent"
+  },
+  "5": {
+   "en": "Linked list / tree + résumé and applications",
+   "zh": "Linked List / Tree＋履歷與投遞"
+  },
+  "6": {
+   "en": "Heap / backtracking + AI system design",
+   "zh": "Heap / 回溯＋AI 系統設計"
+  },
+  "7": {
+   "en": "Graphs + industry architecture notes",
+   "zh": "Graph＋產業架構筆記"
+  },
+  "8": {
+   "en": "DP + discovery interviews",
+   "zh": "DP＋需求訪談"
+  },
+  "9": {
+   "en": "Timed sets + STAR stories",
+   "zh": "計時混合題＋STAR 故事"
+  },
+  "10": {
+   "en": "Interview mocks",
+   "zh": "面試模擬"
+  },
+  "11": {
+   "en": "Improve from interview feedback",
+   "zh": "依面試回饋補強"
+  },
+  "12": {
+   "en": "Keep sharp + offer prep",
+   "zh": "維持手感＋Offer 準備"
+  }
+ },
+ "days": [
+  {
+   "day": 10,
+   "date": "2026-11-24",
+   "week": 1,
+   "a": {
+    "en": "Python program structure, print, variables and types",
+    "zh": "Python 程式結構、print、變數與型別"
+   },
+   "b": {
+    "en": "GCP account, project setup, budget alert, gcloud CLI; Obsidian notes vault + first git commit",
+    "zh": "GCP 帳號、建立專案、預算警示、gcloud CLI；Obsidian 筆記庫＋git 第一次 commit"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 11,
+   "date": "2026-11-25",
+   "week": 1,
+   "a": {
+    "en": "if / elif / else, comparison and logical operators",
+    "zh": "if / elif / else、比較與邏輯運算"
+   },
+   "b": {
+    "en": "FastAPI Hello World (local)",
+    "zh": "FastAPI Hello World（本機）"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 12,
+   "date": "2026-11-26",
+   "week": 1,
+   "a": {
+    "en": "for / while / range, break / continue",
+    "zh": "for / while / range、break / continue"
+   },
+   "b": {
+    "en": "Cloud Run: deploy FastAPI to the cloud",
+    "zh": "Cloud Run：把 FastAPI 部署上雲"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 13,
+   "date": "2026-11-27",
+   "week": 1,
+   "a": {
+    "en": "Lists: indexing, len, iteration, sum / count / max",
+    "zh": "list：索引、len、走訪、加總／計數／找最大"
+   },
+   "b": {
+    "en": "Cloud Storage: upload and read files",
+    "zh": "Cloud Storage：上傳／讀取檔案"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 14,
+   "date": "2026-11-28",
+   "week": 1,
+   "a": {
+    "en": "Functions + dict / set lookups and counting",
+    "zh": "函式 def＋dict / set 查表與計數"
+   },
+   "b": {
+    "en": "IAM (service accounts, least privilege) + BigQuery",
+    "zh": "IAM（服務帳號、最小權限）＋BigQuery"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 15,
+   "date": "2026-11-29",
+   "week": 1,
+   "a": {
+    "en": "Classes and objects",
+    "zh": "class 與物件入門"
+   },
+   "b": {
+    "en": "Week 1 notes review",
+    "zh": "整理第 1 週筆記"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 16,
+   "date": "2026-11-30",
+   "week": 1,
+   "a": {
+    "en": "String operations; warehouse mini project",
+    "zh": "字串常用操作；倉庫小專案"
+   },
+   "b": {
+    "en": "Plain-language write-up: how GCP meets finance / manufacturing compliance",
+    "zh": "白話說明 GCP 如何滿足金融／製造業資安合規"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 17,
+   "date": "2026-12-01",
+   "week": 2,
+   "a": {
+    "en": "Recursion: seeing the call go in and come back out",
+    "zh": "遞迴入門：看懂「進去、出來」"
+   },
+   "b": {
+    "en": "VPC Service Controls and data exfiltration protection",
+    "zh": "VPC Service Controls 與資料外洩防護"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 18,
+   "date": "2026-12-02",
+   "week": 2,
+   "a": {
+    "en": "deque as queue and stack, Big-O; LeetCode 1047, 20, 933",
+    "zh": "deque 佇列與堆疊、Big-O；LeetCode 1047、20、933"
+   },
+   "b": {
+    "en": "Vertex AI: calling the Gemini API from Python",
+    "zh": "Vertex AI 入門：用 Python 呼叫 Gemini API"
+   },
+   "leetcode": [
+    "1047",
+    "20",
+    "933"
+   ]
+  },
+  {
+   "day": 19,
+   "date": "2026-12-03",
+   "week": 2,
+   "a": {
+    "en": "Linked lists: LeetCode 876, 83",
+    "zh": "Linked List：LeetCode 876、83"
+   },
+   "b": {
+    "en": "Vertex AI data usage and privacy terms",
+    "zh": "Vertex AI 的資料使用與隱私條款"
+   },
+   "leetcode": [
+    "876",
+    "83"
+   ]
+  },
+  {
+   "day": 20,
+   "date": "2026-12-04",
+   "week": 2,
+   "a": {
+    "en": "Hashing: LeetCode 705, 706",
+    "zh": "Hash 原理：LeetCode 705、706"
+   },
+   "b": {
+    "en": "Python async / await basics",
+    "zh": "Python async / await 基礎"
+   },
+   "leetcode": [
+    "705",
+    "706"
+   ]
+  },
+  {
+   "day": 21,
+   "date": "2026-12-05",
+   "week": 2,
+   "a": {
+    "en": "LeetCode 217, 242, 1; rewrite 1047, 20, 933 without a skeleton",
+    "zh": "LeetCode 217、242、1；不看骨架重寫 1047、20、933"
+   },
+   "b": {
+    "en": "Weeks 1–2 checkpoint: GCP foundation, compliance explanation",
+    "zh": "第 1–2 週檢核：GCP 基礎環境、資安合規說明"
+   },
+   "leetcode": [
+    "217",
+    "242",
+    "1"
+   ]
+  },
+  {
+   "day": 22,
+   "date": "2026-12-06",
+   "week": 2,
+   "a": {
+    "en": "Binary tree DFS: LeetCode 144, 145",
+    "zh": "二元樹 DFS：LeetCode 144、145"
+   },
+   "b": {
+    "en": "PKM AI project plan: requirements, scope, architecture",
+    "zh": "PKM AI 專案規劃：需求、範圍、架構"
+   },
+   "leetcode": [
+    "144",
+    "145"
+   ]
+  },
+  {
+   "day": 23,
+   "date": "2026-12-07",
+   "week": 2,
+   "a": {
+    "en": "Binary tree BFS: LeetCode 94, 102, 111",
+    "zh": "二元樹 BFS：LeetCode 94、102、111"
+   },
+   "b": {
+    "en": "GitHub repo, FastAPI skeleton, CI/CD (GitHub Actions + WIF), Secret Manager",
+    "zh": "GitHub repo、FastAPI 骨架、CI/CD（GitHub Actions＋WIF）、Secret Manager"
+   },
+   "leetcode": [
+    "94",
+    "102",
+    "111"
+   ]
+  },
+  {
+   "day": 24,
+   "date": "2026-12-08",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 49",
+    "zh": "LeetCode 49"
+   },
+   "b": {
+    "en": "RAG basics: chunking, embeddings, vector retrieval",
+    "zh": "RAG 基礎：切塊、Embedding、向量檢索"
+   },
+   "leetcode": [
+    "49"
+   ]
+  },
+  {
+   "day": 25,
+   "date": "2026-12-09",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 347",
+    "zh": "LeetCode 347"
+   },
+   "b": {
+    "en": "Document ingestion: Cloud Storage, heading-aware Markdown chunking, PDF",
+    "zh": "文件匯入：Cloud Storage、Markdown 依標題切塊、PDF"
+   },
+   "leetcode": [
+    "347"
+   ]
+  },
+  {
+   "day": 26,
+   "date": "2026-12-10",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 238",
+    "zh": "LeetCode 238"
+   },
+   "b": {
+    "en": "Hybrid search (keyword + vector)",
+    "zh": "Hybrid Search（關鍵字＋向量）"
+   },
+   "leetcode": [
+    "238"
+   ]
+  },
+  {
+   "day": 27,
+   "date": "2026-12-11",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 128",
+    "zh": "LeetCode 128"
+   },
+   "b": {
+    "en": "Reranking",
+    "zh": "Reranking"
+   },
+   "leetcode": [
+    "128"
+   ]
+  },
+  {
+   "day": 28,
+   "date": "2026-12-12",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 11; redo this week's mistakes; first 25-minute timed run",
+    "zh": "LeetCode 11；本週錯題重做；第一次計時 25 分鐘"
+   },
+   "b": {
+    "en": "README and architecture diagram v1",
+    "zh": "README 與架構圖第一版"
+   },
+   "leetcode": [
+    "11"
+   ]
+  },
+  {
+   "day": 29,
+   "date": "2026-12-13",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 125, 167 (two pointers)",
+    "zh": "LeetCode 125、167（Two Pointers 入門）"
+   },
+   "b": {
+    "en": "Grounding: answers with cited sources",
+    "zh": "Grounding：回答附引用來源"
+   },
+   "leetcode": [
+    "125",
+    "167"
+   ]
+  },
+  {
+   "day": 30,
+   "date": "2026-12-14",
+   "week": 3,
+   "a": {
+    "en": "LeetCode 15",
+    "zh": "LeetCode 15"
+   },
+   "b": {
+    "en": "PKM Q&A MVP live: authentication, instance cap, dedicated service account",
+    "zh": "PKM 筆記問答 MVP 上線：登入驗證、執行個體上限、專用服務帳號"
+   },
+   "leetcode": [
+    "15"
+   ]
+  },
+  {
+   "day": 31,
+   "date": "2026-12-15",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 121 (sliding window)",
+    "zh": "LeetCode 121（Sliding Window 入門）"
+   },
+   "b": {
+    "en": "Agent basics: tool calling, ReAct",
+    "zh": "Agent 基礎：tool calling、ReAct"
+   },
+   "leetcode": [
+    "121"
+   ]
+  },
+  {
+   "day": 32,
+   "date": "2026-12-16",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 3",
+    "zh": "LeetCode 3"
+   },
+   "b": {
+    "en": "Multi-agent: LangGraph or Google ADK",
+    "zh": "Multi-Agent：LangGraph 或 Google ADK 入門"
+   },
+   "leetcode": [
+    "3"
+   ]
+  },
+  {
+   "day": 33,
+   "date": "2026-12-17",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 20, 155",
+    "zh": "LeetCode 20、155"
+   },
+   "b": {
+    "en": "Tool agent: query mistake cards, progress, create notes",
+    "zh": "工具代理：查錯題卡、查進度、建立新筆記"
+   },
+   "leetcode": [
+    "20",
+    "155"
+   ]
+  },
+  {
+   "day": 34,
+   "date": "2026-12-18",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 739 (monotonic stack)",
+    "zh": "LeetCode 739（單調堆疊）"
+   },
+   "b": {
+    "en": "Multi-agent collaboration: retrieval agent + quiz agent",
+    "zh": "多代理協作：檢索代理＋出題代理"
+   },
+   "leetcode": [
+    "739"
+   ]
+  },
+  {
+   "day": 35,
+   "date": "2026-12-19",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 424, 150; redo mistakes",
+    "zh": "LeetCode 424、150；錯題重做"
+   },
+   "b": {
+    "en": "Evaluation report v1; fix the 3 worst error types",
+    "zh": "評估報告第一版；修正最差的 3 類錯誤"
+   },
+   "leetcode": [
+    "424",
+    "150"
+   ]
+  },
+  {
+   "day": 36,
+   "date": "2026-12-20",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 704",
+    "zh": "LeetCode 704"
+   },
+   "b": {
+    "en": "Hallucination guardrails: refusal, citation checks, input validation",
+    "zh": "防幻覺護欄：拒答、引用檢查、輸入驗證"
+   },
+   "leetcode": [
+    "704"
+   ]
+  },
+  {
+   "day": 37,
+   "date": "2026-12-21",
+   "week": 4,
+   "a": {
+    "en": "LeetCode 74, 153",
+    "zh": "LeetCode 74、153"
+   },
+   "b": {
+    "en": "Automated evaluation: test question set, accuracy and citation accuracy",
+    "zh": "自動化評估：測試問題集、準確率與引用正確率"
+   },
+   "leetcode": [
+    "74",
+    "153"
+   ]
+  },
+  {
+   "day": 38,
+   "date": "2026-12-22",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 206, 21",
+    "zh": "LeetCode 206、21"
+   },
+   "b": {
+    "en": "Observability: logs, latency, token usage",
+    "zh": "可觀測性：log、延遲、token 用量"
+   },
+   "leetcode": [
+    "206",
+    "21"
+   ]
+  },
+  {
+   "day": 39,
+   "date": "2026-12-23",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 141, 19",
+    "zh": "LeetCode 141、19"
+   },
+   "b": {
+    "en": "Finalize README, architecture diagram, evaluation report",
+    "zh": "README、架構圖、評估報告定稿"
+   },
+   "leetcode": [
+    "141",
+    "19"
+   ]
+  },
+  {
+   "day": 40,
+   "date": "2026-12-24",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 226, 104",
+    "zh": "LeetCode 226、104"
+   },
+   "b": {
+    "en": "Résumé: PKM AI project in XYZ format",
+    "zh": "履歷：用 XYZ 寫法寫 PKM AI 專案"
+   },
+   "leetcode": [
+    "226",
+    "104"
+   ]
+  },
+  {
+   "day": 41,
+   "date": "2026-12-25",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 100, 572",
+    "zh": "LeetCode 100、572"
+   },
+   "b": {
+    "en": "Résumé: quantify past experience",
+    "zh": "履歷：過往經歷補上量化數據"
+   },
+   "leetcode": [
+    "100",
+    "572"
+   ]
+  },
+  {
+   "day": 42,
+   "date": "2026-12-26",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 143, 105; redo mistakes; 30-minute timed run",
+    "zh": "LeetCode 143、105；錯題重做；計時 30 分鐘"
+   },
+   "b": {
+    "en": "English résumé, LinkedIn update, referral prep",
+    "zh": "履歷英文版、LinkedIn 更新、內推準備"
+   },
+   "leetcode": [
+    "143",
+    "105"
+   ]
+  },
+  {
+   "day": 43,
+   "date": "2026-12-27",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 235, 98",
+    "zh": "LeetCode 235、98"
+   },
+   "b": {
+    "en": "Write referral requests",
+    "zh": "寫內推請求訊息"
+   },
+   "leetcode": [
+    "235",
+    "98"
+   ]
+  },
+  {
+   "day": 44,
+   "date": "2026-12-28",
+   "week": 5,
+   "a": {
+    "en": "LeetCode 230, 199",
+    "zh": "LeetCode 230、199"
+   },
+   "b": {
+    "en": "Apply to target roles; list other AI / FDE / backend openings",
+    "zh": "投遞目標職缺；列出其他 AI / FDE / 後端職缺"
+   },
+   "leetcode": [
+    "230",
+    "199"
+   ]
+  },
+  {
+   "day": 45,
+   "date": "2026-12-29",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 703 (heapq)",
+    "zh": "LeetCode 703（heapq 入門）"
+   },
+   "b": {
+    "en": "AI system design: latency vs. cost",
+    "zh": "AI 系統設計：延遲 vs. 成本"
+   },
+   "leetcode": [
+    "703"
+   ]
+  },
+  {
+   "day": 46,
+   "date": "2026-12-30",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 215, 973",
+    "zh": "LeetCode 215、973"
+   },
+   "b": {
+    "en": "AI system design: multi-tenant data isolation",
+    "zh": "AI 系統設計：多租戶資料隔離"
+   },
+   "leetcode": [
+    "215",
+    "973"
+   ]
+  },
+  {
+   "day": 47,
+   "date": "2026-12-31",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 208",
+    "zh": "LeetCode 208"
+   },
+   "b": {
+    "en": "AI system design: caching and semantic cache",
+    "zh": "AI 系統設計：快取策略、語意快取"
+   },
+   "leetcode": [
+    "208"
+   ]
+  },
+  {
+   "day": 48,
+   "date": "2027-01-01",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 78 (backtracking)",
+    "zh": "LeetCode 78（回溯入門）"
+   },
+   "b": {
+    "en": "LLMOps: monitoring tokens, latency, hallucination rate",
+    "zh": "LLMOps：監控 token、延遲、幻覺率"
+   },
+   "leetcode": [
+    "78"
+   ]
+  },
+  {
+   "day": 49,
+   "date": "2027-01-02",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 79; first mock interview (45 min)",
+    "zh": "LeetCode 79；第一次模擬面試（45 分鐘）"
+   },
+   "b": {
+    "en": "Architecture note #1: end-to-end AI deployment in finance",
+    "zh": "架構筆記 #1：金融業端到端 AI 部署"
+   },
+   "leetcode": [
+    "79"
+   ]
+  },
+  {
+   "day": 50,
+   "date": "2027-01-03",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 46",
+    "zh": "LeetCode 46"
+   },
+   "b": {
+    "en": "Agentic system design: scaling, safety, preventing infinite loops",
+    "zh": "Agentic 系統設計：擴展、安全、防無窮迴圈"
+   },
+   "leetcode": [
+    "46"
+   ]
+  },
+  {
+   "day": 51,
+   "date": "2027-01-04",
+   "week": 6,
+   "a": {
+    "en": "LeetCode 39",
+    "zh": "LeetCode 39"
+   },
+   "b": {
+    "en": "Apply to 3–5 more companies",
+    "zh": "投遞其他公司 3–5 間"
+   },
+   "leetcode": [
+    "39"
+   ]
+  },
+  {
+   "day": 52,
+   "date": "2027-01-05",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 200 (grid DFS / BFS)",
+    "zh": "LeetCode 200（網格 DFS / BFS）"
+   },
+   "b": {
+    "en": "Architecture note #2: retail",
+    "zh": "架構筆記 #2：零售業"
+   },
+   "leetcode": [
+    "200"
+   ]
+  },
+  {
+   "day": 53,
+   "date": "2027-01-06",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 133",
+    "zh": "LeetCode 133"
+   },
+   "b": {
+    "en": "Architecture note #3: manufacturing",
+    "zh": "架構筆記 #3：製造業"
+   },
+   "leetcode": [
+    "133"
+   ]
+  },
+  {
+   "day": 54,
+   "date": "2027-01-07",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 695, 994",
+    "zh": "LeetCode 695、994"
+   },
+   "b": {
+    "en": "System design mock: 30-minute spoken walkthrough, recorded",
+    "zh": "系統設計模擬：口頭講解 30 分鐘並錄音"
+   },
+   "leetcode": [
+    "695",
+    "994"
+   ]
+  },
+  {
+   "day": 55,
+   "date": "2027-01-08",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 207 (topological sort)",
+    "zh": "LeetCode 207（拓撲排序）"
+   },
+   "b": {
+    "en": "English: PKM AI in 2 minutes (for engineers)",
+    "zh": "英文：2 分鐘講完 PKM AI（給工程師）"
+   },
+   "leetcode": [
+    "207"
+   ]
+  },
+  {
+   "day": 56,
+   "date": "2027-01-09",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 743 (Dijkstra); redo mistakes",
+    "zh": "LeetCode 743（Dijkstra 入門）；錯題重做"
+   },
+   "b": {
+    "en": "System design mock #2",
+    "zh": "系統設計模擬 #2"
+   },
+   "leetcode": [
+    "743"
+   ]
+  },
+  {
+   "day": 57,
+   "date": "2027-01-10",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 684 (union find)",
+    "zh": "LeetCode 684（Union Find）"
+   },
+   "b": {
+    "en": "English: the same project for executives",
+    "zh": "英文：同一專案講給高階主管聽"
+   },
+   "leetcode": [
+    "684"
+   ]
+  },
+  {
+   "day": 58,
+   "date": "2027-01-11",
+   "week": 7,
+   "a": {
+    "en": "LeetCode 417",
+    "zh": "LeetCode 417"
+   },
+   "b": {
+    "en": "Track applications, reply to recruiters",
+    "zh": "追蹤投遞進度、回覆 Recruiter"
+   },
+   "leetcode": [
+    "417"
+   ]
+  },
+  {
+   "day": 59,
+   "date": "2027-01-12",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 70, 746 (DP)",
+    "zh": "LeetCode 70、746（DP 入門）"
+   },
+   "b": {
+    "en": "Discovery practice: business goals and constraints first",
+    "zh": "需求訪談演練：先問商業目標與限制"
+   },
+   "leetcode": [
+    "70",
+    "746"
+   ]
+  },
+  {
+   "day": 60,
+   "date": "2027-01-13",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 198, 213",
+    "zh": "LeetCode 198、213"
+   },
+   "b": {
+    "en": "Discovery practice: rule out unrealistic scope",
+    "zh": "需求訪談演練：排除不合理範圍"
+   },
+   "leetcode": [
+    "198",
+    "213"
+   ]
+  },
+  {
+   "day": 61,
+   "date": "2027-01-14",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 322",
+    "zh": "LeetCode 322"
+   },
+   "b": {
+    "en": "Discovery practice: propose an MVP shippable in a month",
+    "zh": "需求訪談演練：提出 1 個月可落地的 MVP"
+   },
+   "leetcode": [
+    "322"
+   ]
+  },
+  {
+   "day": 62,
+   "date": "2027-01-15",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 300",
+    "zh": "LeetCode 300"
+   },
+   "b": {
+    "en": "English recording #1: architecture + discovery",
+    "zh": "英文錄音 #1：架構說明＋需求訪談"
+   },
+   "leetcode": [
+    "300"
+   ]
+  },
+  {
+   "day": 63,
+   "date": "2027-01-16",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 139; mock interview #2",
+    "zh": "LeetCode 139；模擬面試 #2"
+   },
+   "b": {
+    "en": "Full mock: discovery + system design (60 min)",
+    "zh": "完整模擬：需求訪談＋系統設計（60 分鐘）"
+   },
+   "leetcode": [
+    "139"
+   ]
+  },
+  {
+   "day": 64,
+   "date": "2027-01-17",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 62 (2D DP)",
+    "zh": "LeetCode 62（2D DP）"
+   },
+   "b": {
+    "en": "English recording #2",
+    "zh": "英文錄音 #2"
+   },
+   "leetcode": [
+    "62"
+   ]
+  },
+  {
+   "day": 65,
+   "date": "2027-01-18",
+   "week": 8,
+   "a": {
+    "en": "LeetCode 1143",
+    "zh": "LeetCode 1143"
+   },
+   "b": {
+    "en": "English recording #3: cut wordiness and jargon",
+    "zh": "英文錄音 #3：回顧太囉嗦、術語太多的地方"
+   },
+   "leetcode": [
+    "1143"
+   ]
+  },
+  {
+   "day": 66,
+   "date": "2027-01-19",
+   "week": 9,
+   "a": {
+    "en": "Timed mixed set: arrays / hashing",
+    "zh": "計時混合題：Arrays / Hashing"
+   },
+   "b": {
+    "en": "STAR story #1: shipping from zero to one",
+    "zh": "STAR 故事 #1：從 0 到 1 交付"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 67,
+   "date": "2027-01-20",
+   "week": 9,
+   "a": {
+    "en": "Timed mixed set: two pointers / sliding window",
+    "zh": "計時混合題：Two Pointers / Sliding Window"
+   },
+   "b": {
+    "en": "STAR story #2: cross-team requirements",
+    "zh": "STAR 故事 #2：跨部門需求溝通"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 68,
+   "date": "2027-01-21",
+   "week": 9,
+   "a": {
+    "en": "Timed mixed set: trees",
+    "zh": "計時混合題：Trees"
+   },
+   "b": {
+    "en": "STAR story #3: resolving conflict",
+    "zh": "STAR 故事 #3：衝突解決"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 69,
+   "date": "2027-01-22",
+   "week": 9,
+   "a": {
+    "en": "Timed mixed set: graphs",
+    "zh": "計時混合題：Graphs"
+   },
+   "b": {
+    "en": "STAR story #4: WMS / ERP data consistency",
+    "zh": "STAR 故事 #4：WMS / ERP 資料一致性難題"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 70,
+   "date": "2027-01-23",
+   "week": 9,
+   "a": {
+    "en": "Mock interviews #3, #4 (incl. ambiguous mini-feature task)",
+    "zh": "模擬面試 #3、#4（含模糊需求的小功能實作）"
+   },
+   "b": {
+    "en": "Behavioral interview mock",
+    "zh": "行為面試模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 71,
+   "date": "2027-01-24",
+   "week": 9,
+   "a": {
+    "en": "Timed mixed set: DP",
+    "zh": "計時混合題：DP"
+   },
+   "b": {
+    "en": "STAR story #5: a failure and what I learned",
+    "zh": "STAR 故事 #5：失敗與學到的事"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 72,
+   "date": "2027-01-25",
+   "week": 9,
+   "a": {
+    "en": "Redo the mistake log",
+    "zh": "錯題庫重做"
+   },
+   "b": {
+    "en": "Finalize 5 stories in English (2–3 min each)",
+    "zh": "5 個故事英文版定稿（各 2–3 分鐘）"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 73,
+   "date": "2027-01-26",
+   "week": 10,
+   "a": {
+    "en": "One Medium a day (30 min, think aloud)",
+    "zh": "每日 1 題 Medium（限時 30 分鐘、邊寫邊講）"
+   },
+   "b": {
+    "en": "Recruiter screen questions",
+    "zh": "Recruiter screen 常見問題"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 74,
+   "date": "2027-01-27",
+   "week": 10,
+   "a": {
+    "en": "One Medium a day (30 min, think aloud)",
+    "zh": "每日 1 題 Medium（限時 30 分鐘、邊寫邊講）"
+   },
+   "b": {
+    "en": "GCP / AI role knowledge review",
+    "zh": "GCP / AI 專業知識複習"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 75,
+   "date": "2027-01-28",
+   "week": 10,
+   "a": {
+    "en": "Reading unfamiliar code, systematic debugging",
+    "zh": "讀陌生程式碼與系統化除錯"
+   },
+   "b": {
+    "en": "Project deep dive: 10 follow-up questions",
+    "zh": "專案深挖：面試官會追問的 10 個問題"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 76,
+   "date": "2027-01-29",
+   "week": 10,
+   "a": {
+    "en": "One Medium a day (30 min, think aloud)",
+    "zh": "每日 1 題 Medium（限時 30 分鐘、邊寫邊講）"
+   },
+   "b": {
+    "en": "Behavioral interview mock",
+    "zh": "行為面試模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 77,
+   "date": "2027-01-30",
+   "week": 10,
+   "a": {
+    "en": "Mock interviews #5, #6",
+    "zh": "模擬面試 #5、#6"
+   },
+   "b": {
+    "en": "Full mock interview day",
+    "zh": "完整模擬面試日"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 78,
+   "date": "2027-01-31",
+   "week": 10,
+   "a": {
+    "en": "One Medium a day (30 min, think aloud)",
+    "zh": "每日 1 題 Medium（限時 30 分鐘、邊寫邊講）"
+   },
+   "b": {
+    "en": "System design mock",
+    "zh": "系統設計模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 79,
+   "date": "2027-02-01",
+   "week": 10,
+   "a": {
+    "en": "Redo the mistake log",
+    "zh": "錯題庫重做"
+   },
+   "b": {
+    "en": "Track all applications, schedule interviews",
+    "zh": "追蹤所有投遞、安排面試時間"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 80,
+   "date": "2027-02-02",
+   "week": 11,
+   "a": {
+    "en": "One Medium a day (weak areas)",
+    "zh": "每日 1 題 Medium（挑弱項）"
+   },
+   "b": {
+    "en": "Improve based on interview feedback",
+    "zh": "依面試回饋補強"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 81,
+   "date": "2027-02-03",
+   "week": 11,
+   "a": {
+    "en": "One Medium a day (weak areas)",
+    "zh": "每日 1 題 Medium（挑弱項）"
+   },
+   "b": {
+    "en": "Improve based on interview feedback",
+    "zh": "依面試回饋補強"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 82,
+   "date": "2027-02-04",
+   "week": 11,
+   "a": {
+    "en": "Reading unfamiliar code, systematic debugging",
+    "zh": "讀陌生程式碼與系統化除錯"
+   },
+   "b": {
+    "en": "System design mock",
+    "zh": "系統設計模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 83,
+   "date": "2027-02-05",
+   "week": 11,
+   "a": {
+    "en": "One Medium a day (weak areas)",
+    "zh": "每日 1 題 Medium（挑弱項）"
+   },
+   "b": {
+    "en": "Behavioral interview mock",
+    "zh": "行為面試模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 84,
+   "date": "2027-02-06",
+   "week": 11,
+   "a": {
+    "en": "Mock interviews #7, #8",
+    "zh": "模擬面試 #7、#8"
+   },
+   "b": {
+    "en": "Full mock interview day",
+    "zh": "完整模擬面試日"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 85,
+   "date": "2027-02-07",
+   "week": 11,
+   "a": {
+    "en": "One Medium a day (weak areas)",
+    "zh": "每日 1 題 Medium（挑弱項）"
+   },
+   "b": {
+    "en": "Agentic system design mock",
+    "zh": "Agentic 系統設計模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 86,
+   "date": "2027-02-08",
+   "week": 11,
+   "a": {
+    "en": "Redo the mistake log",
+    "zh": "錯題庫重做"
+   },
+   "b": {
+    "en": "Track progress; research pay and terms",
+    "zh": "追蹤進度；薪資與條件資料蒐集"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 87,
+   "date": "2027-02-09",
+   "week": 12,
+   "a": {
+    "en": "One Medium a day (keep sharp)",
+    "zh": "每日 1 題 Medium（維持手感）"
+   },
+   "b": {
+    "en": "Improve based on interview feedback",
+    "zh": "依面試回饋補強"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 88,
+   "date": "2027-02-10",
+   "week": 12,
+   "a": {
+    "en": "One Medium a day (keep sharp)",
+    "zh": "每日 1 題 Medium（維持手感）"
+   },
+   "b": {
+    "en": "Improve based on interview feedback",
+    "zh": "依面試回饋補強"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 89,
+   "date": "2027-02-11",
+   "week": 12,
+   "a": {
+    "en": "One Medium a day (keep sharp)",
+    "zh": "每日 1 題 Medium（維持手感）"
+   },
+   "b": {
+    "en": "Offer negotiation prep: comparison table",
+    "zh": "Offer 談判準備：條件比較表"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 90,
+   "date": "2027-02-12",
+   "week": 12,
+   "a": {
+    "en": "One Medium a day (keep sharp)",
+    "zh": "每日 1 題 Medium（維持手感）"
+   },
+   "b": {
+    "en": "System design mock",
+    "zh": "系統設計模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 91,
+   "date": "2027-02-13",
+   "week": 12,
+   "a": {
+    "en": "Final review: redo the 10 most-missed problems",
+    "zh": "總複習：最常錯的 10 題重做"
+   },
+   "b": {
+    "en": "Full retrospective, decide next steps",
+    "zh": "總回顧，決定下一步"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 92,
+   "date": "2027-02-14",
+   "week": 12,
+   "a": {
+    "en": "One Medium a day (keep sharp)",
+    "zh": "每日 1 題 Medium（維持手感）"
+   },
+   "b": {
+    "en": "Behavioral interview mock",
+    "zh": "行為面試模擬"
+   },
+   "leetcode": []
+  },
+  {
+   "day": 93,
+   "date": "2027-02-15",
+   "week": 12,
+   "a": {
+    "en": "Redo the mistake log",
+    "zh": "錯題庫重做"
+   },
+   "b": {
+    "en": "Track every process",
+    "zh": "追蹤所有流程"
+   },
+   "leetcode": []
+  }
+ ]
+}

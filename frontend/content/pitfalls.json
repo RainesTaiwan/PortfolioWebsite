@@ -1,0 +1,494 @@
+{
+ "categories": {
+  "code": {
+   "en": "Writing code (Python / LeetCode)",
+   "zh": "寫程式（Python / LeetCode）"
+  },
+  "env": {
+   "en": "Environment & cloud (Windows / Git / GitHub Actions / GCP)",
+   "zh": "環境與雲端（Windows / Git / GitHub Actions / GCP）"
+  }
+ },
+ "items": [
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Forgot the call parentheses",
+    "zh": "方法忘了加括號"
+   },
+   "symptom": {
+    "en": "`stack.pop`, `q.popleft` do nothing and the result is wrong.",
+    "zh": "`stack.pop`、`q.popleft` 沒有反應，結果不對。"
+   },
+   "cause": {
+    "en": "Without `()` you only reference the method; it is never called.",
+    "zh": "沒有 `()` 只是拿到方法本身，並沒有呼叫它。"
+   },
+   "fix": {
+    "en": "Write `stack.pop()`, `q.popleft()`.",
+    "zh": "寫成 `stack.pop()`、`q.popleft()`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Typos in names",
+    "zh": "打錯字"
+   },
+   "symptom": {
+    "en": "`qppend`, `fast.net`, `cur.per` → AttributeError.",
+    "zh": "`qppend`、`fast.net`、`cur.per` → AttributeError。"
+   },
+   "cause": {
+    "en": "Method or attribute name misspelled.",
+    "zh": "方法或屬性名稱拼錯。"
+   },
+   "fix": {
+    "en": "Use the real names: `append`, `next`.",
+    "zh": "對照正確名稱：`append`、`next`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Mixing up `=` and `==`",
+    "zh": "`=` 和 `==` 搞混"
+   },
+   "symptom": {
+    "en": "Writing `=` inside an `if` gives a syntax or logic error.",
+    "zh": "if 條件裡寫成 `=`，語法錯誤或邏輯錯。"
+   },
+   "cause": {
+    "en": "`=` assigns a value; `==` compares.",
+    "zh": "`=` 是指定值，`==` 是比較。"
+   },
+   "fix": {
+    "en": "Always use `==` in conditions.",
+    "zh": "條件判斷一律用 `==`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Storing the node instead of its value",
+    "zh": "存成節點而不是值"
+   },
+   "symptom": {
+    "en": "The result contains objects instead of numbers.",
+    "zh": "結果裡出現物件，而不是數字。"
+   },
+   "cause": {
+    "en": "Wrote `res.append(node)`.",
+    "zh": "寫成 `res.append(node)`。"
+   },
+   "fix": {
+    "en": "The problem wants values: `res.append(node.val)`.",
+    "zh": "題目要的是值：`res.append(node.val)`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Used `if` where `while` was needed",
+    "zh": "該用 while 卻用 if"
+   },
+   "symptom": {
+    "en": "Only one item is removed; later ones that should go are left.",
+    "zh": "只移除一個，後面還有該處理的沒處理。"
+   },
+   "cause": {
+    "en": "`if` checks once; `while` repeats until the condition fails.",
+    "zh": "if 只檢查一次，while 才會一直做到條件不成立。"
+   },
+   "fix": {
+    "en": "When something must repeat until it no longer applies, use `while`.",
+    "zh": "要「一直做到不符合為止」就用 `while`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Lists have no `push`",
+    "zh": "list 沒有 push"
+   },
+   "symptom": {
+    "en": "`AttributeError: 'list' object has no attribute 'push'`",
+    "zh": "`AttributeError: 'list' object has no attribute 'push'`"
+   },
+   "cause": {
+    "en": "`push` is how other languages (JavaScript, Java's Stack) spell it.",
+    "zh": "push 是其他語言（JavaScript、Java Stack）的寫法。"
+   },
+   "fix": {
+    "en": "Python lists use `append()`; sets use `add()`.",
+    "zh": "Python list 用 `append()`；set 用 `add()`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "LeetCode 20",
+   "title": {
+    "en": "Checked the wrong thing: `c in stack`",
+    "zh": "查錯對象：c in stack"
+   },
+   "symptom": {
+    "en": "Closing brackets are misdetected.",
+    "zh": "右括號判斷錯誤。"
+   },
+   "cause": {
+    "en": "To ask \"is `c` a closing bracket?\" you check the lookup table, not the stack.",
+    "zh": "判斷「c 是不是右括號」要查對照表，不是查堆疊。"
+   },
+   "fix": {
+    "en": "Write `if c in pairs:`.",
+    "zh": "寫成 `if c in pairs:`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Wrong indentation level",
+    "zh": "縮排放錯層"
+   },
+   "symptom": {
+    "en": "`else` doesn't line up with its `if`, or `res.append(level)` runs many times.",
+    "zh": "`else` 對不到 `if`，或 `res.append(level)` 存了很多次。"
+   },
+   "cause": {
+    "en": "Python uses indentation to decide which block a line belongs to.",
+    "zh": "Python 用縮排決定程式屬於哪一層。"
+   },
+   "fix": {
+    "en": "Align `else` with its `if`; work done after a whole level lines up with the `for`.",
+    "zh": "`else` 跟對應的 `if` 對齊；整層做完才做的事，跟 `for` 對齊。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Naming a variable `str` or `list`",
+    "zh": "變數取名 str、list"
+   },
+   "symptom": {
+    "en": "Later calls to `str()` or `list()` fail.",
+    "zh": "之後呼叫 `str()`、`list()` 出錯。"
+   },
+   "cause": {
+    "en": "The built-in function was shadowed.",
+    "zh": "蓋掉了 Python 內建函式。"
+   },
+   "fix": {
+    "en": "Pick another name, e.g. `text`, `items`.",
+    "zh": "換一個名字，例如 `text`、`items`。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "練習骨架檔",
+   "title": {
+    "en": "Forgot to `return`",
+    "zh": "忘了 return"
+   },
+   "symptom": {
+    "en": "Test prints `FAIL ... got None`.",
+    "zh": "測試顯示 `FAIL ... got None`。"
+   },
+   "cause": {
+    "en": "A function without `return` returns `None`.",
+    "zh": "函式沒有 return，預設回傳 None。"
+   },
+   "fix": {
+    "en": "Make sure the final `return` exists and is indented inside the function.",
+    "zh": "確認最後有 `return`，而且縮排在函式裡。"
+   }
+  },
+  {
+   "category": "code",
+   "where": "LeetCode 102",
+   "title": {
+    "en": "No empty-tree check",
+    "zh": "空樹沒有先檢查"
+   },
+   "symptom": {
+    "en": "`AttributeError: 'NoneType' object has no attribute 'val'`",
+    "zh": "`AttributeError: 'NoneType' object has no attribute 'val'`"
+   },
+   "cause": {
+    "en": "`root` was `None` but still went into the queue; `.val` was read after `popleft()`.",
+    "zh": "root 是 None 還放進佇列，popleft 之後讀 .val。"
+   },
+   "fix": {
+    "en": "Start with `if not root: return []`.",
+    "zh": "開頭先寫 `if not root: return []`。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "GCP · Cloud Run / IAM",
+   "title": {
+    "en": "gcloud SSL certificate error",
+    "zh": "gcloud SSL 憑證錯誤"
+   },
+   "symptom": {
+    "en": "`CERTIFICATE_VERIFY_FAILED: self-signed certificate`",
+    "zh": "`CERTIFICATE_VERIFY_FAILED: self-signed certificate`"
+   },
+   "cause": {
+    "en": "Intermittent; likely antivirus or network interception (not verified).",
+    "zh": "時好時壞，推測是防毒軟體或網路攔截連線（未查證）。"
+   },
+   "fix": {
+    "en": "Re-running the same command usually works; **never** disable SSL verification. If a retried create says `already exists`, the first attempt succeeded.",
+    "zh": "重跑同一行通常就好；**不要**關閉 SSL 驗證。重跑 create 出現 already exists 代表第一次已成功。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "Python 環境",
+   "title": {
+    "en": "Packages won't install on Windows ARM64",
+    "zh": "Windows ARM64 裝不起套件"
+   },
+   "symptom": {
+    "en": "pip fails to install grpcio / cryptography.",
+    "zh": "pip 安裝 grpcio、cryptography 失敗。"
+   },
+   "cause": {
+    "en": "Those packages have no win_arm64 wheels.",
+    "zh": "這些套件沒有 win_arm64 的 wheel。"
+   },
+   "fix": {
+    "en": "Create the venv with x64 Python: `py -V:3.13-64 -m venv .venv`, and confirm `sysconfig.get_platform()` is win-amd64.",
+    "zh": "用 x64 Python 建 venv：`py -V:3.13-64 -m venv .venv`，再用 `sysconfig.get_platform()` 確認是 win-amd64。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "Python 環境",
+   "title": {
+    "en": "PowerShell can't find python.exe",
+    "zh": "PowerShell 找不到 python.exe"
+   },
+   "symptom": {
+    "en": "`'..\\.venv\\Scripts\\python.exe' is not recognized`",
+    "zh": "`'..\\.venv\\Scripts\\python.exe' is not recognized`"
+   },
+   "cause": {
+    "en": "Wrong relative path: `..` is the parent folder.",
+    "zh": "相對路徑錯：`..` 是上一層資料夾。"
+   },
+   "fix": {
+    "en": "From the folder that contains the venv use `.\\.venv\\Scripts\\python.exe`.",
+    "zh": "在 venv 所在的資料夾要用 `.\\.venv\\Scripts\\python.exe`。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "練習檔案",
+   "title": {
+    "en": "PowerShell syntax pasted into a .py file",
+    "zh": "把 PowerShell 語法貼進 .py"
+   },
+   "symptom": {
+    "en": "The .py file fails with SyntaxError on run.",
+    "zh": ".py 檔一執行就 SyntaxError。"
+   },
+   "cause": {
+    "en": "The PowerShell here-string markers were pasted along with the code.",
+    "zh": "複製時連 PowerShell 的 here-string 標記一起貼進了程式。"
+   },
+   "fix": {
+    "en": "Download the original file, or paste only the code.",
+    "zh": "直接下載原始檔，或只貼程式內容。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "CI/CD",
+   "title": {
+    "en": "GitHub Actions fails at startup with 0 jobs",
+    "zh": "GitHub Actions 啟動就失敗、0 個 job"
+   },
+   "symptom": {
+    "en": "Startup failure; the run shows no jobs at all.",
+    "zh": "Startup failure，畫面沒有任何 job。"
+   },
+   "cause": {
+    "en": "Header lines copied from a chat preview were at the top of the YAML (syntax error on line 4). I first guessed it was the lockfile — wrong.",
+    "zh": "YAML 開頭多了從預覽畫面複製來的標題行（第 4 行語法錯）。一開始誤以為是 lockfile，猜錯了。"
+   },
+   "fix": {
+    "en": "Read the run's Annotations for the real error instead of guessing; use the downloaded original file.",
+    "zh": "看 run 頁面的 Annotations 拿實際錯誤訊息，不要猜；檔案用下載的原檔。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "Git",
+   "title": {
+    "en": "Git line-ending warnings",
+    "zh": "Git 換行符號警告"
+   },
+   "symptom": {
+    "en": "`LF will be replaced by CRLF`",
+    "zh": "`LF will be replaced by CRLF`"
+   },
+   "cause": {
+    "en": "Windows converts line endings to CRLF; a Dockerfile may break in a Linux container (assumption).",
+    "zh": "Windows 會自動把換行轉成 CRLF，Dockerfile 在 Linux 容器可能出問題（推測）。"
+   },
+   "fix": {
+    "en": "Add `.gitattributes` with `* text=auto eol=lf`, then `git add --renormalize .`.",
+    "zh": "加 `.gitattributes`：`* text=auto eol=lf`，再 `git add --renormalize .`。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "Cloud Run + WIF",
+   "title": {
+    "en": "Deploy can't act as the build service account",
+    "zh": "部署時沒權限扮演 build 用的帳號"
+   },
+   "symptom": {
+    "en": "`caller does not have permission to act as service account` (numeric ID only)",
+    "zh": "`caller does not have permission to act as service account`（只給數字 ID）"
+   },
+   "cause": {
+    "en": "The deploying service account lacked `roles/iam.serviceAccountUser` on the build account.",
+    "zh": "部署用的 service account 缺少對 build 用帳號的 `roles/iam.serviceAccountUser`。"
+   },
+   "fix": {
+    "en": "Find the account with `gcloud iam service-accounts describe <ID>`, then grant the role on that account only (not the whole project).",
+    "zh": "先用 `gcloud iam service-accounts describe <ID>` 查出是哪個帳號，再在那個帳號上加權限（不要加在整個專案）。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "IAM",
+   "title": {
+    "en": "Still 403 right after granting IAM",
+    "zh": "剛加的 IAM 權限還是 403"
+   },
+   "symptom": {
+    "en": "Impersonation token request returns 403.",
+    "zh": "impersonation 取 token 回 403。"
+   },
+   "cause": {
+    "en": "IAM changes take time to propagate.",
+    "zh": "IAM 變更需要時間傳播。"
+   },
+   "fix": {
+    "en": "Once the binding is confirmed, wait a few minutes and retry.",
+    "zh": "權限確認存在後，等幾分鐘再試。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "Vertex AI",
+   "title": {
+    "en": "Embedding model 404",
+    "zh": "Embedding 模型 404"
+   },
+   "symptom": {
+    "en": "`Publisher model ... was not found`",
+    "zh": "`Publisher model ... was not found`"
+   },
+   "cause": {
+    "en": "The model isn't offered in the `global` location, even though the official sample uses it.",
+    "zh": "模型在 `global` 區域不提供。官方範例寫 global，實際不能用。"
+   },
+   "fix": {
+    "en": "Probe each region with a tiny request; picked asia-east1 (which also keeps data in Taiwan).",
+    "zh": "寫小程式在各區域實測；最後選 asia-east1（也符合資料不出台灣）。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "GCP 認證",
+   "title": {
+    "en": "ADC scope not consented",
+    "zh": "ADC 登入權限不足"
+   },
+   "symptom": {
+    "en": "`scope not consented`",
+    "zh": "`scope not consented`"
+   },
+   "cause": {
+    "en": "Not every scope was ticked at login.",
+    "zh": "登入時沒有勾選所有授權範圍。"
+   },
+   "fix": {
+    "en": "Run `gcloud auth application-default login` again and tick all scopes.",
+    "zh": "重新 `gcloud auth application-default login`，勾選全部。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "GCP 帳單",
+   "title": {
+    "en": "Billing account not found",
+    "zh": "找不到帳單帳戶"
+   },
+   "symptom": {
+    "en": "Paid APIs can't be enabled on the project.",
+    "zh": "專案無法啟用需要付費的 API。"
+   },
+   "cause": {
+    "en": "The project wasn't linked to an active billing account (the other one was closed).",
+    "zh": "專案沒有連到有效的帳單帳戶（另一個帳戶已關閉）。"
+   },
+   "fix": {
+    "en": "Link the project to an active billing account and set a budget alert.",
+    "zh": "把專案連到有效的帳單帳戶，並設定預算警示。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "GitHub",
+   "title": {
+    "en": "Repo was public by accident",
+    "zh": "repo 意外是 public"
+   },
+   "symptom": {
+    "en": "Thought it was private; the API reports `visibility: public`.",
+    "zh": "以為是私人 repo，API 顯示 visibility: public。"
+   },
+   "cause": {
+    "en": "Chosen at creation or changed later (cause not verified).",
+    "zh": "建立時選錯或之後被改過（原因未查證）。"
+   },
+   "fix": {
+    "en": "Settings → General → Danger Zone → change to private; never put keys or notes in the repo in the first place.",
+    "zh": "到 Settings → General → Danger Zone 改回 private；repo 裡從一開始就不放金鑰和筆記。"
+   }
+  },
+  {
+   "category": "env",
+   "where": "Anki",
+   "title": {
+    "en": "Anki new-card order wrong",
+    "zh": "Anki 新卡順序不對"
+   },
+   "symptom": {
+    "en": "All concept cards came first, code cards only afterwards.",
+    "zh": "先出完所有題目的觀念卡，才開始出程式碼卡。"
+   },
+   "cause": {
+    "en": "Default new-card sort order is \"card type, then order gathered\".",
+    "zh": "預設的「新卡片排序順序」是「卡片類型→收集順序」。"
+   },
+   "fix": {
+    "en": "Switch to \"order gathered\" and turn off burying of new siblings.",
+    "zh": "改成「收集順序」，並關閉「暫時隱藏新卡片的兄弟卡」。"
+   }
+  }
+ ]
+}
