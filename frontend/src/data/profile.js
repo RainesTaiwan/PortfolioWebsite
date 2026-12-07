@@ -14,6 +14,7 @@ export const profile = {
   },
   summary: '',
   highlights: [
+    { en: 'Brought AI (RAG) into a warehouse management system', zh: '將 AI（RAG）導入倉儲系統' },
     { en: 'Replaced a 20-year-old legacy WMS', zh: '更換 20 年的老舊 WMS 倉儲系統' },
     { en: 'Rewrote an automated warehousing system', zh: '重寫自動化倉儲系統' }
   ],
