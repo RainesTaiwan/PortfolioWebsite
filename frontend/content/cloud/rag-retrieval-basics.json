@@ -12,12 +12,12 @@
   "Cosine similarity"
  ],
  "lead": {
-  "en": "Retrieval is the \"R\" in RAG: split notes into chunks, turn each chunk and the question into vectors, and return the chunks whose vectors point the same way as the question.",
-  "zh": "檢索就是 RAG 的「R」：把筆記切成小塊，把每一塊和問題都轉成向量，回傳方向最接近問題的那幾塊。"
+  "en": "Retrieval is the R in RAG. Split the notes into chunks, turn each chunk and the question into vectors, and return the chunks whose vectors point the same way as the question's.",
+  "zh": "檢索就是 RAG 裡的 R。把筆記切成段落，把每一段和問題都轉成向量，再找出方向跟問題最接近的段落。"
  },
  "notes": {
-  "en": "1. **Chunking** with overlap: size 40, overlap 10 — neighbouring chunks share text so a sentence cut in half keeps its context. `overlap` must be smaller than `size`, or the loop never advances.\n2. **Embeddings**: `gemini-embedding-001`, 768 dimensions. Use task type `RETRIEVAL_DOCUMENT` for notes and `RETRIEVAL_QUERY` for the question.\n3. **Cosine similarity** = dot product ÷ (length × length): compares direction, not length. Sort by it and keep the top k.\n4. **Region matters**: the model returned **404 in `global`** and worked in `asia-east1` and `us-central1` — so pin a region (also keeps data in Taiwan). A fallback that retried on any error was hiding the 404; it now only retries on **400**.\n5. **Cost**: 208 tokens for the demo (≈ $0.00003). A managed vector index that stays deployed bills even when idle, so in-memory retrieval is enough while learning.",
-  "zh": "1. **切塊**加重疊：每塊 40 字、重疊 10 字，相鄰兩塊共用一段文字，一句話被切斷也不會失去上下文。`overlap` 一定要小於 `size`，不然迴圈不會往前走。\n2. **Embedding**：`gemini-embedding-001`，768 維。筆記用 task type `RETRIEVAL_DOCUMENT`，問題用 `RETRIEVAL_QUERY`。\n3. **餘弦相似度** = 內積 ÷（長度 × 長度）：比較的是方向，不是長度。依它排序，取前 k 名。\n4. **區域很重要**：模型在 **`global` 回 404**，在 `asia-east1`、`us-central1` 可以用，所以要固定區域（資料也留在台灣）。原本任何錯誤都會重試的備援把 404 蓋掉了，改成只有 **400** 才重試。\n5. **費用**：這個 demo 用了 208 個 token（約 $0.00003）。部署著的託管向量索引就算閒置也會計費，學習階段在記憶體裡檢索就夠了。"
+  "en": "1. Chunking with overlap: size 40, overlap 10. Neighbouring chunks share some text, so a sentence cut in half still has its context. `overlap` has to be smaller than `size`, or the loop never moves forward.\n2. Embeddings: `gemini-embedding-001`, 768 dimensions. Use task type `RETRIEVAL_DOCUMENT` for the notes and `RETRIEVAL_QUERY` for the question.\n3. Cosine similarity is the dot product divided by the two lengths multiplied together. It compares direction, not length. Sort by it and keep the top k.\n4. The region matters. The model returned 404 on `global` and worked in `asia-east1` and `us-central1`, so I pinned a region, which also keeps the data in Taiwan. A fallback that retried on any error had been hiding the 404. Now it only retries on 400.\n5. The demo used 208 tokens, about $0.00003. A managed vector index that stays deployed is billed even when nobody uses it, so keeping everything in memory is fine while I'm learning.",
+  "zh": "1. 切段時加重疊：每段 40，重疊 10。相鄰的段落共用一些文字，被切成兩半的句子才不會失去前後文。`overlap` 一定要比 `size` 小，不然迴圈永遠不會往前走。\n2. Embedding：`gemini-embedding-001`，768 維。筆記用 `RETRIEVAL_DOCUMENT`，問題用 `RETRIEVAL_QUERY`。\n3. 餘弦相似度是內積除以兩個向量長度的乘積，比的是方向不是長度。照它排序，取前 k 個。\n4. 區域很重要。模型在 `global` 回 404，在 `asia-east1` 和 `us-central1` 可以用，所以我把區域固定下來，資料也剛好留在台灣。原本有個「出錯就重試」的備援把 404 蓋掉了，現在只有 400 才重試。\n5. 這次示範用了 208 個 token，大約 $0.00003。託管的向量索引只要部署著，沒人用也會收費，所以學習階段直接放在記憶體裡就夠了。"
  },
  "cards": [
   {

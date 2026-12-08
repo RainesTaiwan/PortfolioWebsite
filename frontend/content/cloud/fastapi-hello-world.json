@@ -11,12 +11,12 @@
   "REST API"
  ],
  "lead": {
-  "en": "A tiny web API in Python. FastAPI reads parameters from the URL, checks their types, and returns JSON.",
-  "zh": "用 Python 寫一個很小的 Web API。FastAPI 從網址讀參數、檢查型別，再回傳 JSON。"
+  "en": "A very small web API in Python. FastAPI reads values from the URL, checks their types and returns JSON.",
+  "zh": "用 Python 寫一個很小的 Web API。FastAPI 會從網址讀值、檢查型別，再回傳 JSON。"
  },
  "notes": {
-  "en": "1. Setup: Python 3.13 in a virtual environment (venv), then install FastAPI.\n2. **Path parameter**: part of the URL path, e.g. `/bins/{bin_id}`.\n3. **Query parameter**: after `?`, e.g. `?qty=3`. Declaring `qty: int` makes FastAPI convert it to a number and reject bad input with a 422 error.\n4. Run with `uvicorn` and open `/docs` for automatic interactive API docs.\n\n**Verified**: `/bins/A1-01?qty=3` returned `{\"bin_id\": \"A1-01\", \"qty\": 3}` — note `qty` came back as a number, not the string \"3\".",
-  "zh": "1. 環境：Python 3.13 建虛擬環境（venv），再安裝 FastAPI。\n2. **路徑參數**：網址路徑的一部分，例如 `/bins/{bin_id}`。\n3. **查詢參數**：`?` 後面的部分，例如 `?qty=3`。宣告 `qty: int`，FastAPI 會自動轉成數字，格式不對就回 422 錯誤。\n4. 用 `uvicorn` 啟動，打開 `/docs` 會有自動產生、可以直接測試的 API 文件。\n\n**驗證過**：`/bins/A1-01?qty=3` 回傳 `{\"bin_id\": \"A1-01\", \"qty\": 3}`，`qty` 回來是數字 3，不是字串 \"3\"。"
+  "en": "1. Setup: Python 3.13 in a virtual environment (venv), then install FastAPI.\n2. A path parameter is part of the URL path, like `bin_id` in `/bins/{bin_id}`.\n3. A query parameter comes after `?`, like `?qty=3`. If I declare `qty: int`, FastAPI turns it into a number and answers 422 when the input isn't one.\n4. `uvicorn` runs the app, and `/docs` gives interactive API docs for free.\n\nWhen I called `/bins/A1-01?qty=3` I got `{\"bin_id\": \"A1-01\", \"qty\": 3}`. Note that `qty` came back as the number 3, not the string \"3\".",
+  "zh": "1. 環境：Python 3.13 建一個虛擬環境（venv），再裝 FastAPI。\n2. 路徑參數是網址路徑的一部分，例如 `/bins/{bin_id}` 裡的 `bin_id`。\n3. 查詢參數在 `?` 後面，例如 `?qty=3`。宣告成 `qty: int`，FastAPI 就會轉成數字，不是數字時回 422。\n4. 用 `uvicorn` 啟動，打開 `/docs` 就有可以直接試的 API 文件。\n\n我打 `/bins/A1-01?qty=3`，拿到 `{\"bin_id\": \"A1-01\", \"qty\": 3}`。注意 `qty` 回來是數字 3，不是字串 \"3\"。"
  },
  "cards": [
   {
@@ -35,7 +35,7 @@
  "terms": [
   {
    "term": "API",
-   "en": "A defined way for programs to talk to each other — here, URLs that return data instead of web pages.",
+   "en": "A defined way for programs to talk to each other. Here it means URLs that return data instead of web pages.",
    "zh": "程式之間溝通的約定方式。這裡指「打某個網址，回傳資料而不是網頁」。"
   },
   {

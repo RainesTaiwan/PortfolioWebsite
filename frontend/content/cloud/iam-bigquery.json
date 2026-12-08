@@ -12,12 +12,12 @@
   "Python"
  ],
  "lead": {
-  "en": "IAM decides who can do what. Give each program its own service account with only the permissions it needs, then prove it: allowed actions work, everything else gets 403.",
-  "zh": "IAM 決定「誰能做什麼」。每個程式用自己的服務帳號，只給需要的權限，再實測：該做的做得到，其他一律 403。"
+  "en": "IAM decides who can do what. I gave a program its own service account with only the permission it needed, then checked both sides: what it may do works, everything else gets 403.",
+  "zh": "IAM 決定誰可以做什麼。我讓程式用自己的服務帳號，只給它需要的權限，再兩邊都測：該做的做得到，其他一律 403。"
  },
  "notes": {
-  "en": "1. **Service account** = an identity for a program (not a person).\n2. **Least privilege**: grant the smallest role that does the job. Tested with a read-only account: reading BigQuery worked, writing returned **403**.\n3. **BigQuery** = a data warehouse you query with SQL. Loaded a small table and queried it both with the `bq` command and from Python.\n4. On-demand BigQuery queries are charged by data scanned, so select only the columns you need.\n5. **Pitfall**: Google client libraries would not install on Windows ARM64; an x64 Python venv fixed it.\n6. Cleanup: dataset and test account removed afterwards (verified).",
-  "zh": "1. **服務帳號** = 給程式用的身分（不是給人用的）。\n2. **最小權限**：只給能完成工作的最小角色。用唯讀帳號實測：讀 BigQuery 成功，寫入回 **403**。\n3. **BigQuery** = 用 SQL 查詢的資料倉儲。載入一張小表，用 `bq` 指令和 Python 各查一次。\n4. 隨用隨付的 BigQuery 查詢依「掃描的資料量」計費，所以只選需要的欄位。\n5. **踩過的坑**：Windows ARM64 裝不起 Google 的套件，改用 x64 Python 的 venv 解決。\n6. 清理：做完把資料集和測試帳號刪掉（驗證過）。"
+  "en": "1. A service account is an identity for a program, not for a person.\n2. Least privilege means giving the smallest role that does the job. With a read-only account, reading from BigQuery worked and writing returned 403.\n3. BigQuery is a data warehouse you query with SQL. I loaded a small table and queried it with the `bq` command and from Python.\n4. On-demand BigQuery queries are billed by how much data they scan, so select only the columns you need.\n5. Google's client libraries wouldn't install on Windows ARM64. Switching to an x64 Python venv fixed it.\n6. Afterwards I removed the dataset and the test account and checked they were gone.",
+  "zh": "1. 服務帳號是給程式用的身分，不是給人用的。\n2. 最小權限就是只給能完成工作的最小角色。用唯讀帳號測：讀 BigQuery 可以，寫入就回 403。\n3. BigQuery 是用 SQL 查的資料倉儲。我載入一張小表，分別用 `bq` 指令和 Python 查。\n4. 隨用隨付的查詢是照掃描的資料量計費，所以只選需要的欄位。\n5. Google 的套件在 Windows ARM64 上裝不起來，改用 x64 的 Python venv 就好了。\n6. 做完我把資料集和測試帳號刪掉，也確認真的刪乾淨了。"
  },
  "cards": [
   {

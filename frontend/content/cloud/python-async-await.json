@@ -11,12 +11,12 @@
   "FastAPI"
  ],
  "lead": {
-  "en": "An AI backend spends most of its time waiting for other services. async/await lets one program keep working on other requests while it waits.",
-  "zh": "AI 後端大部分時間都在等別的服務回應。async/await 讓程式在等待的時候，先去處理別的請求。"
+  "en": "An AI backend spends most of its time waiting for other services. With async/await, one program can keep handling other requests while it waits.",
+  "zh": "AI 後端大部分時間都在等別的服務回應。用 async/await，程式在等的時候可以先去處理其他請求。"
  },
  "notes": {
-  "en": "1. `async def` defines a coroutine; `await` pauses it until the result is ready and lets other tasks run meanwhile.\n2. `asyncio.gather(a(), b())` runs several waits at the same time — total time is about the longest one, not the sum.\n3. **Trap**: a blocking call such as `time.sleep()` inside `async def` freezes everything; use `await asyncio.sleep()` or async libraries.\n4. Helps with waiting (network, disk), not with heavy CPU work.\n5. FastAPI accepts both `def` and `async def` endpoints.\n\n**Verified**: the demo's output matched the expected order, and the concept quiz was 6/6.",
-  "zh": "1. `async def` 定義一個協程；`await` 先暫停在這裡等結果，等待期間讓其他工作先跑。\n2. `asyncio.gather(a(), b())` 讓好幾個等待同時進行，總時間大約是最久的那一個，而不是全部加起來。\n3. **陷阱**：在 `async def` 裡呼叫會卡住的函式（例如 `time.sleep()`），會讓全部一起卡住；要用 `await asyncio.sleep()` 或非同步的套件。\n4. 適合「等待」（網路、磁碟），不適合大量 CPU 計算。\n5. FastAPI 的端點可以用 `def`，也可以用 `async def`。\n\n**驗證過**：demo 的輸出順序和預期一樣，觀念題 6/6。"
+  "en": "1. `async def` defines a coroutine. `await` pauses it until the result is ready, and other tasks run in the meantime.\n2. `asyncio.gather(a(), b())` runs several waits at once. The total time is about as long as the slowest one, not all of them added up.\n3. A blocking call like `time.sleep()` inside `async def` freezes everything. Use `await asyncio.sleep()` or an async library instead.\n4. It helps when the program is waiting on the network or disk. It doesn't help with heavy CPU work.\n5. FastAPI accepts both `def` and `async def` endpoints.\n\nThe demo printed in the order I expected, and I got 6/6 on the concept quiz.",
+  "zh": "1. `async def` 定義一個協程。`await` 會讓它暫停到結果出來，這段時間其他工作可以先跑。\n2. `asyncio.gather(a(), b())` 讓好幾個等待同時進行，總時間大約是最慢的那一個，不是全部加起來。\n3. 在 `async def` 裡呼叫 `time.sleep()` 這種會卡住的函式，整個程式都會停住。要改用 `await asyncio.sleep()` 或非同步的函式庫。\n4. 在等網路、等磁碟的時候有用；大量運算的工作沒幫助。\n5. FastAPI 的端點寫 `def` 或 `async def` 都可以。\n\n示範程式的輸出順序和我預期的一樣，觀念測驗 6/6。"
  },
  "cards": [
   {
@@ -25,7 +25,7 @@
   },
   {
    "q": "Three API calls take 1 s, 2 s and 3 s. About how long do they take with asyncio.gather?",
-   "a": "About 3 s — they wait at the same time, so the total is roughly the longest one."
+   "a": "About 3 s. They wait at the same time, so the total is roughly the longest one."
   },
   {
    "q": "Why is `time.sleep()` inside `async def` a bug?",
@@ -64,7 +64,7 @@
   },
   {
    "term": "I/O-bound vs CPU-bound",
-   "en": "I/O-bound: mostly waiting (network, disk) — async helps. CPU-bound: mostly computing — async does not help.",
+   "en": "I/O-bound means mostly waiting (network, disk), and async helps. CPU-bound means mostly computing, and async does not help.",
    "zh": "I/O 密集：大多在等（網路、磁碟），async 有幫助。CPU 密集：大多在計算，async 沒幫助。"
   }
  ]

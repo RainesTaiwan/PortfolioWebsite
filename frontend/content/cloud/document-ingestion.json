@@ -12,12 +12,12 @@
   "pypdf"
  ],
  "lead": {
-  "en": "Before anything can be retrieved it has to be loaded and split well. Keep the source and its position (heading path or page number) on every chunk, so answers can cite it.",
-  "zh": "能被檢索之前，要先讀進來、切得好。每一塊都記住出處和位置（標題路徑或頁碼），回答才能附上引用。"
+  "en": "Before anything can be retrieved, it has to be loaded and split well. Every chunk keeps its source and where it came from, a heading path or a page number, so answers can cite it.",
+  "zh": "要能檢索，得先把檔案讀進來、切好。每一段都要記住來源和位置（標題路徑或頁碼），回答時才能附出處。"
  },
  "notes": {
-  "en": "1. **One interface, two sources**: `load_local()` and `load_gcs()` both yield `(name, bytes)`, so parsing code does not care where files come from — test locally for $0, then run against the bucket.\n2. **Cloud Storage SDK**: `storage.Client().list_blobs(bucket, prefix=…)`; skip \"folder\" placeholder objects that end with `/`; authenticate with Application Default Credentials.\n3. **Markdown by heading**: each section remembers its heading path (e.g. `FIFO > Applicable goods`) — a better citation than \"chunk #3\".\n4. **PDF by page** with `pypdf`: keep the page number for each chunk. A scanned PDF has no text layer and needs OCR (not tested yet).\n5. **Bucket hygiene**: one region, public access prevention on, deleted after the lesson.\n\n**Verified**: the cloud run produced the same 8 chunks as the local run.",
-  "zh": "1. **同一個介面、兩種來源**：`load_local()` 和 `load_gcs()` 都回傳 `(檔名, bytes)`，解析程式不用管檔案從哪來：先在本機測（$0），再接 bucket。\n2. **Cloud Storage SDK**：`storage.Client().list_blobs(bucket, prefix=…)`；跳過結尾是 `/` 的「資料夾」佔位物件；用 Application Default Credentials 驗證。\n3. **Markdown 依標題切**：每段記住標題路徑（例如 `先進先出 > 適用商品`），比「第 3 塊」更適合當引用。\n4. **PDF 依頁切**：用 `pypdf`，每塊記住頁碼。掃描的 PDF 沒有文字層，需要 OCR（還沒測）。\n5. **Bucket 的好習慣**：固定一個區域、開啟 public access prevention、課程結束就刪掉。\n\n**驗證過**：雲端跑出來的 8 塊和本機完全一樣。"
+  "en": "1. One interface, two sources. `load_local()` and `load_gcs()` both yield `(name, bytes)`, so the parsing code doesn't care where a file came from. I test locally for free, then run the same code against the bucket.\n2. Cloud Storage SDK: `storage.Client().list_blobs(bucket, prefix=…)`. Skip the placeholder objects that end with `/`, which only stand in for folders. Authentication comes from Application Default Credentials.\n3. Markdown is split by heading. Each section remembers its heading path, like `FIFO > Applicable goods`, which makes a better citation than \"chunk #3\".\n4. PDFs are split by page with `pypdf`, and every chunk keeps its page number. A scanned PDF has no text layer and needs OCR. I haven't tested that yet.\n5. The bucket was in one region with public access prevention on, and I deleted it after the lesson.\n\nRunning in the cloud gave the same 8 chunks as running locally.",
+  "zh": "1. 一個介面，兩種來源。`load_local()` 和 `load_gcs()` 都回傳 `(name, bytes)`，解析的程式不用管檔案從哪裡來。先在本機免費測，再用同一份程式跑 bucket。\n2. Cloud Storage SDK：`storage.Client().list_blobs(bucket, prefix=…)`。結尾是 `/` 的物件只是代表資料夾的佔位，要跳過。登入用 Application Default Credentials。\n3. Markdown 依標題切段，每段記住自己的標題路徑，例如 `FIFO > Applicable goods`，當出處比「第 3 段」清楚多了。\n4. PDF 用 `pypdf` 依頁切，每段記住頁碼。掃描的 PDF 沒有文字層，要先做 OCR，這部分我還沒測。\n5. bucket 只放一個區域、開啟禁止公開存取，上完課就刪掉。\n\n在雲端跑出來的 8 段，跟本機跑的一模一樣。"
  },
  "cards": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "q": "Why split Markdown by heading instead of every N characters?",
-   "a": "Related text stays together, and each chunk keeps its heading path (e.g. \"FIFO > Applicable goods\") — a useful citation."
+   "a": "Related text stays together, and each chunk keeps its heading path (e.g. \"FIFO > Applicable goods\"), which works well as a citation."
   },
   {
    "q": "A scanned PDF returns no text. Why, and what is needed?",
@@ -54,7 +54,7 @@
   },
   {
    "term": "Heading path",
-   "en": "The chain of headings above a section, e.g. FIFO > Applicable goods — used as a citation.",
+   "en": "The chain of headings above a section, e.g. FIFO > Applicable goods. Used as a citation.",
    "zh": "某一段上面的標題串，例如「先進先出 > 適用商品」，可以拿來當引用。"
   },
   {

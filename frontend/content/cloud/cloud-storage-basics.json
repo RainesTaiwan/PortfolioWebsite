@@ -10,12 +10,12 @@
   "gcloud CLI"
  ],
  "lead": {
-  "en": "Cloud Storage keeps files (\"objects\") in containers called buckets. It is where the notes for the AI project will be stored.",
-  "zh": "Cloud Storage 把檔案（「物件」）放在叫 bucket 的容器裡。之後 AI 專案的筆記就放在這裡。"
+  "en": "Cloud Storage keeps files, called objects, in containers called buckets. This is where the notes for my AI project will live.",
+  "zh": "Cloud Storage 把檔案（叫做物件）放在叫 bucket 的容器裡。我 AI 專案的筆記之後就放在這裡。"
  },
  "notes": {
-  "en": "1. **Bucket names are global**: no two buckets anywhere can share a name.\n2. Pick one region for the bucket (data location matters for compliance and latency).\n3. Basic commands: `gcloud storage buckets create`, `cp` (upload/download), `ls`, `cat`, `rm`.\n4. \"Folders\" are only name prefixes like `notes/a.md` — there are no real directories.\n\n**Verified**: create → upload → list → read → delete all worked. Reading from Python came later (D25).",
-  "zh": "1. **bucket 名稱是全球唯一**：全世界不能有兩個同名的 bucket。\n2. bucket 要選一個區域（資料放哪裡，跟合規和速度都有關）。\n3. 基本指令：`gcloud storage buckets create`、`cp`（上傳／下載）、`ls`、`cat`、`rm`。\n4. 「資料夾」其實只是名稱前綴，例如 `notes/a.md`，沒有真的目錄。\n\n**驗證過**：建立 → 上傳 → 列出 → 讀取 → 刪除都成功。用 Python 讀取是之後 D25 做的。"
+  "en": "1. Bucket names are global. No two buckets anywhere in the world can have the same name.\n2. A bucket lives in one region, and where the data sits matters for both compliance and speed.\n3. The basic commands are `gcloud storage buckets create`, `cp` to upload or download, `ls`, `cat` and `rm`.\n4. There are no real folders. Something like `notes/a.md` is just a name that starts with `notes/`.\n\nI went through create, upload, list, read and delete, and they all worked. Reading from Python came later, on D25.",
+  "zh": "1. bucket 名稱是全球共用的，全世界不能有兩個同名的 bucket。\n2. bucket 放在一個區域，資料放在哪裡，對合規和速度都有影響。\n3. 基本指令是 `gcloud storage buckets create`，`cp` 上傳或下載，還有 `ls`、`cat`、`rm`。\n4. 其實沒有真正的資料夾。`notes/a.md` 只是一個開頭是 `notes/` 的名稱。\n\n建立、上傳、列出、讀取、刪除我都跑過一遍，都正常。用 Python 讀是之後 D25 的事。"
  },
  "cards": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "q": "Why might creating a bucket fail even though you have never used that name?",
-   "a": "Bucket names are globally unique — someone else may already use it."
+   "a": "Bucket names are unique across the whole world, so someone else may already have that name."
   },
   {
    "q": "Does Cloud Storage have real folders?",

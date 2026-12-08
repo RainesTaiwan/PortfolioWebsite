@@ -11,12 +11,12 @@
   "IAM"
  ],
  "lead": {
-  "en": "IAM asks \"who are you?\". VPC Service Controls adds \"where is this request coming from, and where is the data going?\" by drawing a perimeter around Google Cloud services.",
-  "zh": "IAM 問的是「你是誰」。VPC Service Controls 再加一層「請求從哪來、資料要去哪」，在 Google Cloud 服務外面畫一道邊界。"
+  "en": "IAM asks who you are. VPC Service Controls also asks where the request comes from and where the data is going, by putting a perimeter around Google Cloud services.",
+  "zh": "IAM 問的是你是誰。VPC Service Controls 會再問請求從哪裡來、資料要去哪裡，做法是在 Google Cloud 服務外面圍一道邊界。"
  },
  "notes": {
-  "en": "1. **Service perimeter**: a boundary around chosen projects and services (e.g. Cloud Storage, BigQuery). Data cannot be copied to resources outside it.\n2. **Why on top of IAM**: even if an IAM policy is misconfigured or a credential is stolen, requests from outside the perimeter are still denied.\n3. A blocked request fails with **403** \"Request is prohibited by organization's policy.\"\n4. **Needs an organization**: perimeters are set in an access policy for an organization (or a folder/project inside one). This personal project has no organization, so the sample configuration was written but **not applied**.\n5. Limits: it does not fully control metadata, and turning it on can also block developers' own laptops unless access levels allow them.\n\nSource: [VPC Service Controls overview](https://cloud.google.com/vpc-service-controls/docs/overview).",
-  "zh": "1. **服務邊界（perimeter）**：把選定的專案和服務（例如 Cloud Storage、BigQuery）圍起來，資料不能被複製到邊界外的資源。\n2. **為什麼 IAM 之外還要它**：就算 IAM 設錯、或帳號憑證被偷，從邊界外來的請求一樣會被擋。\n3. 被擋的請求會回 **403**「Request is prohibited by organization's policy.」\n4. **需要組織（organization）**：邊界設定在組織（或組織底下的資料夾／專案）的存取政策裡。這個個人專案沒有組織，所以範例設定只寫好，**沒有套用**。\n5. 限制：不完全控制中繼資料；開啟後，連開發者自己的筆電也可能被擋，要用 access level 放行。\n\n來源：[VPC Service Controls 概觀](https://cloud.google.com/vpc-service-controls/docs/overview)。"
+  "en": "1. A service perimeter surrounds chosen projects and services, such as Cloud Storage and BigQuery. Data can't be copied to anything outside it.\n2. It sits on top of IAM because IAM can be misconfigured and credentials can be stolen. Requests from outside the perimeter are still refused.\n3. A blocked request fails with 403 and \"Request is prohibited by organization's policy.\"\n4. You need an organization. Perimeters are set in an access policy for an organization, or a folder or project inside one. My personal project has no organization, so I wrote the sample configuration but couldn't apply it.\n5. It doesn't fully cover metadata, and turning it on can lock out developers' own laptops unless an access level lets them in.\n\nSource: [VPC Service Controls overview](https://cloud.google.com/vpc-service-controls/docs/overview).",
+  "zh": "1. 服務邊界會把選定的專案和服務（例如 Cloud Storage、BigQuery）圍起來，資料不能被複製到邊界外的任何地方。\n2. 它要疊在 IAM 上面，是因為 IAM 可能設錯、帳號憑證也可能被偷。從邊界外來的請求一樣會被擋。\n3. 被擋的請求會回 403，訊息是「Request is prohibited by organization's policy.」\n4. 一定要有組織（organization）。邊界設定在組織的存取政策裡，或組織底下的資料夾、專案。我的個人專案沒有組織，所以範例設定寫好了，但沒辦法套用。\n5. 它管不到全部的中繼資料；開啟之後，開發者自己的筆電也可能被擋，要設 access level 放行。\n\n來源：[VPC Service Controls 概觀](https://cloud.google.com/vpc-service-controls/docs/overview)。"
  },
  "cards": [
   {
@@ -25,7 +25,7 @@
   },
   {
    "q": "What is \"data exfiltration\"?",
-   "a": "Data being copied out to a place it should not go — by an attacker, a malicious insider, or a mistake."
+   "a": "Data being copied out to a place it should not go, whether by an attacker, a malicious insider, or a mistake."
   },
   {
    "q": "Why could the sample VPC Service Controls config not be applied to this personal project?",
