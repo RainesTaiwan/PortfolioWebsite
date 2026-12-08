@@ -92,8 +92,8 @@
     "zh": "為什麼用地端模型（Ollama）和 pgvector，而不是雲端 LLM API？"
    },
    "a": {
-    "en": "The chat and embedding models are served by Ollama on site, vectors live in Postgres with pgvector, separate from the MySQL operational database, and the whole system is deployed offline (images built, copied over and loaded on site).",
-    "zh": "對話和 embedding 模型由現場的 Ollama 提供，向量存在 Postgres（pgvector），和營運用的 MySQL 分開；整套系統是離線部署（建好映像、複製過去、在現場載入）。"
+    "en": "The client does not allow data to leave the factory. So the chat and embedding models run on site in Ollama, vectors live in Postgres with pgvector, separate from the MySQL operational database, and the whole system is deployed offline (images built, copied over and loaded on site).",
+    "zh": "客戶不允許資料出廠。所以對話和 embedding 模型在現場用 Ollama 跑，向量存在 Postgres（pgvector），和營運用的 MySQL 分開；整套系統也是離線部署（建好映像、複製過去、在現場載入）。"
    },
    "tradeoff": {
     "en": "Gain: works without internet and data stays on site. Cost: smaller local models usually answer less well than large cloud models, the site needs hardware for them, and model updates are manual. The second database (Postgres for vectors) had a real cost: its JdbcTemplate bean silently replaced the MySQL one and broke the timeout path. A cloud API wins when there is reliable internet and the data may leave the site.",
@@ -162,12 +162,12 @@
     "zh": "你會改進什麼、或重做的話會怎麼做？"
    },
    "a": {
-    "en": "Two honest gaps: one conveyor position's in-position sensor did not behave like the others, and I worked around it with a fixed delay instead of finding the real bit layout from the PLC logic — that is the real fix. A diagnostic API for stuck operator tasks is designed but not built yet.",
-    "zh": "兩個老實說的缺口：有一個輸送帶位置的到位感測器跟其他位置行為不一樣，我用固定延遲繞過，沒有從 PLC 邏輯找出真正的位元配置，那才是根本解法。另外，查卡住的操作員任務的診斷 API 已經設計好，還沒實作。"
+    "en": "Bring in more AI solutions. The next one is already designed: an on-premise LLM ranks route and storage-bin candidates that the system generates — it may only rank, its output must match a strict schema, there is a rule-based fallback, and the flow engine still executes every action. Two honest gaps as well: one conveyor position's in-position sensor was worked around with a fixed delay instead of finding the real bit layout from the PLC logic, and a diagnostic API for stuck operator tasks is designed but not built.",
+    "zh": "導入更多 AI 應用。下一個已經設計好：由地端 LLM 替系統產生的「搬運路線」和「儲位」候選排序。LLM 只能排序、輸出必須符合嚴格格式、有規則式的備援，實際動作仍然全部由流程引擎執行。另外也老實說兩個缺口：有一個輸送帶位置的到位感測器用固定延遲繞過，沒有從 PLC 邏輯找出真正的位元配置；查卡住的操作員任務的診斷 API 已經設計好，還沒實作。"
    },
    "tradeoff": {
-    "en": "The fixed delay is itself a trade-off: it unblocked production immediately, but it hides the real cause and adds a fixed wait to every run. The honest answer in an interview: the workaround was the right short-term call, and the root cause — the real sensor bit layout — is still owed.",
-    "zh": "固定延遲本身就是一個取捨：它讓正式環境馬上能繼續運作，但把真正的原因藏起來，每次執行也多一段固定等待。面試時誠實的說法：短期內這個繞道是對的決定，但根本原因（真正的感測器位元配置）還沒找出來。"
+    "en": "More AI means more cases where a model influences physical work, so each step must keep the same guardrails: ranking only, schema-checked output, a deterministic fallback, and the flow engine as the only executor. The cost is slower delivery of AI features; the gain is that a wrong model answer can only pick a worse valid option, never an unsafe one. The fixed sensor delay is a trade-off too: it unblocked production immediately, but it hides the real cause and adds a fixed wait to every run.",
+    "zh": "AI 用得越多，模型影響實體作業的地方就越多，所以每一步都要守同樣的護欄：只能排序、輸出要檢查格式、有確定性的備援、只有流程引擎能執行。代價是 AI 功能上線比較慢；好處是模型答錯，最多只會選到比較差但合法的選項，不會選到不安全的。感測器的固定延遲也是取捨：讓正式環境馬上能繼續運作，但把真正的原因藏起來，每次執行也多一段固定等待。"
    }
   }
  ],
