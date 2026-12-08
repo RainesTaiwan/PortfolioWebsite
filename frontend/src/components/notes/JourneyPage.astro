@@ -5,8 +5,8 @@ import { topicByDay } from '../../cloud'
 import { t, href } from '../../utils/i18n'
 const { lang } = Astro.props
 const UI = {
-  en: { goal: 'Goal:', lead: (r, n) => `A ${n}-day plan with one goal: an offer as an ${r}. Two tracks move forward every day — A: coding and algorithms (Python, LeetCode); B: the blueprint (GCP, a RAG Q&A built on this site's own notes, system design, résumé, interviews).`, leetcode: 'LeetCode visual notes', pitfalls: 'Pitfalls I hit', today: (n) => `Jump to today (D${n})`, progress: (p, d) => `${p}% done · deadline ${d}`, weeks: 'Weeks', a: 'A · Coding', b: 'B · Blueprint', status: { done: 'Done', now: 'In progress', todo: 'Upcoming' } },
-  zh: { goal: '目標：', lead: (r, n) => `${n} 天的學習地圖，目標只有一個：拿到 ${r}的 offer。每天兩條線同時前進——A 程式與演算法（Python、LeetCode）；B 藍圖（GCP、用這個網站的筆記做 RAG 問答、系統設計、履歷、面試）。`, leetcode: 'LeetCode 視覺化筆記', pitfalls: '踩過的坑', today: (n) => `跳到今天 D${n}`, progress: (p, d) => `已完成 ${p}% · 截止 ${d}`, weeks: '週次', a: 'A 程式', b: 'B 藍圖', status: { done: '完成', now: '進行中', todo: '未開始' } }
+  en: { goal: 'Goal:', lead: (r, n) => `A ${n}-day plan with one goal: an offer as an ${r}. Every day has two tracks. A is coding and algorithms (Python, LeetCode). B is everything else: GCP, a RAG Q&A built on this site's own notes, system design, my résumé and interviews.`, leetcode: 'LeetCode visual notes', pitfalls: 'Pitfalls I hit', today: (n) => `Jump to today (D${n})`, progress: (p, d) => `${p}% done · deadline ${d}`, weeks: 'Weeks', a: 'A · Coding', b: 'B · Blueprint', status: { done: 'Done', now: 'In progress', todo: 'Upcoming' } },
+  zh: { goal: '目標：', lead: (r, n) => `${n} 天的學習地圖，目標只有一個：拿到 ${r}的 offer。每天有兩條線。A 是程式和演算法（Python、LeetCode），B 是其他所有事：GCP、用這個網站的筆記做 RAG 問答、系統設計、履歷和面試。`, leetcode: 'LeetCode 視覺化筆記', pitfalls: '踩過的坑', today: (n) => `跳到今天 D${n}`, progress: (p, d) => `已完成 ${p}% · 截止 ${d}`, weeks: '週次', a: 'A 程式', b: 'B 藍圖', status: { done: '完成', now: '進行中', todo: '未開始' } }
 }
 const ui = UI[lang]
 const doneN = j.days.filter((d) => d.day <= j.doneUntil).length

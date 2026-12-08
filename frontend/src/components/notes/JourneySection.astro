@@ -5,8 +5,8 @@ import { problems } from '../../leetcode'
 import { href } from '../../utils/i18n'
 const { lang } = Astro.props
 const UI = {
-  en: { title: 'Goal: get an offer — learning in public', lead: (n) => `A ${n}-day plan run in the open: Python and LeetCode with interactive visual notes and flashcards, a cloud AI project on GCP, system design and interview prep — and every mistake along the way.`, days: 'days completed', lc: 'LeetCode problems solved', pages: 'interactive walkthroughs', pits: 'pitfalls documented', open: 'Open the learning map', notes: 'LeetCode visual notes', pitsBtn: 'Pitfalls I hit' },
-  zh: { title: '目標：拿到 offer——公開學習紀錄', lead: (n) => `公開進行的 ${n} 天計畫：Python 與 LeetCode（附互動視覺化與閃卡）、GCP 上的雲端 AI 專案、系統設計與面試準備，以及路上踩過的每一個坑。`, days: '天已完成', lc: '題 LeetCode 已完成', pages: '題互動視覺化', pits: '個踩過的坑', open: '打開學習地圖', notes: 'LeetCode 視覺化筆記', pitsBtn: '踩過的坑' }
+  en: { title: 'Goal: get an offer. Learning in public.', lead: (n) => `A ${n}-day plan I am doing in public: Python and LeetCode with interactive notes and flashcards, a cloud AI project on GCP, system design and interview prep, and the mistakes I make along the way.`, days: 'days completed', lc: 'LeetCode problems solved', pages: 'interactive walkthroughs', pits: 'pitfalls documented', open: 'Open the learning map', notes: 'LeetCode visual notes', pitsBtn: 'Pitfalls I hit' },
+  zh: { title: '目標：拿到 offer，公開學習', lead: (n) => `我公開進行的 ${n} 天計畫：Python 和 LeetCode（有互動解說和閃卡）、GCP 上的雲端 AI 專案、系統設計和面試準備，還有一路上踩到的坑。`, days: '天已完成', lc: '題 LeetCode 已完成', pages: '題互動視覺化', pits: '個踩過的坑', open: '打開學習地圖', notes: 'LeetCode 視覺化筆記', pitsBtn: '踩過的坑' }
 }
 const ui = UI[lang]
 const doneN = j.days.filter((d) => d.day <= j.doneUntil).length

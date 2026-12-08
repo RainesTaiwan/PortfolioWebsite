@@ -3,7 +3,7 @@ import { problems, groups } from '../../leetcode'
 import { t, href } from '../../utils/i18n'
 const { lang } = Astro.props
 const UI = {
-  en: { journey: 'Road to an Offer', title: 'LeetCode Visual Notes', lead: 'Each problem draws its data structure and steps through the Python solution line by line — what runs, what is in the stack or queue, and why it works. Problems are restated in my own words with a link to the original; every page ends with flashcards.', done: (a, b) => `${a} of ${b} problems ready · grouped by data structure`, pitfalls: 'Pitfalls I hit', open: 'Open', soon: 'Coming soon' },
+  en: { journey: 'Road to an Offer', title: 'LeetCode Visual Notes', lead: 'For each problem I draw the data structure and step through the Python solution line by line, so you can see what runs, what is in the stack or queue, and why it works. Problems are restated in my own words with a link to the original; every page ends with flashcards.', done: (a, b) => `${a} of ${b} problems ready · grouped by data structure`, pitfalls: 'Pitfalls I hit', open: 'Open', soon: 'Coming soon' },
   zh: { journey: 'Road to an Offer 學習地圖', title: 'LeetCode 視覺化筆記', lead: '把每一題的資料結構畫出來，一步一步跟著 Python 程式碼執行：哪一行正在跑、堆疊或佇列裡有什麼、為什麼這樣做是對的。題目以英文改寫並附原題連結；每題最後都有閃卡。', done: (a, b) => `已完成 ${a} / ${b} 題 · 依資料結構分類`, pitfalls: '踩過的坑', open: '開啟', soon: '製作中' }
 }
 const ui = UI[lang]

@@ -28,7 +28,7 @@ export const UI = {
   skillsTitle: { en: 'What I work with', zh: '我使用的技術' },
   contactLabel: { en: 'Contact', zh: '聯絡' },
   contactTitle: { en: "Let's talk.", zh: '聊聊吧。' },
-  contactLead: { en: 'Open to new opportunities — feel free to reach out.', zh: '正在尋找新機會，歡迎與我聯絡。' },
+  contactLead: { en: "I'm open to new roles. Feel free to get in touch.", zh: '正在尋找新機會，歡迎與我聯絡。' },
   resumePdf: { en: 'Résumé (PDF)', zh: '履歷（PDF）' },
   backToTop: { en: 'Back to top ↑', zh: '回到頂端 ↑' },
   allProjects: { en: '← All projects', zh: '← 所有專案' },

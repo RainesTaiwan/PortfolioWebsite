@@ -21,7 +21,7 @@ const ui = {
   zh: { wiki: 'Wiki', other: '', area: term.scope === 'cs' ? '演算法與資料結構' : 'Cloud & AI', aka: '文中會連到這頁的寫法', name: '名稱由來', pic: '圖解', rel: '相關名詞', from: '連到這頁的名詞', pages: '出現在這些課程', none: '還沒有課程用到。' }
 }[lang]
 ---
-<Base lang={lang} path={`/wiki/${term.slug}`} title={lang === 'zh' ? `${term.term}・名詞解釋` : `${term.term} — Wiki`} description={def}>
+<Base lang={lang} path={`/wiki/${term.slug}`} title={lang === 'zh' ? `${term.term}・名詞解釋` : `${term.term} · Wiki`} description={def}>
   <div class="page container wiki">
     <p class="crumbs"><a href={href('/wiki', lang)}>← {ui.wiki}</a> · {ui.area}</p>
     <h1>{term.term}</h1>

@@ -11,7 +11,7 @@ export const profile = {
   tagline: { en: 'Took two automated warehouse systems from development to go-live.', zh: '兩套自動化倉儲系統，從開發做到上線。' },
   summary: '',
   highlights: [
-    { en: 'Brought AI (RAG) into a warehouse management system', zh: '將 AI（RAG）導入倉儲系統' },
+    { en: 'Brought AI (RAG) into a warehouse system', zh: '把 AI（RAG）導入倉儲系統' },
     { en: 'Replaced a 20-year-old legacy WMS', zh: '更換 20 年的老舊 WMS 倉儲系統' },
     { en: 'Rewrote an automated warehousing system', zh: '重寫自動化倉儲系統' }
   ],
@@ -42,7 +42,7 @@ export const projects = [
       zh: '自動化棧板倉儲的控制軟體。流程引擎負責協調輸送帶（PLC）、機械手臂、RFID、AGV 和操作員步驟，地端的 AI Copilot 可以回答問題、排入任務。這頁只談架構和做法，不含客戶資訊。'
     },
     role: { en: 'Sole developer: design, build, test, deploy', zh: '一人開發：設計、實作、測試、部署' },
-    period: { en: 'Jul 2025 — Aug 2026', zh: '2025/07 — 2026/08' },
+    period: { en: 'Jul 2025 – Aug 2026', zh: '2025/07 – 2026/08' },
     status: { en: 'In production', zh: '已上線' },
     tech: ['Java 17', 'Spring Boot 3', 'MySQL', 'Flyway', 'ActiveMQ (JMS)', 'Testcontainers', 'Vue 3', 'Docker', 'Spring AI', 'Ollama', 'pgvector'],
     links: { demo: '', repo: '' },
@@ -74,7 +74,7 @@ export const projects = [
       zh: '我們在一個自動化倉儲導入 HighJump（Körber）WMS。它帶不動 AGV、分揀機和 CAPS 揀貨系統，所以我們在外面做了兩塊：gateway 處理商業邏輯和訂單確認，執行層負責控制設備。這頁不含客戶資訊。'
     },
     role: { en: 'Team member', zh: '團隊成員' },
-    period: { en: '2021 — 2023', zh: '2021 — 2023' },
+    period: { en: '2021 – 2023', zh: '2021 – 2023' },
     status: { en: 'In production', zh: '已上線' },
     tech: ['SQL Server', 'T-SQL stored procedures', 'SQL CLR (C#)', 'HighJump WMS', 'EDI / FTP', 'REST APIs'],
     links: { demo: '', repo: '' },
@@ -101,50 +101,32 @@ export const projects = [
     id: 'pkm-ai',
     title: 'PKM AI',
     summary: {
-      en: 'A personal-knowledge assistant on Google Cloud: ask questions over my own study notes and get answers with citations. Built in public, step by step.',
-      zh: 'Google Cloud 上的個人知識庫助理：用自己的學習筆記問答，回答附上出處。邊做邊公開。'
+      en: 'A Q&A assistant on Google Cloud that answers from my own study notes and cites where each answer came from. I am building it in public, one lesson at a time.',
+      zh: '在 Google Cloud 上做的問答助理，用我自己的學習筆記回答，並附上出處。我一堂課一堂課公開地做。'
     },
-    role: { en: 'Solo: design, build, deploy', zh: '獨立開發：設計、實作、部署' },
-    period: { en: 'Dec 2026 — in progress', zh: '2026/12 — 進行中' },
+    role: { en: 'Solo: design, build, deploy', zh: '一人開發：設計、實作、部署' },
+    period: { en: 'Dec 2026 to now', zh: '2026/12 至今' },
     status: { en: 'In progress', zh: '進行中' },
     tech: ['Python', 'FastAPI', 'Cloud Run', 'GitHub Actions', 'Workload Identity Federation', 'Secret Manager', 'Vertex AI'],
     links: { demo: '', repo: 'https://github.com/RainesTaiwan/pkm-ai' },
     image: '',
     problem: {
-      en: 'My study notes are spread across many Markdown and PDF files. I want to ask a question and get an answer grounded in my own notes, with the source cited — and build it the way a production service on Google Cloud should be built.',
-      zh: '學習筆記散在很多 Markdown 和 PDF 檔裡。我想直接提問，得到根據自己筆記的回答並附上出處，而且要用正式上線服務的標準在 Google Cloud 上做。'
+      en: 'My notes are spread across a lot of Markdown and PDF files. I want to ask a question and get an answer based on my own notes, with the source. I also want to build it the way a real production service on Google Cloud should be built.',
+      zh: '我的筆記散在很多 Markdown 和 PDF 檔裡。我想直接問問題，拿到根據自己筆記的回答和出處，而且要照正式上線的服務該有的標準，在 Google Cloud 上做。'
     },
     approach: {
-      en: 'A FastAPI service on Cloud Run, deployed by GitHub Actions. CI authenticates with Workload Identity Federation, so no service-account key exists anywhere; the service runs as its own least-privilege service account, rejects unauthenticated requests, is capped at one instance, and reads secrets from Secret Manager. Retrieval is prototyped (not yet in the repo): Vertex AI text embeddings over Markdown notes split by heading, ranked by cosine similarity.',
-      zh: 'FastAPI 服務部署在 Cloud Run，由 GitHub Actions 自動部署。CI 用 Workload Identity Federation 驗證，完全不產生服務帳號金鑰；服務用自己的最小權限服務帳號執行、拒絕未驗證的請求、最多 1 個執行個體，密鑰從 Secret Manager 讀取。檢索目前是原型（還沒放進 repo）：Markdown 筆記依標題切段，用 Vertex AI 文字嵌入，以餘弦相似度排序。'
+      en: 'A FastAPI service on Cloud Run, deployed by GitHub Actions. CI logs in with Workload Identity Federation, so there is no service-account key anywhere. The service runs as its own least-privilege account, rejects unauthenticated requests, runs at most one instance and reads its secrets from Secret Manager. Retrieval so far is a prototype outside the repo: Markdown notes split by heading, embedded with Vertex AI, ranked by cosine similarity.',
+      zh: 'FastAPI 服務放在 Cloud Run，用 GitHub Actions 部署。CI 用 Workload Identity Federation 登入，所以任何地方都沒有服務帳號金鑰。服務用自己的最小權限帳號執行，不接受沒驗證的請求，最多一台，密鑰從 Secret Manager 讀。檢索目前還是 repo 外的原型：Markdown 筆記依標題切段，用 Vertex AI 轉成向量，再用餘弦相似度排序。'
     },
     challenges: [
-      {
-        en: 'Deploy failed with "act as service account": the deployer also needed the Service Account User role on the Compute Engine default service account.',
-        zh: '部署失敗，錯誤是「act as service account」：部署用的帳號還需要對 Compute Engine 預設服務帳號有 Service Account User 權限。'
-      },
-      {
-        en: 'The embedding model returned 404 in the global endpoint. I probed each region, found where it is served, and pinned the region; a fallback that had been hiding the 404 now only triggers on a 400.',
-        zh: '嵌入模型在 global 端點回 404。逐一測試各區域找出有提供的區域並固定使用；原本會把 404 蓋掉的備援邏輯，改成只在 400 時才觸發。'
-      },
-      {
-        en: 'A workflow failed with zero jobs. The run annotations showed a YAML syntax error from preview text pasted into the file — read the logs, do not guess.',
-        zh: 'Workflow 啟動就失敗、0 個 job。從執行紀錄的 Annotations 找到原因：檔案裡誤貼了預覽畫面的文字造成 YAML 語法錯誤——看紀錄，不要猜。'
-      }
+      { en: 'The deploy failed with "act as service account". The deployer also needed the Service Account User role on the Compute Engine default service account.', zh: '部署失敗，錯誤是「act as service account」。原來部署帳號還需要對 Compute Engine 預設服務帳號有 Service Account User 權限。' },
+      { en: 'The embedding model returned 404 on the global endpoint. I tried each region, found the ones that serve it, and pinned one. A fallback had been hiding the 404, so now it only kicks in on a 400.', zh: 'embedding 模型在 global 端點回 404。我一個區域一個區域試，找到有提供的再固定下來。原本有個備援把 404 蓋掉了，現在只在 400 時才會啟動。' },
+      { en: 'A workflow failed with zero jobs. The run annotations showed a YAML error from preview text I had pasted into the file by mistake. Reading the log was faster than guessing.', zh: '有一次 workflow 一個 job 都沒跑就失敗。執行紀錄的 Annotations 寫得很清楚：我不小心把預覽畫面的文字貼進檔案，造成 YAML 語法錯誤。直接看紀錄比用猜的快。' }
     ],
     results: [
-      {
-        en: 'Live pipeline: push to main → tests → deploy to Cloud Run, with no long-lived credentials in the repo or CI.',
-        zh: '上線流程：推到 main → 測試 → 部署到 Cloud Run，repo 和 CI 裡都沒有長期憑證。'
-      },
-      {
-        en: 'Verified access control: an unauthenticated request gets 403; the service reads its secret from Secret Manager at runtime.',
-        zh: '驗證過存取控制：未驗證的請求回 403；服務在執行時從 Secret Manager 讀到密鑰。'
-      },
-      {
-        en: 'Next: notes Q&A with citations (MVP), then quiz generation from my mistake cards.',
-        zh: '下一步：附出處的筆記問答（MVP），接著從錯題卡出複習題。'
-      }
+      { en: 'Push to main runs the tests and deploys to Cloud Run, with no long-lived credentials in the repo or in CI.', zh: '推到 main 就會跑測試、部署到 Cloud Run，repo 和 CI 裡都沒有長期憑證。' },
+      { en: 'Access control works: a request without credentials gets 403, and the service reads its secret from Secret Manager at runtime.', zh: '存取控制有效：沒帶憑證的請求拿到 403，服務在執行時從 Secret Manager 讀到密鑰。' },
+      { en: 'Next: Q&A over this site\'s notes with citations, signed in and only for me.', zh: '下一步：用這個網站的筆記做附出處的問答，要登入，只有我能用。' }
     ]
   }
 ]
@@ -153,10 +135,10 @@ export const projects = [
 export const projectLinks = [
   {
     id: 'road-to-an-offer',
-    title: { en: 'Road to an Offer — Learning Map', zh: '求職之路：學習地圖' },
+    title: { en: 'Road to an Offer: Learning Map', zh: '求職之路：學習地圖' },
     summary: {
-      en: 'Goal: get an offer. An 84-day public learning log — Python & LeetCode with interactive visual notes and flashcards, GCP and a cloud AI project, system design and interview prep — plus every pitfall hit along the way.',
-      zh: '目標：拿到 offer。84 天公開學習紀錄：Python 與 LeetCode（互動視覺化筆記和閃卡）、GCP 與雲端 AI 專案、系統設計與面試準備，以及一路上踩過的每個坑。'
+      en: 'My plan to get an offer, done in public: Python and LeetCode with interactive notes and flashcards, GCP and a cloud AI project, system design and interview prep, and the mistakes I made along the way.',
+      zh: '我為了拿到 offer 的計畫，公開進行：Python 和 LeetCode（有互動解說和閃卡）、GCP 和雲端 AI 專案、系統設計和面試準備，還有一路上踩到的坑。'
     },
     role: { en: 'Learning log', zh: '學習紀錄' },
     period: '2026–2027',

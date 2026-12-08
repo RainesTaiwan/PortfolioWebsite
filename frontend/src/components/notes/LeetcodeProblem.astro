@@ -20,7 +20,7 @@ const ui = UI[lang]
   <p class="lead-text">{t(problem.lead, lang)}</p>
   <section class="panel mdx prob" lang="en">
     <h2>Problem</h2>
-    <p class="hint">Restated in my own words — see the <a href={`https://leetcode.com/problems/${problem.slug}/`} rel="noopener" target="_blank">original problem on LeetCode</a> for the official text.</p>
+    <p class="hint">Restated in my own words. See the <a href={`https://leetcode.com/problems/${problem.slug}/`} rel="noopener" target="_blank">original problem on LeetCode</a> for the official text.</p>
     <div set:html={md(problem.problem)} />
   </section>
   {problem.hasSteps && (

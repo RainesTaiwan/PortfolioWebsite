@@ -12,7 +12,7 @@ const { lang } = Astro.props
 import { profile, experience, skills } from '../../data/profile'
 const stack = profile.stack.join(', ')
 const description = {
-  en: `${profile.name} — ${profile.title.en} in Taiwan (${stack}). Road to an Offer: an 84-day public learning log with interactive LeetCode walkthroughs, flashcards, a cloud AI project on GCP, and every pitfall along the way.`,
+  en: `${profile.name}, ${profile.title.en} in Taiwan (${stack}). Case studies of two automated warehouse systems, plus my public learning log: interactive LeetCode walkthroughs, flashcards, a cloud AI project on GCP, and the mistakes I made along the way.`,
   zh: `${profile.name}，台灣的${profile.title.zh}（${stack}）。求職之路：84 天公開學習紀錄，包含 LeetCode 互動解說與閃卡、GCP 雲端 AI 專案，以及一路上踩過的坑。`
 }[lang]
 ---
