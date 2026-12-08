@@ -350,5 +350,28 @@
  "Latency": [
   "latency",
   "延遲"
+ ],
+ "Data flow": [
+  "data flow",
+  "資料流"
+ ],
+ "Free tier": [
+  "free tier",
+  "免費額度"
+ ],
+ "Identity Platform": [
+  "Identity Platform"
+ ],
+ "Identity-Aware Proxy (IAP)": [
+  "Identity-Aware Proxy",
+  "IAP"
+ ],
+ "Allowlist": [
+  "allowlist",
+  "允許清單"
+ ],
+ "Corpus": [
+  "corpus",
+  "語料"
  ]
 }

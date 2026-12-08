@@ -1,0 +1,79 @@
+{
+ "slug": "pkm-ai-architecture-v1",
+ "day": 28,
+ "title": {
+  "en": "PKM AI architecture v1: data flow, choices, monthly cost",
+  "zh": "PKM AI 架構 v1：資料流、選擇、每月費用"
+ },
+ "tags": [
+  "Architecture",
+  "Cost estimate",
+  "RAG"
+ ],
+ "lead": {
+  "en": "Before building the Q&A I need one page that shows how data moves, why each part was picked, what it gave up, and what it costs a month. The numbers come from Google's price pages, the assumptions are written next to them.",
+  "zh": "開始做問答之前，要先有一頁說清楚：資料怎麼流、每個元件為什麼這樣選、放棄了什麼、一個月要花多少。數字來自 Google 的價格頁，假設寫在旁邊。"
+ },
+ "notes": {
+  "en": "Today's B task is a design, not code: a one-page architecture and a README for PKM AI. This page has the pieces I need. On exam day I'll write the README myself.\n\n**What's already decided**\n\n1. The site stays public. Anything that costs money per use, like Gemini Q&A, is only for me: Google sign-in plus an email allowlist.\n2. The data starts with this site's own lessons: wiki terms, Cloud & AI notes, LeetCode notes. My past project documents come later, in a separate private index.\n3. The Q&A box lives on this site, which is hosted on Azure Static Web Apps. The backend runs on Cloud Run.\n4. A paid version for other people is a later goal, not part of v1.\n\n**Data flow**\n\n```\nINDEXING (when the site changes)\n  site build → corpus.json (text + URL + title + language)\n            → split into chunks → embeddings (asia-east1)\n            → index file in Cloud Storage\n\nASKING (every question)\n  browser ── Google sign-in ──▶ ID token\n  browser ── question + ID token ──▶ /ask on Cloud Run\n     1. check the token and the email allowlist ── no ──▶ 401/403, nothing paid is called\n     2. hybrid search: BM25 + vectors, merged with RRF (D26)\n     3. rerank the top candidates with the Ranking API (D27)\n     4. Gemini answers only from the top chunks, with links (grounding)\n  ◀── answer + cited URLs\n```\n\n**Choices and trade-offs**\n\n1. Where the index lives.\n- A JSON index file in Cloud Storage, loaded into memory when the service starts. Almost free and simple, and enough for a few thousand chunks. The trade-off: every change means rebuilding the file, and a cold start has to load it first.\n- Vertex AI Vector Search. Managed and built for millions of vectors, but a deployed index is billed even when nobody asks anything (D24).\n- A Postgres database with pgvector. Normal SQL plus vectors, but a database has to be running all the time.\n\n2. How the owner-only check works. Google's Cloud Run docs give two routes. For end users: Identity Platform or Firebase Authentication. You deploy the service publicly and add code that verifies the ID token. IAP is listed for internal users. The trade-off of the public route: anyone can reach the URL, so the code must reject a request before it calls anything paid, and the D23 limits still apply (`--max-instances 1`, budget alert). D34 picks the exact service.\n\n3. Which Gemini model. Gemini 2.5 Flash costs $0.30 per 1M input tokens and $2.50 per 1M output tokens. Flash-Lite costs $0.10 and $0.40. Thinking tokens are billed as output (D18), so the thinking budget matters as much as the model.\n\n4. Where data goes. Cloud Run, the bucket and embeddings can stay in `asia-east1`. The Ranking API docs only show `global` (D27), so the rerank step leaves Taiwan. That's fine for public lessons. For private project documents I need to decide again on D52.\n\n**Monthly cost estimate**\n\nAssume 20 questions a day (600 a month). Each question sends about 3,000 input tokens (question + 5 chunks + instructions) and gets about 500 output tokens back, thinking included.\n\n```\nper question            Flash                    Flash-Lite\nGemini input   3,000 × $0.30/1M = $0.0009    3,000 × $0.10/1M = $0.0003\nGemini output    500 × $2.50/1M = $0.00125     500 × $0.40/1M = $0.0002\nRerank         1 query = $1/1,000 = $0.001    $0.001\nEmbed question ~30 tokens ≈ $0.000005        ≈ $0.000005\ntotal          ≈ $0.0032                     ≈ $0.0015\n× 600 a month  ≈ $1.90                       ≈ $0.90\n```\n\n- Re-indexing the whole site: about 137,000 characters of content. Even if every character were a token, that's 137,000 × $0.15/1M ≈ $0.02.\n- Cloud Run: 600 requests × 5 s × 1 vCPU = 3,000 vCPU-seconds. The free tier is 180,000 vCPU-seconds and 2 million requests a month, so $0. The free tier is shared across the billing account.\n- Cloud Storage: a few MB at about $0.02 per GiB a month, under $0.001. The free storage quota only covers three US regions, not Taiwan.\n\nSo v1 costs about $2 a month with Flash, or $1 with Flash-Lite. With Flash-Lite, rerank becomes about two thirds of the cost per question.\n\n**What the README needs (exam deliverable)**\n\n1. The problem, and what is public vs owner-only.\n2. The data flow diagram above, in my own words.\n3. Each component, why I picked it, and what I gave up.\n4. The cost table, with the assumptions written next to it.\n5. Security: WIF instead of keys, Secret Manager, least-privilege service account, token check before any paid call.\n6. What isn't built yet: private documents, the paid version.\n\nSources: [Cloud Run pricing](https://cloud.google.com/run/pricing), [Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing), [Cloud Storage pricing](https://cloud.google.com/storage/pricing), [Authenticating end users (Cloud Run)](https://cloud.google.com/run/docs/authenticating/end-users), [Ranking API pricing](https://cloud.google.com/generative-ai-app-builder/pricing). Prices checked 2026-12-08.",
+  "zh": "今天 B 線要交的是設計，不是程式：PKM AI 的一頁架構和一份 README。這頁整理需要的材料，考試那天由我自己寫 README。\n\n**已經決定的事**\n\n1. 網站維持公開。每用一次就要付錢的功能（例如 Gemini 問答）只有我能用：Google 登入加上 email 允許清單。\n2. 資料先用這個網站自己的課程內容：Wiki 名詞、Cloud & AI 筆記、LeetCode 筆記。過去的專案文件之後再加，放在另一個私人索引。\n3. 問答框放在這個網站上（網站在 Azure Static Web Apps），後端跑在 Cloud Run。\n4. 給別人用的收費版是之後的目標，不在 v1。\n\n**資料流**\n\n```\n建索引（網站內容有變的時候）\n  網站 build → corpus.json（文字＋網址＋標題＋語言）\n            → 切段 → embedding（asia-east1）\n            → 索引檔放 Cloud Storage\n\n問問題（每一次）\n  瀏覽器 ── Google 登入 ──▶ ID token\n  瀏覽器 ── 問題＋ID token ──▶ Cloud Run 上的 /ask\n     1. 檢查 token 和 email 允許清單 ── 不通過 ──▶ 401/403，不呼叫任何要付費的服務\n     2. hybrid search：BM25＋向量，用 RRF 合併（D26）\n     3. 用 Ranking API 把前幾名重新排序（D27）\n     4. Gemini 只根據前幾段回答，附連結（grounding）\n  ◀── 回答＋引用的網址\n```\n\n**選擇和取捨**\n\n1. 索引放哪裡\n- Cloud Storage 裡的 JSON 索引檔，服務啟動時載入記憶體。幾乎免費、很簡單，幾千段的量夠用。代價是內容一改就要重建檔案，冷啟動時也要先載入。\n- Vertex AI Vector Search：託管服務，撐得住上百萬個向量，但索引只要部署著，沒人問也照樣收費（D24）。\n- Postgres 加 pgvector：一般 SQL 加上向量，但資料庫要一直開著。\n\n2. 怎麼做到只有我能用。Google 的 Cloud Run 文件給了兩條路。給一般使用者的是 Identity Platform 或 Firebase Authentication：服務公開部署，在程式裡驗證 ID token。IAP 是寫給內部使用者用的。公開這條路的代價是任何人都連得到網址，所以程式一定要在呼叫付費服務之前就擋掉請求，D23 的限制也照樣要有（`--max-instances 1`、預算警示）。實際用哪個服務在 D34 決定。\n\n3. 用哪個 Gemini 模型。Gemini 2.5 Flash 每 1M 輸入 token $0.30、輸出 $2.50；Flash-Lite 是 $0.10 和 $0.40。思考 token 算在輸出裡（D18），所以思考預算跟選哪個模型一樣重要。\n\n4. 資料會經過哪裡。Cloud Run、bucket 和 embedding 都可以放在 `asia-east1`。Ranking API 文件上只有 `global`（D27），所以 rerank 這一步資料會離開台灣。公開的課程內容沒關係，私人的專案文件要在 D52 重新決定。\n\n**每月費用估算**\n\n假設每天 20 個問題（每月 600 個）。每個問題送出大約 3,000 個輸入 token（問題＋5 段內容＋指示），拿回大約 500 個輸出 token（含思考）。\n\n```\n每個問題          Flash                        Flash-Lite\nGemini 輸入   3,000 × $0.30/1M = $0.0009    3,000 × $0.10/1M = $0.0003\nGemini 輸出     500 × $2.50/1M = $0.00125     500 × $0.40/1M = $0.0002\nRerank        1 次查詢 = $1/1,000 = $0.001   $0.001\n問題 embedding  約 30 token ≈ $0.000005      ≈ $0.000005\n合計           ≈ $0.0032                     ≈ $0.0015\n× 每月 600 題  ≈ $1.90                       ≈ $0.90\n```\n\n- 整個網站重建索引：內容大約 137,000 個字元。就算每個字元都算一個 token，也只要 137,000 × $0.15/1M ≈ $0.02。\n- Cloud Run：600 個請求 × 5 秒 × 1 vCPU = 3,000 vCPU 秒。免費額度每月 180,000 vCPU 秒、200 萬個請求，所以是 $0。免費額度是整個帳單帳戶共用的。\n- Cloud Storage：幾 MB，每 GiB 每月大約 $0.02，不到 $0.001。免費儲存額度只適用美國三個區域，台灣不在內。\n\n所以 v1 用 Flash 一個月大約 $2，用 Flash-Lite 大約 $1。用 Flash-Lite 的話，rerank 會佔每題費用的三分之二左右。\n\n**README 要寫什麼（考試要交的）**\n\n1. 要解決的問題，哪些公開、哪些只有我能用。\n2. 上面的資料流圖，用我自己的話寫。\n3. 每個元件、為什麼選它、放棄了什麼。\n4. 費用表，旁邊寫清楚假設。\n5. 安全：用 WIF 不用金鑰、Secret Manager、最小權限服務帳號、呼叫付費服務前先驗 token。\n6. 還沒做的：私人文件、收費版。\n\n來源：[Cloud Run 價格](https://cloud.google.com/run/pricing)、[Vertex AI 價格](https://cloud.google.com/vertex-ai/generative-ai/pricing)、[Cloud Storage 價格](https://cloud.google.com/storage/pricing)、[驗證一般使用者（Cloud Run）](https://cloud.google.com/run/docs/authenticating/end-users)、[Ranking API 價格](https://cloud.google.com/generative-ai-app-builder/pricing)。價格於 2026-12-08 查閱。"
+ },
+ "cards": [
+  {
+   "q": "PKM AI v1: what happens to a question from someone who isn't on the allowlist?",
+   "a": "/ask checks the Google ID token and the email allowlist first. If either fails it returns 401/403 before calling search, Ranking API or Gemini, so nothing paid runs."
+  },
+  {
+   "q": "Why keep the v1 index as a JSON file in Cloud Storage instead of Vertex AI Vector Search?",
+   "a": "A few thousand chunks fit in memory, so the file costs almost nothing. A deployed Vector Search index is billed even when idle. Trade-off: the file must be rebuilt on every change and loaded on cold start."
+  },
+  {
+   "q": "Cloud Run docs: which route is for end users, and what does it require?",
+   "a": "Identity Platform (or Firebase Authentication). Deploy the service publicly and verify the ID token in code. IAP is listed for internal users."
+  },
+  {
+   "q": "Rough cost per question with Gemini 2.5 Flash, and the three parts?",
+   "a": "About $0.003: Gemini input ~$0.0009 (3,000 tokens), output ~$0.00125 (500 tokens incl. thinking), rerank $0.001. At 600 questions a month, about $1.90."
+  },
+  {
+   "q": "Why is Cloud Run $0 in the v1 estimate?",
+   "a": "600 requests × 5 s × 1 vCPU = 3,000 vCPU-seconds, far under the monthly free tier of 180,000 vCPU-seconds and 2 million requests (shared across the billing account)."
+  },
+  {
+   "q": "Which step of PKM AI sends data outside Taiwan, and why does it matter?",
+   "a": "Reranking: the Ranking API docs only show the global endpoint. Fine for public lessons, but it has to be decided again before private project documents go in."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Data flow",
+   "en": "The path data takes through a system, step by step. For PKM AI: question → token check → search → rerank → Gemini → answer with links.",
+   "zh": "資料在系統裡一步一步走的路線。PKM AI 是：問題 → 驗 token → 搜尋 → rerank → Gemini → 附連結的回答。"
+  },
+  {
+   "term": "Free tier",
+   "en": "An amount of a service you can use each month without paying. Cloud Run's is 180,000 vCPU-seconds and 2 million requests, shared across the billing account.",
+   "zh": "每個月可以免費使用的量。Cloud Run 是 180,000 vCPU 秒和 200 萬個請求，整個帳單帳戶共用。"
+  },
+  {
+   "term": "Identity Platform",
+   "en": "Google Cloud's sign-in service for an app's own users (Google, email/password, and others). The app gets an ID token and the backend verifies it in code.",
+   "zh": "Google Cloud 給 App 自己的使用者用的登入服務（Google、email/密碼等）。App 拿到 ID token，後端在程式裡驗證。"
+  },
+  {
+   "term": "Identity-Aware Proxy (IAP)",
+   "en": "A Google Cloud gate in front of an app that only lets signed-in, allowed users through. Cloud Run's docs list it for internal users.",
+   "zh": "擋在 App 前面的 Google Cloud 關卡，只讓登入且有權限的人通過。Cloud Run 文件把它列在內部使用者的用法。"
+  },
+  {
+   "term": "Allowlist",
+   "en": "A list of who is allowed in; everyone else is refused. PKM AI's Q&A allowlist has one email: mine.",
+   "zh": "允許清單：在清單上的才能進來，其他人一律拒絕。PKM AI 問答的允許清單只有一個 email：我自己。"
+  },
+  {
+   "term": "Corpus",
+   "en": "All the text a search or AI system works from. PKM AI's first corpus is this site's lessons, exported as corpus.json.",
+   "zh": "搜尋或 AI 系統拿來用的全部文字。PKM AI 第一版的語料是這個網站的課程內容，匯出成 corpus.json。"
+  }
+ ]
+}

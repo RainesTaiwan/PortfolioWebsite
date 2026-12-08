@@ -1,0 +1,38 @@
+{
+ "num": "11",
+ "slug": "container-with-most-water",
+ "title": "Container With Most Water",
+ "difficulty": "Medium",
+ "group": "two-pointers",
+ "tags": [
+  "Array",
+  "Two Pointers",
+  "Greedy"
+ ],
+ "lead": {
+  "en": "Put one pointer at each end. The water level is set by the shorter line, so after measuring, move the shorter side inward. Keeping it could never give more water. Each step drops one line, so it's O(n).",
+  "zh": "兩個指標分別放在頭和尾。水位由比較矮的那條線決定，所以量完面積後，把比較矮的那一邊往內移，因為留著它不可能裝更多水。每一步放棄一條線，所以是 O(n)。"
+ },
+ "problem": "You get an array `height`. Picture each value as a vertical line standing at that index. Pick **two** lines. Together with the floor they hold water, and the amount is\n\n```\nmin(height[i], height[j]) × (j − i)\n```\n\nReturn the **largest** amount of water any pair can hold. The container can't be tilted.\n\n**Examples**\n\n```\nInput: height = [1,8,6,2,5,4,8,3,7]   Output: 49   (lines 1 and 8: min(8, 7) × 7)\nInput: height = [1,1]                 Output: 1\n```\n\n**Constraints**\n\n- `n == height.length`\n- `2 <= n <= 10^5`\n- `0 <= height[i] <= 10^4`\n\nOriginal problem: [LeetCode 11](https://leetcode.com/problems/container-with-most-water/)",
+ "notes": {
+  "en": "1. **`left, right = 0, len(height) - 1`**: start with the widest container.\n2. **`while left < right`**: a container needs two different lines. When the pointers meet, every useful pair has been checked.\n3. **`min(height[left], height[right]) * width`**: water spills over the shorter line, so the height is the smaller of the two.\n4. **Move the shorter side.** Say the left line is shorter. Every other container that still uses it is narrower and still can't be taller than that line, so none of them can beat the area we just measured. We can drop it. Moving the taller side instead could skip the answer.\n5. **Equal heights**: moving either side is fine. This code moves `right`.\n6. **Why not try every pair?** That's two loops, O(n²). With n up to 10^5 that's about 5 × 10^9 pairs.\n\n**Complexity:** O(n) time, O(1) extra space.\n\n**Concepts:** two pointers moving toward each other, greedy (drop the line that can't help).",
+  "zh": "1. **`left, right = 0, len(height) - 1`**：從最寬的容器開始。\n2. **`while left < right`**：容器要兩條不同的線。兩個指標相遇時，有用的組合都已經檢查過了。\n3. **`min(height[left], height[right]) * width`**：水會從比較矮的那條線溢出去，所以高度取兩者中比較小的。\n4. **移動比較矮的那一邊。** 假設左邊比較矮。其他還用到這條線的容器，寬度都比較窄，高度也不可能超過這條線，所以沒有一個能贏過剛剛量到的面積，這條線可以放棄。如果改移比較高的那一邊，可能會跳過答案。\n5. **一樣高**：移哪一邊都可以，這段程式移 `right`。\n6. **為什麼不試所有組合？** 那是兩層迴圈，O(n²)。n 最多 10^5，大約 5 × 10^9 組。\n\n**複雜度**：時間 O(n)，額外空間 O(1)。\n\n**觀念**：兩個指標往中間走、貪婪法（放棄不可能有幫助的那條線）。"
+ },
+ "file": "container_with_most_water.py",
+ "cx": "O(n) time · O(1) extra space",
+ "presets": [
+  "1,8,6,2,5,4,8,3,7",
+  "1,1",
+  "4,3,2,1,4"
+ ],
+ "inputLabel": {
+  "en": "height",
+  "zh": "height"
+ },
+ "flashcards": {
+  "ds": "Two pointers (from both ends)",
+  "idea": "Start at both ends. Area = shorter line × width. Move the shorter side inward, because keeping it can't give more water.",
+  "diagram": " [LeetCode 11 two pointers]                 [Real world: a shelf between two posts]\n  height = [1, 8, 6, 2, 5, 4, 8, 3, 7]       The shelf can only sit as high as\n            L                          R     the SHORTER post.\n  area = min(1, 7) x 8 = 8\n  1 < 7 -> move L                            Swap out the short post, not the\n  ...                                        tall one, to have a chance at more.\n  L=1 (8), R=8 (7): min(8,7) x 7 = 49 <- best",
+  "cloze": "def maxArea(height):\n    left, right = [[c1::0, len(height) - 1::both ends]]\n    best = 0\n    while [[c2::left < right::until they meet]]:\n        width = right - left\n        area = [[c3::min(height[left], height[right]) * width::shorter line x width]]\n        best = max(best, area)\n        if [[c4::height[left] < height[right]::which side is shorter?]]:\n            left += 1\n        else:\n            right -= 1\n    return best"
+ }
+}

@@ -682,5 +682,37 @@
  "Job queue": {
   "en": "A queue (line) of jobs waiting to run.",
   "zh": "排隊等著執行的工作。"
+ },
+ "Two pointers": {
+  "en": "Pointer = a variable that points at a position (here, an index). Two of them, moving at the same time.",
+  "zh": "pointer（指標）= 指向某個位置的變數，這裡就是索引。兩個指標同時移動。"
+ },
+ "Greedy": {
+  "en": "Like a greedy person: grab what looks best right now and don't look back.",
+  "zh": "像貪心的人：先拿眼前看起來最好的，不回頭。"
+ },
+ "Data flow": {
+  "en": "Data + flow: how the data moves, like water through pipes.",
+  "zh": "data（資料）+ flow（流動）：資料像水在管子裡一樣怎麼流。"
+ },
+ "Free tier": {
+  "en": "Tier = a level in a price list. The free tier is the bottom level that costs nothing.",
+  "zh": "tier = 價目表裡的一個等級，free tier 就是不用錢的最低那一級。"
+ },
+ "Identity Platform": {
+  "en": "Identity = who you are; platform = a service other apps build on.",
+  "zh": "identity（身分）= 你是誰；platform（平台）= 給其他 App 拿來用的服務。"
+ },
+ "Identity-Aware Proxy (IAP)": {
+  "en": "A proxy (something standing in between) that is aware of your identity before it lets you through.",
+  "zh": "proxy（代理）= 站在中間的東西；identity-aware = 放你過去之前先知道你是誰。"
+ },
+ "Allowlist": {
+  "en": "Allow + list: the list of who is allowed. The opposite is a blocklist.",
+  "zh": "allow（允許）+ list（清單）。相反是 blocklist（封鎖清單）。"
+ },
+ "Corpus": {
+  "en": "Latin for \"body\": the whole body of text you work with.",
+  "zh": "拉丁文的「身體」：手上全部文字的總和。"
  }
 }

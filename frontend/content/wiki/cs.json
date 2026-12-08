@@ -266,5 +266,27 @@
   "en": "An immutable Python sequence like (1, 2). Hashable, so it can be a dict key. A list can't.",
   "zh": "不可修改的 Python 序列，例如 (1, 2)。可雜湊，所以能當 dict 的 key，list 不行。",
   "scope": "cs"
+ },
+ {
+  "term": "Two pointers",
+  "aliases": [
+   "two pointers",
+   "two-pointer",
+   "雙指標"
+  ],
+  "en": "Two indexes that walk through the same array. In LeetCode 11 one starts at each end and they move toward each other, so every pair worth checking is seen in one pass.",
+  "zh": "兩個在同一個陣列上移動的索引。LeetCode 11 裡一個從頭、一個從尾開始往中間走，只走一趟就能看過所有值得檢查的組合。",
+  "scope": "cs"
+ },
+ {
+  "term": "Greedy",
+  "aliases": [
+   "greedy",
+   "貪婪法",
+   "貪婪"
+  ],
+  "en": "Make the choice that looks best right now and never undo it. It only works when you can prove the choice is safe. In LeetCode 11, dropping the shorter line is safe because it can't be part of a bigger container.",
+  "zh": "每一步都做當下看起來最好的選擇，而且不回頭。只有在能證明這個選擇不會錯的時候才能用。LeetCode 11 放棄比較矮的線是安全的，因為它不可能組成更大的容器。",
+  "scope": "cs"
  }
 ]

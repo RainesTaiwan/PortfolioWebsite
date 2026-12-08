@@ -169,5 +169,13 @@
  "Deadlock": "tx 1: locks row A, waits for row B\ntx 2: locks row B, waits for row A   → nobody moves\ndatabase picks a victim → that job fails → retry later",
  "Idempotency": "\"set status = SHIPPED\"   run twice → still SHIPPED   ✔ idempotent\n\"stock = stock - 1\"      run twice → minus 2         ✘ not idempotent",
  "Sorter / chute": "items ──▶ [ sorter ] ──▶ chute 1 (store A)\n                     ──▶ chute 2 (store B)\n                     ──▶ chute 3 (carrier C)",
- "Job queue": "PID  job        status  retries\n101  send order  done    0\n102  send label  failed  3   ← visible, can be re-run\n103  send SKU    waiting 0"
+ "Job queue": "PID  job        status  retries\n101  send order  done    0\n102  send label  failed  3   ← visible, can be re-run\n103  send SKU    waiting 0",
+ "Two pointers": "height = [1, 8, 6, 2, 5, 4, 8, 3, 7]\n          L ──▶                 ◀── R\nmeasure, then move the shorter side inward\nstop when L meets R → n − 1 steps, O(n)",
+ "Greedy": "step 1: pick the best-looking choice ─▶ keep it\nstep 2: pick the best-looking choice ─▶ keep it\n...never go back\nLC 11: shorter line can't help ─▶ drop it for good",
+ "Data flow": "question ─▶ token check ─▶ search ─▶ rerank ─▶ Gemini ─▶ answer + links\n             │ fail\n             ▼\n          403, nothing paid runs",
+ "Free tier": "Cloud Run, per month (whole billing account)\n0 ──────────── 180,000 vCPU-s ──────────▶\n[      free       ] [  $0.000024 / vCPU-s  ]\nPKM AI v1: ~3,000 vCPU-s → still in the free part",
+ "Identity Platform": "browser ── sign in with Google ──▶ ID token\nbrowser ── request + token ──▶ Cloud Run (public)\n                               code: verify token → OK / 401",
+ "Identity-Aware Proxy (IAP)": "user ──▶ [ IAP: signed in? allowed? ] ──▶ app\n               │ no\n               ▼\n            blocked before reaching the app",
+ "Allowlist": "allowlist = { me@example.com }\nme@example.com     ─▶ in list  ─▶ answer\nsomeone@else.com   ─▶ not in   ─▶ 403",
+ "Corpus": "corpus.json\n├─ wiki terms\n├─ Cloud & AI notes\n└─ LeetCode notes\n   each piece: text + URL + title + language"
 }
