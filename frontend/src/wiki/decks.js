@@ -5,6 +5,8 @@ import pit from '../../content/pitfalls.json'
 import { problemCards, pitfallCard, qaCard } from '../utils/cards'
 import { linkCards } from './cards'
 import { t } from '../utils/i18n'
+import { projectExtras } from '../projects'
+import { projects as projectList } from '../data/profile'
 
 const pits = (cat) => pit.items.filter((p) => p.category === cat).map((p) => ({ title: p.title, symptom: p.symptom, cause: p.cause, fix: p.fix }))
 
@@ -23,7 +25,12 @@ export function leetcodeDeck(lang) {
 export function cloudDeck(lang) {
   const cards = [
     ...topics.flatMap((x) => x.cards.map((c, k) => ({ ...linkCards([qaCard({ id: `${x.slug}-${k + 1}`, title: t(x.title, 'en'), q: c.q, a: c.a })], lang, 'cloud')[0], deck: x.slug }))),
+    ...Object.values(projectExtras).flatMap((pe) => (pe.interview || []).map((x, k) => {
+      const title = t(projectList.find((p) => p.id === pe.id)?.title || pe.id, 'en')
+      const note = x.basis === 'suggested' ? ' (Suggested framing — confirm it matches your real reasons.)' : ''
+      return { ...linkCards([qaCard({ id: `${pe.id}-iv-${k + 1}`, title: `Interview · ${title}`, q: x.q.en, a: x.a.en + note })], lang, 'cloud')[0], deck: `iv-${pe.id}` }
+    })),
     ...linkCards(pits('env').map(pitfallCard), lang, 'cloud').map((c) => ({ ...c, deck: 'pitfalls' }))
   ]
-  return { groups: topics.map((x) => ({ id: x.slug, label: `D${x.day} ${t(x.title, 'en').split(':')[0]}` })), cards, qa: cards.length - pits('env').length, pitfalls: pits('env').length }
+  return { groups: [...topics.map((x) => ({ id: x.slug, label: `D${x.day} ${t(x.title, 'en').split(':')[0]}` })), ...Object.values(projectExtras).filter((pe) => pe.interview).map((pe) => ({ id: `iv-${pe.id}`, label: `Interview · ${t(projectList.find((p) => p.id === pe.id)?.title || pe.id, 'en')}` }))], cards, qa: cards.length - pits('env').length, pitfalls: pits('env').length }
 }

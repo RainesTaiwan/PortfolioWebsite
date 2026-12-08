@@ -6,6 +6,7 @@ import aliasMap from '../../content/wiki/aliases.json'
 import names from '../../content/wiki/names.json'
 import diagrams from '../../content/wiki/diagrams.json'
 import { esc } from '../utils/md'
+import { projectExtras } from '../projects'
 
 export const slugify = (s) =>
   s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -29,6 +30,7 @@ function add(t) {
   terms.push(e)
 }
 for (const tp of topics) for (const x of tp.terms || []) add({ term: x.term, en: x.en, zh: x.zh, scope: 'cloud', topics: [tp.slug], day: tp.day })
+for (const pe of Object.values(projectExtras)) for (const x of pe.terms || []) add({ term: x.term, en: x.en, zh: x.zh, scope: 'cloud', topics: [], project: pe.id })
 for (const x of cs) add({ ...x, topics: [] })
 terms.sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }))
 export const termBySlug = bySlug

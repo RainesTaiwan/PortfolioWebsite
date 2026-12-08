@@ -1,13 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro'
 import Review from '../../../islands/Review.vue'
+import { cloudDeck } from '../../../wiki/decks'
 import { topics } from '../../../cloud'
 import pit from '../../../../content/pitfalls.json'
 import { t, href, langParams } from '../../../utils/i18n'
 export const getStaticPaths = langParams
 const { lang } = Astro.props
 // Part B: one deck per topic + environment/cloud pitfalls. LeetCode cards live on /flashcards.
-const groups = topics.map((x) => ({ id: x.slug, label: `D${x.day} ${t(x.title, 'en').split(':')[0]}` }))
+const groups = cloudDeck(lang).groups
 const qa = topics.flatMap((x) => x.cards.map((c, k) => ({ id: `${x.slug}-${k + 1}`, group: x.slug, title: t(x.title, 'en'), q: c.q, a: c.a })))
 const pitfalls = pit.items.filter((p) => p.category === 'env').map((p) => ({ title: p.title, symptom: p.symptom, cause: p.cause, fix: p.fix }))
 const ui = {

@@ -558,5 +558,85 @@
  "Tuple": {
   "en": "From quintuple, sextuple, … n-tuple: a group of n items.",
   "zh": "來自 quintuple（五個一組）、sextuple…… n-tuple：n 個一組。"
+ },
+ "Flow engine": {
+  "en": "Engine = the part that runs things; flow = the sequence of steps.",
+  "zh": "engine = 負責執行的部分；flow = 步驟的順序。"
+ },
+ "Message queue": {
+  "en": "A queue (line) of messages waiting to be taken.",
+  "zh": "排隊等著被取走的訊息。"
+ },
+ "ActiveMQ / JMS": {
+  "en": "MQ = Message Queue; JMS = Java Message Service.",
+  "zh": "MQ = Message Queue；JMS = Java Message Service。"
+ },
+ "Outbox pattern": {
+  "en": "Like an office outbox tray: letters wait there until the mail run picks them up.",
+  "zh": "像辦公室的寄件匣：信先放進去，等收件的人來拿。"
+ },
+ "Database transaction": {
+  "en": "A transaction = one deal that either fully happens or does not happen at all.",
+  "zh": "transaction（交易）= 一筆要嘛完整完成、要嘛完全不算的交易。"
+ },
+ "Flyway": {
+  "en": "Product name (a flyway is a bird migration route — fitting for \"migrations\").",
+  "zh": "產品名稱（flyway 是候鳥遷徙路線，呼應「migration」）。"
+ },
+ "Testcontainers": {
+  "en": "Test + containers: containers made for tests.",
+  "zh": "test + containers：給測試用的容器。"
+ },
+ "Awaitility": {
+  "en": "Await + ability: the ability to await a condition.",
+  "zh": "await + ability：等待某個條件的能力。"
+ },
+ "PLC": {
+  "en": "Programmable Logic Controller.",
+  "zh": "Programmable Logic Controller（可程式邏輯控制器）。"
+ },
+ "AGV": {
+  "en": "Automated Guided Vehicle.",
+  "zh": "Automated Guided Vehicle（無人搬運車）。"
+ },
+ "RFID": {
+  "en": "Radio-Frequency IDentification.",
+  "zh": "Radio-Frequency IDentification（無線射頻辨識）。"
+ },
+ "Debounce": {
+  "en": "From electronics: a pressed switch \"bounces\" on/off for a moment; debouncing ignores the bounces.",
+  "zh": "來自電子學：按下開關時接點會短暫彈跳開關好幾次，debounce 就是忽略這些彈跳。"
+ },
+ "Race condition": {
+  "en": "Two operations \"race\"; the winner changes the result.",
+  "zh": "兩個動作在「賽跑」，誰先到結果就不同。"
+ },
+ "Spring Boot": {
+  "en": "Spring (the framework) + boot (start up quickly).",
+  "zh": "Spring（框架名稱）+ boot（快速啟動）。"
+ },
+ "Spring AI": {
+  "en": "The Spring project for AI integrations.",
+  "zh": "Spring 家族裡負責 AI 整合的專案。"
+ },
+ "Ollama": {
+  "en": "Product name; why it is called that is not verified.",
+  "zh": "產品名稱；名字由來未查證。"
+ },
+ "pgvector": {
+  "en": "pg = PostgreSQL + vector.",
+  "zh": "pg = PostgreSQL + vector（向量）。"
+ },
+ "Tool calling": {
+  "en": "The model \"calls\" a tool, like calling a function.",
+  "zh": "模型「呼叫」工具，就像呼叫函式。"
+ },
+ "Audit log": {
+  "en": "Audit = an official check; log = the record used for it.",
+  "zh": "audit = 稽核；log = 稽核用的紀錄。"
+ },
+ "Offline deployment": {
+  "en": "Offline = without a network connection.",
+  "zh": "offline = 沒有網路連線。"
  }
 }

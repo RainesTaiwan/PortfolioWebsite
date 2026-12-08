@@ -35,6 +35,38 @@ export const skills = []
 // 只寫查得到的事實：已完成的放 results，還沒做完的放 status / next。
 export const projects = [
   {
+    id: 'warehouse-flow-engine',
+    title: { en: 'Automated Warehouse Control System', zh: '自動化倉儲控制系統' },
+    summary: {
+      en: 'Control software for an automated pallet warehouse: a database-driven flow engine that coordinates conveyors (PLC), a robot arm, RFID, AGVs and operator steps — plus an on-premise AI Copilot with RAG. Architecture and approach only; client details are left out.',
+      zh: '自動化棧板倉儲的控制軟體：以資料庫定義流程的流程引擎，協調輸送帶（PLC）、機械手臂、RFID、AGV 和操作員步驟，並有地端 AI Copilot（RAG）。只寫架構和做法，不含客戶資訊。'
+    },
+    role: { en: 'Sole developer: design, build, test, deploy', zh: '一人開發：設計、實作、測試、部署' },
+    period: { en: 'Jul 2025 — Aug 2026 (repository history)', zh: '2025/07 — 2026/08（依 repo 紀錄）' },
+    status: { en: 'In production', zh: '已上線' },
+    tech: ['Java 17', 'Spring Boot 3', 'MySQL', 'Flyway', 'ActiveMQ (JMS)', 'Testcontainers', 'Vue 3', 'Docker', 'Spring AI', 'Ollama', 'pgvector'],
+    links: { demo: '', repo: '' },
+    image: '',
+    problem: {
+      en: 'An automated warehouse has to run inbound and outbound orders across conveyors, a robot arm, RFID readers, AGVs and operator confirmations. Each device talks asynchronously and can be late, wrong or offline, and a mistake moves real pallets — so the control logic must be traceable, safe under timing glitches, and easy to extend with new order types and devices.',
+      zh: '自動化倉儲要在輸送帶、機械手臂、RFID、AGV 和操作員確認之間執行入庫、出庫訂單。每個設備都是非同步溝通，可能延遲、出錯或離線，而一個錯誤就會搬動真的棧板。所以控制邏輯必須可追蹤、在時序異常下仍然安全，而且容易擴充新的訂單類型和設備。'
+    },
+    approach: {
+      en: 'A node-based flow engine whose templates live in MySQL. A single router consumer decides the next node; executors only report completion, and routing messages are sent after the database commit (outbox pattern for operator steps). Devices sit behind a Resource Unit abstraction, so new conveyors are data, not schema changes. Schema changes go only through Flyway; integration tests run real MySQL and ActiveMQ in containers. The AI Copilot uses an on-premise LLM with RAG over pgvector, and its tools can only queue a normal flow request — never command hardware.',
+      zh: '節點式流程引擎，流程範本存在 MySQL。只有一個路由 consumer 決定下一個節點；executor 只回報完成，路由訊息在資料庫 commit 之後才送出（操作員步驟用 outbox pattern）。設備包在 Resource Unit 抽象後面，新增輸送帶只是加資料，不用改表。資料庫變更只透過 Flyway；整合測試在容器裡跑真的 MySQL 和 ActiveMQ。AI Copilot 用地端 LLM 加上 pgvector 的 RAG，它的工具只能排入一般的流程請求，絕不直接控制硬體。'
+    },
+    challenges: [
+      { en: 'A race condition: the asynchronous wake-up path released the next pallet on a single "empty" sensor reading, while the first check required two stable readings — a transient reading could cause a collision. Fixed by sharing the same debounce counter in the flow context.', zh: '競態條件：非同步喚醒路徑只看一次「淨空」就放行下一個棧板，而第一次檢查需要連續兩次穩定讀值；一次短暫讀值就可能造成碰撞。修法：兩條路徑共用流程 context 裡的同一個防抖計數。' },
+      { en: 'A second datasource bean silently replaced the main one, so a repository ran on the wrong database and the whole timeout path never worked — with no startup error. Fixed with explicit qualifiers on every injection.', zh: '第二個資料來源的 bean 默默取代了主要的那個，有一個 repository 連到錯的資料庫，整條逾時處理路徑從沒運作過，啟動時也沒報錯。修法：每個注入點都明確指定 qualifier。' },
+      { en: 'A migration passed on a freshly rebuilt local database but crash-looped staging, because real run history still referenced the deleted nodes through a foreign key. Rule since: release references first, and assert migration content in tests.', zh: '一個 migration 在剛重建的本機資料庫會過，到 staging 卻每次開機都崩潰，因為真實執行紀錄還透過外鍵指著被刪的節點。之後的規則：先解除參照，並在測試裡驗證 migration 內容。' }
+    ],
+    results: [
+      { en: 'In production, sole developer: four order-flow templates (inbound and outbound, two of them cloned by migration), 104 versioned migrations and 72 integration test classes in the repository.', zh: '已上線、一人開發：四條訂單流程範本（入庫和出庫，其中兩條用 migration 複製）、repo 裡有 104 個版本化 migration 和 72 個整合測試類別。' },
+      { en: 'AI Copilot live: answers with RAG and queues tasks through tools that reuse the normal flow path, with every chat audited.', zh: 'AI Copilot 已上線：用 RAG 回答，透過工具排入任務，而工具走的是一般的流程路徑，每次對話都有稽核紀錄。' },
+      { en: 'Interview deep dive below: why each architecture choice was made, with the trade-offs.', zh: '下方有面試深挖問答：每個架構選擇的理由和代價。' }
+    ]
+  },
+  {
     id: 'pkm-ai',
     title: 'PKM AI',
     summary: {

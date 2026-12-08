@@ -2,12 +2,19 @@
 import { projects } from '../data/profile'
 import { UI } from '../utils/ui'
 import { t, href } from '../utils/i18n'
+import { projectExtras } from '../projects'
+import { wikify } from '../wiki'
+import { esc } from '../utils/md'
 const { project, lang } = Astro.props
 const u = (k) => t(UI[k], lang)
 const tt = (x) => t(x, lang)
 const index = projects.findIndex((p) => p.id === project.id)
 const prev = projects[index - 1]
 const next = projects[index + 1]
+const extra = projectExtras[project.id]
+const used = new Set<string>()
+const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
+const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文件／repo' }, code: { en: 'From the code', zh: '根據程式碼' }, suggested: { en: 'Suggested framing — confirm before using', zh: '建議說法，使用前請確認' } }
 ---
 <article class="detail">
   <div class="container narrow">
@@ -33,9 +40,23 @@ const next = projects[index + 1]
     </header>
     {project.image && <figure class="figure"><img src={project.image} alt={`${tt(project.title)} architecture`} /></figure>}
     <section class="block"><h2>{u('problem')}</h2><p>{tt(project.problem)}</p></section>
-    <section class="block"><h2>{u('approach')}</h2><p>{tt(project.approach)}</p></section>
+    <section class="block"><h2>{u('approach')}</h2><p set:html={link(tt(project.approach))} /></section>
+    {extra?.architecture && <section class="block"><h2>{lang === 'zh' ? '架構圖' : 'Architecture'}</h2><pre class="arch" lang="en">{extra.architecture}</pre></section>}
     <section class="block"><h2>{u('challenges')}</h2><ul>{project.challenges.map((c) => <li>{tt(c)}</li>)}</ul></section>
     <section class="block"><h2>{u('results')}</h2><ul class="results">{project.results.map((r) => <li>{tt(r)}</li>)}</ul></section>
+    {extra?.interview && (
+      <section class="block interview">
+        <h2>{lang === 'zh' ? '面試深挖問答' : 'Interview deep dive'}</h2>
+        <p class="hint">{lang === 'zh' ? '面試官可能追問的問題。先自己回答，再打開看答案。每題標註答案的根據。' : 'Questions an interviewer may ask. Answer first, then open. Each answer says what it is based on.'} <a href={href('/cloud/flashcards', lang)}>{lang === 'zh' ? '也可以用閃卡複習 →' : 'Also in flashcards →'}</a></p>
+        {extra.interview.map((x) => (
+          <details>
+            <summary>{tt(x.q)}</summary>
+            <p set:html={link(tt(x.a))} />
+            <p class={`basis ${x.basis}`}>{tt(basis[x.basis])}</p>
+          </details>
+        ))}
+      </section>
+    )}
     <nav class="pager no-print">
       {prev ? <a href={href(`/projects/${prev.id}`, lang)}>← {tt(prev.title)}</a> : <span></span>}
       {next && <a href={href(`/projects/${next.id}`, lang)}>{tt(next.title)} →</a>}
@@ -43,6 +64,13 @@ const next = projects[index + 1]
   </div>
 </article>
 <style>
+.arch { font: 12.5px/1.55 var(--font-mono); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.interview details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-top: 8px; }
+.interview details[open] { border-color: var(--accent); }
+.interview summary { cursor: pointer; font-weight: 600; }
+.interview .basis { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.interview .basis.suggested { color: #b45309; }
+
 .detail {
   padding: 48px 0 96px;
 }
