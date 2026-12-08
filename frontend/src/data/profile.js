@@ -70,8 +70,8 @@ export const projects = [
     id: 'highjump-integration',
     title: { en: 'HighJump WMS Integration: Gateway & Warehouse Execution', zh: 'HighJump WMS 導入：Gateway 與倉儲執行層' },
     summary: {
-      en: 'Rolling out HighJump (Körber) WMS in an automated warehouse. Its built-in functions were too rigid, so the automation was handled outside it: an integration gateway to AGVs, e-commerce platforms, ERP and EDI partners, and a warehouse-execution layer for sorters, chutes, boxes and labels. Architecture and approach only; client details are left out.',
-      zh: '在自動化倉儲導入 HighJump（Körber）WMS。它內建的功能太死，所以自動化改在系統外面處理：一個連接 AGV、電商平台、ERP 和 EDI 夥伴的整合 gateway，加上處理分揀機、格口、裝箱和標籤的倉儲執行層。只寫架構和做法，不含客戶資訊。'
+      en: 'Rolling out HighJump (Körber) WMS in an automated warehouse. Its built-in functions were too rigid to drive AGVs, sorters and the CAPS picking system, so the work moved outside it: a gateway for business logic and order confirmation, and an execution layer that controls the automation equipment. Architecture and approach only; client details are left out.',
+      zh: '在自動化倉儲導入 HighJump（Körber）WMS。它內建的功能太死，沒辦法因應 AGV、分揀機和 CAPS 揀貨系統，所以改在系統外面處理：gateway 負責商業邏輯和訂單確認，執行層負責控制自動化設備。只寫架構和做法，不含客戶資訊。'
     },
     role: { en: 'Team member', zh: '團隊成員' },
     period: { en: '2021 — 2023 (my contributions)', zh: '2021 — 2023（我參與的期間）' },
@@ -80,20 +80,21 @@ export const projects = [
     links: { demo: '', repo: '' },
     image: '',
     problem: {
-      en: 'The warehouse runs on a vendor WMS, but it has to work with AGVs, sorters, e-commerce platforms, ERP and EDI partners. The WMS\'s built-in functions were too rigid for these automation and integration needs, and changing the vendor product was not the answer.',
-      zh: '倉儲用的是原廠 WMS，但要配合 AGV、分揀機、電商平台、ERP 和 EDI 夥伴。WMS 內建的功能太死，滿足不了這些自動化和整合需求，而直接改原廠產品也不是辦法。'
+      en: 'The warehouse runs on a vendor WMS, but it has to work with AGVs, sorters, e-commerce platforms, ERP and EDI partners. The WMS\'s built-in functions were too rigid to drive this equipment, and it can only call stored procedures — it cannot call an API.',
+      zh: '倉儲用的是原廠 WMS，但要配合 AGV、分揀機、電商平台、ERP 和 EDI 夥伴。WMS 內建的功能太死，沒辦法因應這些設備，而且它只能呼叫 stored procedure，不能呼叫 API。'
     },
     approach: {
-      en: 'Keep HighJump as the system of record and build around it. An integration gateway in SQL Server reads HighJump data, builds XML or JSON requests in SQL, calls external APIs through SQL CLR (C#) assemblies, and runs work through a job queue with status codes, retry counts and a log of every call. A separate warehouse-execution layer groups orders into sorter batches, assigns chutes, builds boxes and case IDs, generates ship IDs and labels, and uploads finished cases back to HighJump.',
-      zh: 'HighJump 維持主系統，其餘在外面建。SQL Server 上的整合 gateway 讀 HighJump 的資料，用 SQL 組出 XML 或 JSON 請求，透過 SQL CLR（C#）組件呼叫外部 API；工作都經過有狀態碼、重試次數的 job queue，每次呼叫都有紀錄。另一個倉儲執行層把訂單分成分揀機批次、分配格口、建立箱子和箱號、產生出貨編號和標籤，再把完成的箱子上傳回 HighJump。'
+      en: 'Keep HighJump as the system of record and build around it. Because HighJump can only call stored procedures, the gateway lives in SQL Server: it owns business logic and order confirmation, builds XML or JSON requests in SQL, calls external APIs through SQL CLR (C#) assemblies, and runs work through a job queue with status codes, retry counts and a log of every call. A separate execution layer controls the automation equipment: sorter batches, chute assignment, CAPS picking, boxes and case IDs, ship IDs and labels, and uploads finished cases back to HighJump.',
+      zh: 'HighJump 維持主系統，其餘在外面建。因為 HighJump 只能呼叫 stored procedure，gateway 就做在 SQL Server 裡：負責商業邏輯和訂單確認，用 SQL 組出 XML 或 JSON 請求，透過 SQL CLR（C#）組件呼叫外部 API；工作都經過有狀態碼、重試次數的 job queue，每次呼叫都有紀錄。另一個執行層負責控制自動化設備：分揀機批次、格口分配、CAPS 揀貨、箱子和箱號、出貨編號和標籤，再把完成的箱子上傳回 HighJump。'
     },
     challenges: [
-      { en: 'Jobs failed with database deadlocks and stayed failed, leaving orders stuck. I wrote a recovery procedure that copies those jobs to an audit table and resets them so the scheduler runs them again.', zh: '工作因資料庫死結而失敗，之後一直停在失敗狀態，訂單就卡住。我寫了一個復原程序：先把這些工作複製到稽核表，再重設讓排程重新執行。' },
+      { en: 'Queue jobs were killed as deadlock victims (SQL Server error 1205) and stayed failed, leaving orders stuck. I wrote a recovery procedure that copies those jobs to an audit table and resets them so the scheduler runs them again.', zh: 'queue 裡的工作被當成死結犧牲者強制結束（SQL Server 錯誤 1205），之後一直停在失敗狀態，訂單就卡住。我寫了一個復原程序：先把這些工作複製到稽核表，再重設讓排程重新執行。' },
       { en: 'Floor exceptions such as re-closing a box or re-opening an order needed safe, repeatable procedures instead of manual database edits — I wrote those procedures.', zh: '現場的例外狀況，例如重新封箱、重新開啟訂單，需要安全、可重複的程序，而不是手動改資料庫，這些程序是我寫的。' }
     ],
     results: [
-      { en: 'In production: HighJump stays close to standard while the gateway connects AGVs, e-commerce platforms, ERP and EDI partners, and the execution layer runs sorting and packing.', zh: '已上線：HighJump 維持接近標準版，由 gateway 串接 AGV、電商平台、ERP 和 EDI 夥伴，倉儲執行層負責分揀和裝箱。' },
+      { en: 'In production: HighJump stays close to standard; the gateway handles business logic, order confirmation and the AGV, e-commerce, ERP and EDI interfaces, and the execution layer controls sorting, picking and packing.', zh: '已上線：HighJump 維持接近標準版；gateway 負責商業邏輯、訂單確認，以及 AGV、電商、ERP、EDI 介面，執行層負責控制分揀、揀貨和裝箱。' },
       { en: 'My part: upload procedures that send finished cases and documents back to HighJump, the job-queue deadlock recovery, case-ID control, and the box re-close and order re-open procedures.', zh: '我負責的部分：把完成的箱子和單據上傳回 HighJump 的程序、job queue 死結復原、箱號控制，以及重新封箱、重新開啟訂單的程序。' },
+      { en: 'Lesson that shaped my next system: logic in the database was easy to maintain at first, but under load it caused performance problems, so I moved responsibility into application code — see the automated warehouse control system.', zh: '影響我下一套系統的教訓：邏輯放在資料庫一開始好維護，但量大之後造成效能問題，所以我把責任移到應用程式，詳見「自動化倉儲控制系統」。' },
       { en: 'Interview deep dive below: the design choices and their trade-offs.', zh: '下方有面試深挖問答：設計選擇和它們的取捨。' }
     ]
   },

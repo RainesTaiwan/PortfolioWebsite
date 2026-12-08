@@ -18,6 +18,20 @@
   },
   {
    "q": {
+    "en": "Why did you move the logic out of the database for this system?",
+    "zh": "這套系統為什麼把邏輯移出資料庫？"
+   },
+   "a": {
+    "en": "Lesson from my earlier HighJump integration (database-centric): logic in stored procedures was easy to maintain at first, but under load long HTTP calls and business logic inside the database competed for the same locks, with deadlocks among the symptoms. Here the database only stores state; Java services own the logic, a flow engine routes work through message queues, and messages are sent only after commit.",
+    "zh": "來自前一套 HighJump 導入（以資料庫為中心）的教訓：邏輯放在 stored procedure 一開始好維護，但量大之後，很慢的 HTTP 呼叫和業務邏輯都在資料庫裡跑、搶同一批鎖，死結就是症狀之一。這套系統的資料庫只負責存狀態；邏輯由 Java 服務負責，流程引擎透過訊息佇列分派工作，而且 commit 之後才送訊息。"
+   },
+   "tradeoff": {
+    "en": "Gain: logic scales and is tested separately from the database, and transactions stay short. Cost: more moving parts — services, a broker, deployments — and data consistency must be designed explicitly (outbox, single router) instead of coming free from one database transaction.",
+    "zh": "得到：邏輯可以跟資料庫分開擴充、分開測試，交易也保持短。代價：要跑的東西變多（服務、broker、部署），資料一致性要刻意設計（outbox、單一路由者），不再是一個資料庫交易就順便解決。"
+   }
+  },
+  {
+   "q": {
     "en": "Why route through queues (node end → router → node start) instead of letting a node call the next node directly?",
     "zh": "為什麼要繞經佇列（節點結束 → 路由者 → 節點開始），而不是讓節點直接呼叫下一個節點？"
    },

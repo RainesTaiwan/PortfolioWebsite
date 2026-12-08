@@ -1,6 +1,6 @@
 {
  "id": "highjump-integration",
- "architecture": "                    ┌──────── HighJump WMS (vendor product) ────────┐\n                    │ orders · inventory · inbound / outbound        │\n                    └──────────────▲────────────────────┬────────────┘\n                     upload cases  │                    │ read orders\n                     & documents   │                    ▼\n┌─ Warehouse execution (SQL Server) ─┐   ┌─ Integration gateway (SQL Server) ──┐\n│ sorter batches · chute assignment │   │ job queue (status, retry count)      │\n│ boxes / cases · ship IDs · labels │   │ SQL CLR (C#) → HTTP APIs             │\n│ daily reports                     │   │ every call logged · EDI / FTP files  │\n└───────────────────────────────────┘   └───┬─────────┬─────────┬──────────────┘\n                                            ▼         ▼         ▼\n                                    AGV system   e-commerce   ERP (SAP) · SMS / mail\n                                    orders, waves, shipping labels,\n                                    receipts, SKU  tracking numbers",
+ "architecture": "                    ┌──────── HighJump WMS (vendor product) ────────┐\n                    │ orders · inventory · inbound / outbound        │\n                    └──────────────▲────────────────────┬────────────┘\n                     upload cases  │                    │ read orders\n                     & documents   │                    ▼\n┌ Execution layer: equipment control ┐   ┌─ Gateway: business logic ───────────┐\n│ sorter batches · chute assignment  │   │ order confirmation · job queue       │\n│ CAPS picking · boxes · case IDs    │   │ SQL CLR (C#) → HTTP APIs             │\n│ ship IDs · labels · daily reports  │   │ every call logged · EDI / FTP files  │\n└────────────────────────────────────┘   └───┬─────────┬─────────┬──────────────┘\n                                            ▼         ▼         ▼\n                                    AGV system   e-commerce   ERP (SAP) · SMS / mail\n                                    orders, waves, shipping labels,\n                                    receipts, SKU  tracking numbers",
  "interview": [
   {
    "q": {
@@ -8,8 +8,8 @@
     "zh": "HighJump 已經是完整的 WMS，為什麼還要在外面做 gateway 和倉儲執行層？"
    },
    "a": {
-    "en": "Its built-in functions were too rigid for the automation and the partners we had to connect. So HighJump stayed the system of record for orders and inventory, and the automation-specific work moved outside it: the gateway talks to the AGV system, e-commerce platforms, ERP and file-based partners, and the execution layer runs sorters, chutes, boxes and labels, sending results back to HighJump.",
-    "zh": "它內建的功能太死，配合不了我們要接的自動化設備和外部夥伴。所以 HighJump 仍是訂單和庫存的主系統，自動化相關的工作移到外面：gateway 負責跟 AGV 系統、電商平台、ERP、檔案交換的夥伴溝通；倉儲執行層負責分揀機、格口、裝箱和標籤，再把結果傳回 HighJump。"
+    "en": "Its built-in functions were too rigid to drive the automation equipment — AGVs, sorters and the CAPS picking system. So HighJump stayed the system of record for orders and inventory, and the automation work moved outside it: a gateway for business logic and order confirmation, and an execution layer that controls the equipment.",
+    "zh": "它內建的功能太死，沒辦法因應自動化設備，包括 AGV、分揀機和 CAPS 揀貨系統。所以 HighJump 仍是訂單和庫存的主系統，自動化的工作移到外面：gateway 負責商業邏輯和訂單確認，執行層負責控制設備。"
    },
    "tradeoff": {
     "en": "Gain: the vendor product stays close to standard, and integration logic changes on our schedule, not the vendor's. Cost: a second and third system to run and keep consistent with HighJump, and data now lives in two places, so every hand-off needs logs and reconciliation. Customizing inside the WMS is better when the changes are small and the vendor supports them.",
@@ -18,16 +18,16 @@
   },
   {
    "q": {
-    "en": "The gateway is a SQL Server database with stored procedures and C# (SQL CLR). What are the pros and cons of putting integration logic in the database?",
-    "zh": "gateway 是用 SQL Server 的 stored procedure 加 C#（SQL CLR）做的。把整合邏輯放在資料庫裡，好處和壞處是什麼？"
+    "en": "Why is the gateway built from SQL Server stored procedures and C# (SQL CLR) instead of a separate service?",
+    "zh": "為什麼 gateway 用 SQL Server 的 stored procedure 和 C#（SQL CLR）做，而不是獨立的服務？"
    },
    "a": {
-    "en": "In this system, procedures read HighJump's data directly, build the XML or JSON request in SQL, and call external HTTP APIs through CLR assemblies — one procedure per interface, such as AGV orders, waves, receipts, SKU master and cancellations. Every call and its result are written to log tables.",
-    "zh": "在這套系統裡，程序直接讀 HighJump 的資料，用 SQL 組出 XML 或 JSON 請求，再透過 CLR 組件呼叫外部的 HTTP API。每個介面一個程序，例如 AGV 的訂單、波次、收貨、SKU 主檔和取消。每次呼叫和結果都寫進紀錄表。"
+    "en": "Because HighJump can only call stored procedures — it cannot call an API. So the integration point had to be a procedure in SQL Server. To reach outside systems from there, the procedures build the XML or JSON request in SQL and call external HTTP APIs through SQL CLR (C#) assemblies, one procedure per interface — for example AGV orders, waves, receipts, SKU master and cancellations — and write every call and result to log tables.",
+    "zh": "因為 HighJump 只能呼叫 stored procedure，沒辦法呼叫 API，所以整合點只能是 SQL Server 裡的程序。要從那裡連到外部系統，就讓程序用 SQL 組出 XML 或 JSON 請求，再透過 SQL CLR（C#）組件呼叫外部的 HTTP API。每個介面一個程序，例如 AGV 的訂單、波次、收貨、SKU 主檔和取消，每次呼叫和結果都寫進紀錄表。"
    },
    "tradeoff": {
-    "en": "Gain: no extra service layer, data is one query away, and transactions and logs sit next to the data. Cost: business logic is spread over hundreds of procedures that are hard to unit-test and version; slow HTTP calls run inside the database and can hold locks; CLR assemblies are binaries, so the code is not reviewable in the database project. A separate service with a queue is better once the logic grows or needs automated tests.",
-    "zh": "得到：不用多一層服務，資料一個查詢就拿得到，交易和紀錄都在資料旁邊。代價：業務邏輯分散在上百個程序裡，很難做單元測試和版本管理；很慢的 HTTP 呼叫在資料庫裡執行，可能長時間佔住鎖；CLR 組件是編譯好的檔案，資料庫專案裡看不到原始碼。邏輯一變多、或需要自動化測試時，獨立服務加佇列比較好。"
+    "en": "Gain: it fits the only integration point the vendor offers, and data is one query away. Cost: business logic is spread over hundreds of procedures that are hard to unit-test and version; slow HTTP calls run inside the database and can hold locks; CLR assemblies are binaries, so their code is not reviewable in the database project. If the vendor product could call APIs, a separate service with a queue would be the better design.",
+    "zh": "得到：符合原廠唯一提供的整合方式，資料一個查詢就拿得到。代價：業務邏輯分散在上百個程序裡，很難做單元測試和版本管理；很慢的 HTTP 呼叫在資料庫裡執行，可能長時間佔住鎖；CLR 組件是編譯好的檔案，資料庫專案裡看不到原始碼。如果原廠產品能呼叫 API，獨立服務加佇列會是更好的設計。"
    }
   },
   {
@@ -36,8 +36,8 @@
     "zh": "呼叫外部系統，怎麼確保可靠？"
    },
    "a": {
-    "en": "Work goes through a job-queue table: each job has a status code, a retry count and timestamps, and every attempt is logged. Failed jobs can be found and re-run instead of being lost, and maintenance procedures clear finished files and archive old rows.",
-    "zh": "工作都經過一張 job queue 表：每筆工作有狀態碼、重試次數和時間戳記，每次嘗試都有紀錄。失敗的工作找得到、可以重跑，不會不見；另外有維護程序清掉已完成的檔案、把舊資料歸檔。"
+    "en": "Every unit of work is a row in a job-queue table: job type, business keys, a status code, a retry count, the next run time, the error text, and separate log fields for each step of an EDI file (receive, convert, import, back up). SQL Server Agent runs the jobs; before starting one, a procedure checks the Agent activity tables so the same job never runs twice at once, and a manual start is refused within 60 seconds of a scheduled run. Every API, CLR, EDI and FTP call is written to its own log table, so support can see exactly which call failed and why. A weekly job removes queue rows and interface files older than 92 days. Jobs that failed because of a database deadlock are found and reset by a recovery procedure.",
+    "zh": "每個工作都是 job queue 表裡的一筆：工作類型、業務鍵值、狀態碼、重試次數、下次執行時間、錯誤訊息，還有 EDI 檔案每個步驟（接收、轉換、匯入、備份）各自的紀錄欄。排程由 SQL Server Agent 執行；啟動前，程序會先查 Agent 的執行紀錄表，確保同一個排程不會同時跑兩份；手動啟動如果離排程時間不到 60 秒會被拒絕。每次 API、CLR、EDI、FTP 呼叫都寫進各自的紀錄表，支援人員看得到哪一個呼叫失敗、為什麼失敗。每週有排程清掉 92 天前的 queue 資料和介面檔。因為資料庫死結而失敗的工作，由復原程序找出來重設。"
    },
    "tradeoff": {
     "en": "Gain: nothing is silently dropped, and support can see exactly which call failed and why. Cost: polling a table adds delay, status codes must be understood by everyone, and a job can run more than once — so each job must be safe to repeat (idempotent). A real message broker gives better delivery guarantees, at the cost of more infrastructure.",
@@ -46,12 +46,12 @@
   },
   {
    "q": {
-    "en": "Tell me about a production problem you fixed in this system.",
-    "zh": "講一個你在這套系統裡修過的正式環境問題。"
+    "en": "Tell me about a production problem you fixed: the deadlocked jobs.",
+    "zh": "講一個你修過的正式環境問題：死結的工作。"
    },
    "a": {
-    "en": "Jobs in the queue were failing with database deadlock errors and then stayed failed. I wrote a recovery procedure that finds today's and yesterday's jobs that failed with those deadlock error codes, copies them into an audit table first, and resets them to a state the scheduler picks up again.",
-    "zh": "queue 裡的工作會因為資料庫死結失敗，之後就一直停在失敗狀態。我寫了一個復原程序：找出今天和昨天因為這幾種死結錯誤碼失敗的工作，先複製到稽核表，再把它們重設成排程會重新處理的狀態。"
+    "en": "Queue jobs were being killed as deadlock victims — SQL Server error 1205 — and then stayed in a failed status, so the orders behind them were stuck. I wrote a recovery procedure: it finds today's and yesterday's jobs whose status codes and error text show a deadlock, copies those rows into an audit table first, and resets their status so the scheduler picks them up again.",
+    "zh": "queue 裡的工作會被資料庫當成死結的犧牲者強制結束（SQL Server 錯誤 1205），之後就一直停在失敗狀態，後面的訂單也跟著卡住。我寫了一個復原程序：找出今天和昨天狀態碼和錯誤訊息顯示是死結的工作，先把這些資料複製到稽核表，再重設狀態，讓排程重新處理。"
    },
    "tradeoff": {
     "en": "Gain: deadlocks — which are usually temporary — no longer leave orders stuck, and every reset is traceable in the audit table. Cost: automatic re-runs are only safe if the job is idempotent, and resetting treats the symptom; reducing the deadlocks themselves (shorter transactions, consistent lock order) is the deeper fix.",
@@ -64,26 +64,26 @@
     "zh": "倉儲執行層做什麼？為什麼跟 gateway 分開？"
    },
    "a": {
-    "en": "It runs the physical outbound work: it groups orders into sorter batches, assigns chutes, builds boxes and case IDs, generates ship IDs and label print records, and uploads finished cases and documents back to HighJump. The gateway, by contrast, only exchanges data with outside systems.",
-    "zh": "它負責實體的出貨作業：把訂單分成分揀機批次、分配格口、建立箱子和箱號、產生出貨編號和標籤列印紀錄，再把完成的箱子和單據上傳回 HighJump。相對的，gateway 只負責跟外部系統交換資料。"
+    "en": "The execution layer controls the automation equipment: it groups orders into sorter batches, assigns chutes, drives packing and the CAPS picking flow, builds boxes and case IDs, prints labels, and uploads finished cases back to HighJump. The gateway owns the business logic and order confirmation, and exchanges data with outside systems.",
+    "zh": "執行層負責控制自動化設備：把訂單分成分揀機批次、分配格口、帶動裝箱和 CAPS 揀貨流程、建立箱子和箱號、列印標籤，再把完成的箱子上傳回 HighJump。gateway 負責商業邏輯和訂單確認，並跟外部系統交換資料。"
    },
    "tradeoff": {
-    "en": "Gain: floor operations and partner integrations change for different reasons and at different times, so separating them limits the impact of each change. Cost: two databases that must agree on order and box status, and more hand-offs to monitor.",
-    "zh": "得到：現場作業和外部整合改動的原因、時間都不一樣，分開之後，每次改動影響的範圍比較小。代價：兩個資料庫要對訂單和箱子的狀態保持一致，要監控的交接點也比較多。"
+    "en": "Gain: equipment control and business rules change for different reasons and at different times, so separating them limits the impact of each change, and an equipment problem does not block order confirmation. Cost: two databases that must agree on order and box status, and more hand-offs to monitor.",
+    "zh": "得到：設備控制和商業規則改動的原因、時間都不一樣，分開之後每次改動影響的範圍比較小，設備出問題也不會卡住訂單確認。代價：兩個資料庫要對訂單和箱子的狀態保持一致，要監控的交接點也比較多。"
    }
   },
   {
    "q": {
-    "en": "You have also built an event-driven flow engine. How would you compare the two approaches?",
-    "zh": "你也做過事件驅動的流程引擎，這兩種做法怎麼比較？"
+    "en": "This gateway is database-centric; your later system is an event-driven flow engine. How did your thinking change?",
+    "zh": "這個 gateway 以資料庫為中心，你後來做的是事件驅動的流程引擎。你的想法怎麼轉變？"
    },
    "a": {
-    "en": "This gateway is database-centric: logic in procedures, a polled job table, logs in tables. The later automated warehouse control system is event-driven: a flow engine with templates in the database, message queues, a single router, sending only after commit, and integration tests with real containers.",
-    "zh": "這個 gateway 是以資料庫為中心：邏輯在程序裡、用輪詢的工作表、紀錄寫在表裡。後來做的自動化倉儲控制系統是事件驅動：流程範本存在資料庫的流程引擎、訊息佇列、單一路由者、commit 之後才送出，還有用真實容器跑的整合測試。"
+    "en": "At first we put the logic in the database because it was easy to maintain: the data was there, the team knew SQL, and HighJump could only call stored procedures anyway. As volume grew we hit performance problems — long HTTP calls and business logic running inside the database, competing for the same locks, with deadlocks among the symptoms. My conclusion was a trade-off: move the responsibility into application code and keep the database for state. That is how I designed the automated warehouse control system later: Java services, a flow engine with message queues and a single router, messages sent only after commit, and integration tests with real containers.",
+    "zh": "一開始我們把邏輯放在資料庫，因為好維護：資料就在那裡、團隊熟 SQL，而且 HighJump 本來就只能呼叫 stored procedure。量變大之後遇到效能問題：很慢的 HTTP 呼叫和業務邏輯都在資料庫裡跑，搶同一批鎖，死結就是其中一個症狀。我的結論是做取捨：把責任移到應用程式，資料庫只負責存狀態。後來設計自動化倉儲控制系統時就是這樣做：Java 服務、用訊息佇列和單一路由者的流程引擎、commit 之後才送訊息，以及用真實容器跑的整合測試。"
    },
    "tradeoff": {
-    "en": "Database-centric is fast to build when the data already lives in one database and a small team knows SQL well. Event-driven costs more up front — a broker, more services, more infrastructure — but gives clearer routing, better delivery guarantees and code that can be tested automatically. The choice depends on how much the logic will grow and how often it must change safely.",
-    "zh": "資料本來就在同一個資料庫、小團隊又熟 SQL 的時候，以資料庫為中心做得最快。事件驅動一開始成本比較高（要有 broker、更多服務、更多基礎設施），但換來更清楚的路由、更好的送達保證，以及能自動測試的程式碼。要選哪一種，看邏輯會長多大、多常需要安全地修改。"
+    "en": "Logic in the database: fastest to build and change while the data lives in one place and the vendor only speaks stored procedures — but it shares the database's CPU and locks with every query, is hard to test, and scales only as far as the database does. Logic in application code: more pieces to run (services, a broker, deployments), but it scales separately from the database, keeps transactions short, and can be tested automatically. The right side depends on volume and how often the logic must change safely.",
+    "zh": "邏輯放資料庫：資料在同一個地方、原廠又只能呼叫 stored procedure 的時候，做起來、改起來最快；但它跟所有查詢共用資料庫的 CPU 和鎖，很難測試，也只能擴充到資料庫的極限。邏輯放應用程式：要跑的東西變多（服務、broker、部署），但可以跟資料庫分開擴充、交易保持短、能自動測試。要選哪一邊，看量有多大、邏輯多常需要安全地修改。"
    }
   }
  ],
