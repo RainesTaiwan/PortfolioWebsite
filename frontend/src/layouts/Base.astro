@@ -4,6 +4,8 @@
 import '../styles/base.css'
 import '../styles/notes.css'
 import SiteHeader from '../components/SiteHeader.astro'
+import LearnTabs from '../components/LearnTabs.astro'
+import { sectionOf } from '../utils/nav'
 import SiteFooter from '../components/SiteFooter.astro'
 import { SITE } from '../site.js'
 import { t, href, HTML_LANG, OG_LOCALE } from '../utils/i18n'
@@ -19,6 +21,7 @@ interface Props {
   noindex?: boolean
 }
 const { lang, path, title, description, og, bare = false, noindex = false } = Astro.props
+const section = sectionOf(path)
 // Every tab says who this is and what they do: 'Page · Name — Role' (home adds the core stack).
 const role = t(profile.title, lang)
 const fullTitle = title ? `${title} · ${profile.name} — ${role}` : `${profile.name} — ${role} · ${profile.stack.join(' · ')}`
@@ -79,7 +82,8 @@ const personLd = {
   <body>
     {bare ? <slot /> : (
       <>
-        <SiteHeader lang={lang} />
+        <SiteHeader lang={lang} section={section} />
+        {section && <LearnTabs lang={lang} section={section} />}
         <main><slot /></main>
         <SiteFooter lang={lang} />
       </>

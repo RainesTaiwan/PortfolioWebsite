@@ -5,6 +5,8 @@ export const UI = {
   navFlashcards: { en: 'Flashcards', zh: '閃卡' },
   navCloud: { en: 'Cloud & AI', zh: 'Cloud & AI' },
   navWiki: { en: 'Wiki', zh: 'Wiki' },
+  navLearn: { en: 'Learning', zh: '學習' },
+  navMenu: { en: 'Menu', zh: '選單' },
   navExperience: { en: 'Experience', zh: '經歷' },
   navProjects: { en: 'Projects', zh: '專案' },
   navSkills: { en: 'Skills', zh: '技能' },

@@ -1,0 +1,20 @@
+---
+import { learnSections } from '../utils/nav'
+import { href } from '../utils/i18n'
+const { lang, section } = Astro.props
+---
+<nav class="ltabs no-print" aria-label={lang === 'zh' ? '學習區' : 'Learning'}>
+  <div class="container ltabs-inner">
+    {learnSections.map((s) => (
+      <a href={href(s.path, lang)} class:list={{ on: s.id === section }} aria-current={s.id === section ? 'page' : undefined}>{lang === 'zh' ? s.zh : s.en}</a>
+    ))}
+  </div>
+</nav>
+<style>
+.ltabs { border-bottom: 1px solid var(--border); background: var(--bg); }
+.ltabs-inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.ltabs-inner::-webkit-scrollbar { display: none; }
+.ltabs a { padding: 12px 14px; font-size: 14px; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.ltabs a:hover { color: var(--text); }
+.ltabs a.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+</style>

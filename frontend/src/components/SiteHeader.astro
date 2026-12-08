@@ -1,25 +1,35 @@
 ---
-import { profile, experience, skills } from '../data/profile'
+import { profile } from '../data/profile'
 import { UI } from '../utils/ui'
 import { t, href, switchHref } from '../utils/i18n'
-const { lang } = Astro.props
+import { learnSections } from '../utils/nav'
+const { lang, section = null } = Astro.props
 const u = (k) => t(UI[k], lang)
 const other = lang === 'en' ? 'zh' : 'en'
 const switchTo = switchHref(Astro.url.pathname, other)
+const learn = learnSections.filter((s) => s.id !== 'journey')
 ---
 <header class="header no-print" data-header>
   <div class="container header-inner">
     <a href={href('/', lang)} class="brand">{profile.name}</a>
-    <nav class="nav">
-      <a href={href('/#projects', lang)}>{u('navProjects')}</a>
-      {experience.length > 0 && <a href={href('/#experience', lang)} class="hide-sm">{u('navExperience')}</a>}
-      {skills.length > 0 && <a href={href('/#skills', lang)} class="hide-sm">{u('navSkills')}</a>}
-      <a href={href('/journey', lang)} class="hide-sm">{u('navJourney')}</a>
-      <a href={href('/leetcode', lang)} class="hide-sm">{u('navLeetcode')}</a>
-      <a href={href('/cloud', lang)} class="hide-sm">{u('navCloud')}</a>
-      <a href={href('/wiki', lang)} class="hide-sm">{u('navWiki')}</a>
-      <a href={href('/flashcards', lang)} class="hide-sm">{u('navFlashcards')}</a>
-      <a href={href('/#contact', lang)}>{u('navContact')}</a>
+    <nav class="nav" aria-label="Main">
+      <a href={href('/#projects', lang)} class="hide-sm">{u('navProjects')}</a>
+      <a href={href('/journey', lang)} class:list={['hide-sm', { cur: section === 'journey' }]}>{u('navJourney')}</a>
+      <details class="dd hide-sm">
+        <summary class:list={{ cur: section && section !== 'journey' }}>{u('navLearn')}</summary>
+        <div class="menu">
+          {learn.map((s) => <a href={href(s.path, lang)} class:list={{ cur: section === s.id }}>{lang === 'zh' ? s.zh : s.en}</a>)}
+        </div>
+      </details>
+      <a href={href('/#contact', lang)} class="hide-sm">{u('navContact')}</a>
+      <details class="dd show-sm">
+        <summary>{u('navMenu')}</summary>
+        <div class="menu right">
+          <a href={href('/#projects', lang)}>{u('navProjects')}</a>
+          {learnSections.map((s) => <a href={href(s.path, lang)} class:list={{ cur: section === s.id }}>{lang === 'zh' ? s.zh : s.en}</a>)}
+          <a href={href('/#contact', lang)}>{u('navContact')}</a>
+        </div>
+      </details>
       <div class="lang" role="group" aria-label="Language">
         {lang === 'en'
           ? <><span class="on" aria-current="true">EN</span><a href={switchTo} hreflang="zh-Hant" lang="zh-Hant">中</a></>
@@ -34,8 +44,23 @@ const switchTo = switchHref(Astro.url.pathname, other)
   const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8)
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  const dds = [...document.querySelectorAll<HTMLDetailsElement>('details.dd')]
+  document.addEventListener('click', (e) => dds.forEach((d) => { if (!d.contains(e.target as Node)) d.open = false }))
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dds.forEach((d) => (d.open = false)) })
 </script>
 <style>
+.dd { position: relative; }
+.dd summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.dd summary::-webkit-details-marker { display: none; }
+.dd summary::after { content: '▾'; font-size: 11px; opacity: 0.7; }
+.dd .menu { position: absolute; top: calc(100% + 10px); left: -12px; min-width: 190px; display: grid; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.12); z-index: 20; }
+.dd .menu.right { left: auto; right: 0; }
+.dd .menu a { padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+.dd .menu a:hover { background: var(--bg); }
+.nav .cur { color: var(--accent); }
+.show-sm { display: none; }
+@media (max-width: 760px) { .show-sm { display: block; } }
+
 .header {
   position: sticky;
   top: 0;
