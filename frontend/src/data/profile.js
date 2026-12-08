@@ -8,10 +8,7 @@ export const profile = {
   title: { en: 'Forward Deployed Engineer', zh: 'Forward Deployed Engineer' },
   stack: ['Java', 'Python', 'GCP'],
   // 價值主張與成果：使用者本人提供（2026-12-07）。沒有數字就不寫數字。
-  tagline: {
-    en: 'Two automated warehouse systems, from development to go-live.',
-    zh: '參與開發直到上線兩套自動化倉儲系統。'
-  },
+  tagline: { en: 'Took two automated warehouse systems from development to go-live.', zh: '兩套自動化倉儲系統，從開發做到上線。' },
   summary: '',
   highlights: [
     { en: 'Brought AI (RAG) into a warehouse management system', zh: '將 AI（RAG）導入倉儲系統' },
