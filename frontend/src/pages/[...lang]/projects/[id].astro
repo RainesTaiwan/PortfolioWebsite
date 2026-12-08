@@ -11,6 +11,6 @@ export function getStaticPaths() {
 }
 const { lang, project } = Astro.props
 ---
-<Base lang={lang} path={`/projects/${project.id}`} title={t(project.title, lang)} description={t(project.summary, lang)}>
+<Base lang={lang} path={`/projects/${project.id}`} title={lang === 'zh' ? `${t(project.title, lang)}・專案介紹` : t(project.title, lang)} description={t(project.summary, lang)}>
   <ProjectDetail project={project} lang={lang} />
 </Base>

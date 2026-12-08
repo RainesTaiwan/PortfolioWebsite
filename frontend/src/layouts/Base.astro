@@ -24,7 +24,9 @@ const { lang, path, title, description, og, bare = false, noindex = false } = As
 const section = sectionOf(path)
 // Every tab says who this is and what they do: 'Page · Name — Role' (home adds the core stack).
 const role = t(profile.title, lang)
-const fullTitle = title ? `${title} · ${profile.name} — ${role}` : `${profile.name} — ${role} · ${profile.stack.join(' · ')}`
+const fullTitle = lang === 'zh'
+  ? (title ? `${title}｜${profile.name} 作品集` : `${profile.name}｜${role} 作品集 · ${profile.stack.join(' · ')}`)
+  : (title ? `${title} · ${profile.name} — ${role}` : `${profile.name} — ${role} · ${profile.stack.join(' · ')}`)
 const url = (l: string) => SITE + href(path, l)
 const ogSlug = og ?? (path === '/' ? 'home' : path.slice(1))
 const ogImage = `${SITE}/og/${ogSlug}.png`

@@ -12,6 +12,6 @@ export function getStaticPaths() {
 const { lang, num } = Astro.props
 const problem = problems[num]
 ---
-<Base lang={lang} path={`/leetcode/${num}`} title={`LeetCode ${num}. ${problem.title}`} description={t(problem.lead, lang)}>
+<Base lang={lang} path={`/leetcode/${num}`} title={lang === 'zh' ? `LeetCode ${num}. ${problem.title}・互動解說` : `LeetCode ${num}. ${problem.title}`} description={t(problem.lead, lang)}>
   <LeetcodeProblem problem={problem} lang={lang} />
 </Base>

@@ -4,18 +4,12 @@ import Review from '../../../islands/Review.vue'
 import { topics } from '../../../cloud'
 import pit from '../../../../content/pitfalls.json'
 import { t, href, langParams } from '../../../utils/i18n'
-import { qaCard, pitfallCard } from '../../../utils/cards'
-import { linkCards } from '../../../wiki/cards'
 export const getStaticPaths = langParams
 const { lang } = Astro.props
 // Part B: one deck per topic + environment/cloud pitfalls. LeetCode cards live on /flashcards.
 const groups = topics.map((x) => ({ id: x.slug, label: `D${x.day} ${t(x.title, 'en').split(':')[0]}` }))
 const qa = topics.flatMap((x) => x.cards.map((c, k) => ({ id: `${x.slug}-${k + 1}`, group: x.slug, title: t(x.title, 'en'), q: c.q, a: c.a })))
 const pitfalls = pit.items.filter((p) => p.category === 'env').map((p) => ({ title: p.title, symptom: p.symptom, cause: p.cause, fix: p.fix }))
-const prebuilt = [
-  ...qa.flatMap((c) => linkCards([qaCard(c)], lang, 'cloud').map((x) => ({ ...x, deck: c.group }))),
-  ...linkCards(pitfalls.map(pitfallCard), lang, 'cloud').map((c) => ({ ...c, deck: 'pitfalls' }))
-]
 const ui = {
   en: { title: 'Cloud & AI Flashcards', lead: 'Spaced-repetition review for track B — cloud and AI concepts from each lesson, plus the environment and cloud pitfalls I hit. LeetCode cards are on their own page.', other: 'LeetCode flashcards', notes: 'Cloud & AI Notes', desc: `${qa.length} cloud and AI flashcards plus ${pitfalls.length} cloud pitfalls, Anki-style spaced repetition in the browser.` },
   zh: { title: 'Cloud & AI 閃卡', lead: 'B 線的間隔重複複習：每堂課的雲端與 AI 觀念，加上環境與雲端踩過的坑。LeetCode 的閃卡在另一頁。', other: 'LeetCode 閃卡', notes: 'Cloud & AI 筆記', desc: `${qa.length} 張雲端與 AI 閃卡，加上 ${pitfalls.length} 個雲端踩過的坑，像 Anki 一樣在瀏覽器裡間隔重複複習。` }
@@ -26,6 +20,6 @@ const ui = {
     <p class="crumbs"><a href={href('/cloud', lang)}>← {ui.notes}</a> · <a href={href('/flashcards', lang)}>{ui.other} →</a></p>
     <h1>{ui.title}</h1>
     <p class="lead-text">{ui.lead}</p>
-    <Review client:load collection="cloud" prebuilt={prebuilt} groups={groups} lang={lang} />
+    <Review client:load collection="cloud" src={`/cards/cloud-${lang}.json`} groups={groups} lang={lang} />
   </div>
 </Base>

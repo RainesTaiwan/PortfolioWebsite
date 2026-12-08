@@ -12,7 +12,9 @@
       <span><b>{{ learnedCount }}</b> / {{ inDeck.length }} {{ ui.learned }}</span>
     </div>
 
-    <template v-if="card">
+    <p v-if="loading" class="hint">{{ lang === 'zh' ? '載入卡片中…' : 'Loading cards…' }}</p>
+    <p v-else-if="failed" class="hint">{{ lang === 'zh' ? '卡片載入失敗，請重新整理。' : 'Could not load the cards — please reload.' }}</p>
+    <template v-else-if="card">
       <div class="top"><span class="kind">{{ card.deckLabel }} · {{ card.kind }}</span><span class="hint">{{ card.isNew ? ui.newCard : ui.reviewCard }}</span></div>
       <div class="card fcard" :class="{ back: flipped }" tabindex="0" role="button" aria-live="polite" @click="onCard" @keydown.enter.prevent="flip">
         <div class="side">{{ flipped ? 'Answer' : 'Question' }}</div>
@@ -66,7 +68,8 @@ export default {
   name: 'Review',
   props: {
     collection: { type: String, default: 'leetcode' },
-    prebuilt: { type: Array, default: () => [] }, // cards already built (and wiki-linked) at build time // remembers the last deck per collection
+    prebuilt: { type: Array, default: () => [] }, // cards already built (and wiki-linked) at build time
+    src: { type: String, default: '' }, // or: URL of a JSON file with those cards (keeps the page small)
     problems: { type: Array, default: () => [] }, // [{ num, title, group, fc }]
     groups: { type: Array, default: () => [] }, // [{ id, label }] — deck order
     qa: { type: Array, default: () => [] }, // [{ id, group, q, a, title }]
@@ -74,13 +77,14 @@ export default {
     lang: { type: String, default: 'en' }
   },
   data() {
-    return { RATINGS, deck: 'all', store: {}, flipped: false, now: 0, confirmReset: false }
+    return { RATINGS, deck: 'all', store: {}, flipped: false, now: 0, confirmReset: false, fetched: [], loading: !!this.src, failed: false }
   },
   computed: {
     ui() { return UI[this.lang] || UI.en },
     allCards() {
       const label = Object.fromEntries(this.groups.map((g) => [g.id, g.label]))
-      if (this.prebuilt.length) return this.prebuilt.map((c) => ({ ...c, deckLabel: c.deck === 'pitfalls' ? this.ui.pitfalls : label[c.deck] || c.deck }))
+      const built = this.src ? this.fetched : this.prebuilt
+      if (built.length) return built.map((c) => ({ ...c, deckLabel: c.deck === 'pitfalls' ? this.ui.pitfalls : label[c.deck] || c.deck }))
       const lc = this.problems.flatMap((p) => problemCards(p.num, p.title, p.fc).map((c) => ({ ...c, deck: p.group, deckLabel: label[p.group] || p.group })))
       const qa = this.qa.map((c) => ({ ...qaCard(c), deck: c.group, deckLabel: label[c.group] || c.group }))
       const pit = this.pitfalls.map((p) => ({ ...pitfallCard(p), deck: 'pitfalls', deckLabel: this.ui.pitfalls }))
@@ -106,8 +110,12 @@ export default {
       return ds.length ? Math.min(...ds) : 0
     }
   },
-  mounted() {
+  async mounted() {
     try { this.store = JSON.parse(localStorage.getItem(KEY) || '{}') } catch (e) { this.store = {} }
+    if (this.src) {
+      try { const r = await fetch(this.src); if (!r.ok) throw new Error(String(r.status)); this.fetched = await r.json() } catch (e) { this.failed = true }
+      this.loading = false
+    }
     try { const d = localStorage.getItem(KEY + ':deck:' + this.collection); if (d && this.deckList.some((x) => x.id === d)) this.deck = d } catch (e) { /* storage unavailable */ }
     this.now = Date.now()
     // re-check what is due (cards rated Again come back after a minute)

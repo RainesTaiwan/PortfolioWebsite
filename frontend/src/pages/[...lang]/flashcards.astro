@@ -4,8 +4,6 @@ import Review from '../../islands/Review.vue'
 import { problems, groups } from '../../leetcode'
 import pit from '../../../content/pitfalls.json'
 import { t, href, langParams } from '../../utils/i18n'
-import { problemCards, pitfallCard } from '../../utils/cards'
-import { linkCards } from '../../wiki/cards'
 export const getStaticPaths = langParams
 const { lang } = Astro.props
 // Raw content only; the island builds the cards (keeps the HTML small).
@@ -16,11 +14,6 @@ const data = order.map((num) => {
 })
 const deckGroups = groups.map((g) => ({ id: g.id, label: t(g.name, lang) }))
 const pitfalls = pit.items.filter((p) => p.category === 'code').map((p) => ({ title: p.title, symptom: p.symptom, cause: p.cause, fix: p.fix }))
-// Build cards here so wiki terms can be linked at build time
-const prebuilt = [
-  ...data.flatMap((p) => linkCards(problemCards(p.num, p.title, p.fc), lang, 'cs').map((c) => ({ ...c, deck: p.group }))),
-  ...linkCards(pitfalls.map(pitfallCard), lang, 'cs').map((c) => ({ ...c, deck: 'pitfalls' }))
-]
 const ui = {
   en: { title: 'LeetCode Flashcards', lead: 'Spaced-repetition review of everything on this site, Anki-style: each LeetCode problem as a concept card, one card per code blank, then the full solution — plus the coding pitfalls I hit. Cloud and AI cards are on their own page. Rate each card and it comes back when you are about to forget it.', back: 'LeetCode Visual Notes', desc: `Anki-style spaced-repetition flashcards for ${data.length} LeetCode problems and ${pitfalls.length} coding pitfalls, right in the browser.` },
   zh: { title: 'LeetCode 閃卡', lead: '像 Anki 一樣的間隔重複複習：每一題 LeetCode 先考觀念，再一格一格考程式碼挖空，最後寫完整解答；另外還有寫程式踩過的坑。雲端與 AI 的閃卡在另一頁。每張卡評分後，會在快忘記的時候再出現。', back: 'LeetCode 視覺化筆記', desc: `類似 Anki 的間隔重複閃卡：${data.length} 題 LeetCode 與 ${pitfalls.length} 個寫程式踩過的坑，直接在瀏覽器複習。` }
@@ -31,7 +24,7 @@ const ui = {
     <p class="crumbs"><a href={href('/leetcode', lang)}>← {ui.back}</a> · <a href={href('/cloud/flashcards', lang)}>{lang === 'zh' ? 'Cloud & AI 閃卡' : 'Cloud & AI flashcards'} →</a></p>
     <h1>{ui.title}</h1>
     <p class="lead-text">{ui.lead}</p>
-    <Review client:load collection="leetcode" prebuilt={prebuilt} groups={deckGroups} lang={lang} />
+    <Review client:load collection="leetcode" src={`/cards/leetcode-${lang}.json`} groups={deckGroups} lang={lang} />
     <noscript><p class="hint">This review page needs JavaScript. Each problem page also shows its flashcards.</p></noscript>
   </div>
 </Base>

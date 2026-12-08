@@ -589,32 +589,6 @@
     "en": "Settings → General → Danger Zone → change to private; never put keys or notes in the repo in the first place.",
     "zh": "到 Settings → General → Danger Zone 改回 private；repo 裡從一開始就不放金鑰和筆記。"
    }
-  },
-  {
-   "category": "env",
-   "where": {
-    "topic": "Anki",
-    "days": [
-     "D26"
-    ],
-    "basis": "log"
-   },
-   "title": {
-    "en": "Anki new-card order wrong",
-    "zh": "Anki 新卡順序不對"
-   },
-   "symptom": {
-    "en": "All concept cards came first, code cards only afterwards.",
-    "zh": "先出完所有題目的觀念卡，才開始出程式碼卡。"
-   },
-   "cause": {
-    "en": "Default new-card sort order is \"card type, then order gathered\".",
-    "zh": "預設的「新卡片排序順序」是「卡片類型→收集順序」。"
-   },
-   "fix": {
-    "en": "Switch to \"order gathered\" and turn off burying of new siblings.",
-    "zh": "改成「收集順序」，並關閉「暫時隱藏新卡片的兄弟卡」。"
-   }
   }
  ]
 }
