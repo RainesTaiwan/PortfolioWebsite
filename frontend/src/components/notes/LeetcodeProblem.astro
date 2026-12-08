@@ -3,6 +3,7 @@ import StepPlayer from '../../islands/StepPlayer.vue'
 import FlashCards from '../../islands/FlashCards.vue'
 import { t, href } from '../../utils/i18n'
 import { md } from '../../utils/md'
+import { wikify } from '../../wiki'
 const { problem, lang } = Astro.props
 const UI = {
   en: { back: 'LeetCode Visual Notes', notes: 'Key points', pitfalls: 'Pitfalls I hit', foot: 'Problem text is my own restatement; every step and value is computed live from the code.' },
@@ -35,7 +36,7 @@ const ui = UI[lang]
   <FlashCards client:visible num={problem.num} title={problem.title} fc={problem.flashcards} />
   <section class="panel mdx notes">
     <h2>{ui.notes}</h2>
-    <div set:html={md(t(problem.notes, lang))} />
+    <div set:html={wikify(md(t(problem.notes, lang)), lang, { scope: 'cs' })} />
   </section>
   <p class="hint foot"><a href={href('/flashcards', lang)}>{lang === 'zh' ? '所有閃卡一起複習' : 'Review all flashcards'} →</a> · <a href={href('/pitfalls', lang)}>{ui.pitfalls}</a> · {ui.foot}</p>
 </div>

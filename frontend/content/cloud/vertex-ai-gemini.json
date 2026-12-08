@@ -32,5 +32,42 @@
    "q": "Why call Gemini through Vertex AI instead of a consumer app?",
    "a": "It runs in your own Google Cloud project with IAM, region choice, billing and enterprise data terms."
   }
+ ],
+ "terms": [
+  {
+   "term": "Vertex AI",
+   "en": "Google Cloud's AI platform for using and building models inside your own project.",
+   "zh": "Google Cloud 的 AI 平台，在你自己的專案裡使用和建立模型。"
+  },
+  {
+   "term": "Gemini",
+   "en": "Google's family of large language models.",
+   "zh": "Google 的大型語言模型系列。"
+  },
+  {
+   "term": "LLM",
+   "en": "Large language model: a model that reads and writes text by predicting the next token.",
+   "zh": "大型語言模型：靠預測下一個 token 來讀寫文字的模型。"
+  },
+  {
+   "term": "Token",
+   "en": "A small piece of text (part of a word, a word, or a symbol). Models read, write and bill in tokens.",
+   "zh": "一小段文字（一個字的一部分、一個字或一個符號）。模型用 token 讀、寫和計費。"
+  },
+  {
+   "term": "Input / output tokens",
+   "en": "Input = tokens you send (the prompt); output = tokens the model writes. Output usually costs more.",
+   "zh": "輸入 = 你送出的 token（提示）；輸出 = 模型寫出來的 token。通常輸出比較貴。"
+  },
+  {
+   "term": "Thinking tokens",
+   "en": "Tokens the model spends reasoning before answering. They are billed.",
+   "zh": "模型回答前用來推理的 token。要收費。"
+  },
+  {
+   "term": "SDK",
+   "en": "Software development kit: a library that wraps an API so you can call it from code.",
+   "zh": "軟體開發套件：把 API 包好的函式庫，讓你在程式裡直接呼叫。"
+  }
  ]
 }

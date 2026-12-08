@@ -31,5 +31,52 @@
    "q": "Where do you find the automatic API docs of a FastAPI app?",
    "a": "At `/docs` (interactive Swagger UI)."
   }
+ ],
+ "terms": [
+  {
+   "term": "API",
+   "en": "A defined way for programs to talk to each other — here, URLs that return data instead of web pages.",
+   "zh": "程式之間溝通的約定方式。這裡指「打某個網址，回傳資料而不是網頁」。"
+  },
+  {
+   "term": "REST API",
+   "en": "An API style built on HTTP: each URL is a resource, and methods like GET or POST say what to do with it.",
+   "zh": "建立在 HTTP 上的 API 風格：每個網址代表一個資源，用 GET、POST 等方法表示要做什麼。"
+  },
+  {
+   "term": "FastAPI",
+   "en": "A Python framework for building APIs. It reads type hints to validate input and generates docs automatically.",
+   "zh": "用來寫 API 的 Python 框架。它看型別標註來檢查輸入，還會自動產生文件。"
+  },
+  {
+   "term": "Virtual environment (venv)",
+   "en": "A private folder of Python packages for one project, so projects do not break each other's versions.",
+   "zh": "某個專案專用的 Python 套件資料夾，不同專案的套件版本互不影響。"
+  },
+  {
+   "term": "Path parameter",
+   "en": "A value that is part of the URL path, e.g. A1-01 in /bins/A1-01.",
+   "zh": "網址路徑裡的值，例如 /bins/A1-01 的 A1-01。"
+  },
+  {
+   "term": "Query parameter",
+   "en": "A value after ? in the URL, e.g. qty=3 in /bins/A1-01?qty=3.",
+   "zh": "網址 ? 後面的值，例如 /bins/A1-01?qty=3 的 qty=3。"
+  },
+  {
+   "term": "JSON",
+   "en": "A text format for data: {\"key\": value}. The usual response format of web APIs.",
+   "zh": "一種文字資料格式：{\"key\": value}。Web API 最常用的回傳格式。"
+  },
+  {
+   "term": "HTTP 422",
+   "en": "\"Unprocessable\": the request arrived but its data is invalid, e.g. qty=abc when a number is expected.",
+   "zh": "「無法處理」：請求有收到，但資料格式不對，例如要數字卻傳了 qty=abc。"
+  },
+  {
+   "term": "Uvicorn",
+   "en": "The server program that actually runs a FastAPI app and listens for HTTP requests.",
+   "zh": "實際執行 FastAPI 程式、接收 HTTP 請求的伺服器程式。"
+  }
  ]
 }

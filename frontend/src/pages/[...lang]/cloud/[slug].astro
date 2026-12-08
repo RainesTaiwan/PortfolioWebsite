@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro'
 import { topics } from '../../../cloud'
 import { t, href } from '../../../utils/i18n'
 import { md, inline } from '../../../utils/md'
+import { wikify, slugify } from '../../../wiki'
 export function getStaticPaths() {
   return topics.flatMap((x) => [
     { params: { lang: undefined, slug: x.slug }, props: { lang: 'en', topic: x } },
@@ -13,9 +14,12 @@ const { lang, topic } = Astro.props
 const i = topics.indexOf(topic)
 const prev = topics[i - 1]
 const next = topics[i + 1]
+const used = new Set<string>()
+const lead = wikify(inline(t(topic.lead, lang)), lang, { scope: 'cloud', used })
+const notes = wikify(md(t(topic.notes, lang)), lang, { scope: 'cloud', used })
 const ui = {
-  en: { back: 'Cloud & AI Notes', notes: 'Notes', cards: 'Flashcards', cardsHint: 'Try to answer, then open the card. Review all of them with spaced repetition on the cloud flashcards page.', review: 'Review cloud flashcards', day: 'Day' },
-  zh: { back: 'Cloud & AI 筆記', notes: '重點整理', cards: '閃卡', cardsHint: '先自己回答，再打開看答案。全部的雲端閃卡可以到閃卡頁用間隔重複複習。', review: '複習雲端閃卡', day: '第' }
+  en: { back: 'Cloud & AI Notes', terms: 'Key terms (each has its own page)', notes: 'Notes', cards: 'Flashcards', cardsHint: 'Try to answer, then open the card. Review all of them with spaced repetition on the cloud flashcards page.', review: 'Review cloud flashcards', day: 'Day' },
+  zh: { back: 'Cloud & AI 筆記', terms: '關鍵字（每個都有自己的頁面）', notes: '重點整理', cards: '閃卡', cardsHint: '先自己回答，再打開看答案。全部的雲端閃卡可以到閃卡頁用間隔重複複習。', review: '複習雲端閃卡', day: '第' }
 }[lang]
 ---
 <Base lang={lang} path={`/cloud/${topic.slug}`} title={t(topic.title, lang)} description={t(topic.lead, lang)}>
@@ -23,10 +27,16 @@ const ui = {
     <p class="crumbs"><a href={href('/cloud', lang)}>← {ui.back}</a> · D{topic.day}</p>
     <h1>{t(topic.title, lang)}</h1>
     <div class="tags">{topic.tags.map((tg) => <span class="chip">{tg}</span>)}</div>
-    <p class="lead-text">{t(topic.lead, lang)}</p>
+    <p class="lead-text" set:html={lead} />
+    {topic.terms && (
+      <section class="panel terms">
+        <h2>{ui.terms}</h2>
+        <div class="chips">{topic.terms.map((x) => <a class="chip" href={href(`/wiki/${slugify(x.term)}`, lang)} title={t(x, lang)}>{x.term}</a>)}</div>
+      </section>
+    )}
     <section class="panel mdx notes">
       <h2>{ui.notes}</h2>
-      <div set:html={md(t(topic.notes, lang))} />
+      <div set:html={notes} />
     </section>
     <section class="panel qa" lang="en">
       <h2>{ui.cards}</h2>
@@ -47,7 +57,9 @@ const ui = {
 </Base>
 <style>
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.notes, .qa { margin-top: 20px; }
+.notes, .qa, .terms { margin-top: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips .chip { color: var(--accent); }
 .qa details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-top: 8px; background: var(--bg); }
 .qa details[open] { border-color: var(--n-done); }
 .qa summary { cursor: pointer; font-weight: 600; }

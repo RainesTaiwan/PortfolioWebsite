@@ -30,5 +30,27 @@
    "q": "Does Cloud Storage have real folders?",
    "a": "No. \"Folders\" are just name prefixes such as `notes/a.md`."
   }
+ ],
+ "terms": [
+  {
+   "term": "Cloud Storage",
+   "en": "Google Cloud's file storage for any kind of file (\"objects\").",
+   "zh": "Google Cloud 存放各種檔案（「物件」）的服務。"
+  },
+  {
+   "term": "Bucket",
+   "en": "A named container for objects, located in one region. Names are unique worldwide.",
+   "zh": "放物件的容器，有名字、放在一個區域。名稱全球唯一。"
+  },
+  {
+   "term": "Object",
+   "en": "A file stored in a bucket, plus its metadata.",
+   "zh": "存在 bucket 裡的一個檔案，加上它的中繼資料。"
+  },
+  {
+   "term": "Prefix",
+   "en": "The start of an object name like notes/ that makes objects look like they are in folders.",
+   "zh": "物件名稱的開頭，例如 notes/，讓物件看起來像在資料夾裡。"
+  }
  ]
 }

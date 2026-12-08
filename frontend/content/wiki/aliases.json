@@ -1,0 +1,354 @@
+{
+ "Google Cloud project": [
+  "Google Cloud project",
+  "GCP project",
+  "專案"
+ ],
+ "Budget alert": [
+  "budget alert",
+  "預算警示"
+ ],
+ "gcloud CLI": [
+  "gcloud CLI",
+  "gcloud"
+ ],
+ "Git commit": [
+  "git commit",
+  "commit"
+ ],
+ "Virtual environment (venv)": [
+  "virtual environment",
+  "venv",
+  "虛擬環境"
+ ],
+ "Path parameter": [
+  "path parameter",
+  "路徑參數"
+ ],
+ "Query parameter": [
+  "query parameter",
+  "查詢參數"
+ ],
+ "HTTP 422": [
+  "422"
+ ],
+ "Uvicorn": [
+  "uvicorn"
+ ],
+ "Container": [
+  "container",
+  "容器"
+ ],
+ "Container image": [
+  "container image",
+  "映像"
+ ],
+ "Region": [
+  "region",
+  "區域"
+ ],
+ "Instance": [
+  "instance",
+  "執行個體"
+ ],
+ "Scale to zero": [
+  "scale to zero",
+  "scales down to zero",
+  "縮到 0"
+ ],
+ "Prefix": [
+  "name prefix",
+  "名稱前綴"
+ ],
+ "Object": [
+  "object",
+  "物件"
+ ],
+ "Principal": [
+  "principal"
+ ],
+ "Role": [
+  "role",
+  "角色"
+ ],
+ "Service account": [
+  "service account",
+  "服務帳號"
+ ],
+ "Least privilege": [
+  "least privilege",
+  "least-privilege",
+  "最小權限"
+ ],
+ "HTTP 403": [
+  "403"
+ ],
+ "Dataset": [
+  "dataset",
+  "資料集"
+ ],
+ "On-demand pricing": [
+  "on-demand",
+  "隨用隨付"
+ ],
+ "Shared responsibility model": [
+  "shared responsibility",
+  "責任共擔"
+ ],
+ "Data residency": [
+  "data residency",
+  "資料駐留"
+ ],
+ "Encryption at rest": [
+  "encrypted at rest",
+  "encryption at rest",
+  "靜態資料"
+ ],
+ "Compliance": [
+  "compliance",
+  "合規"
+ ],
+ "VPC Service Controls": [
+  "VPC Service Controls",
+  "VPC-SC"
+ ],
+ "VPC": [
+  "VPC"
+ ],
+ "Service perimeter": [
+  "service perimeter",
+  "perimeter",
+  "邊界"
+ ],
+ "Data exfiltration": [
+  "exfiltration",
+  "資料外洩"
+ ],
+ "Organization": [
+  "organization",
+  "組織"
+ ],
+ "Access level": [
+  "access level"
+ ],
+ "Input / output tokens": [
+  "input tokens",
+  "output tokens"
+ ],
+ "Thinking tokens": [
+  "thinking tokens",
+  "thinking token",
+  "思考 token"
+ ],
+ "Token": [
+  "token"
+ ],
+ "Training restriction": [
+  "training restriction",
+  "訓練限制"
+ ],
+ "Data caching": [
+  "caching",
+  "快取"
+ ],
+ "Zero data retention": [
+  "zero data retention",
+  "零資料保留"
+ ],
+ "Abuse monitoring": [
+  "abuse monitoring",
+  "濫用監控"
+ ],
+ "Grounding": [
+  "grounding"
+ ],
+ "Fine-tuning": [
+  "fine-tune",
+  "fine-tuning",
+  "微調"
+ ],
+ "Synchronous vs asynchronous": [
+  "asynchronous",
+  "synchronous",
+  "非同步"
+ ],
+ "Coroutine": [
+  "coroutine",
+  "協程"
+ ],
+ "await": [
+  "await"
+ ],
+ "Event loop": [
+  "event loop"
+ ],
+ "asyncio.gather": [
+  "asyncio.gather"
+ ],
+ "I/O-bound vs CPU-bound": [
+  "I/O-bound",
+  "CPU-bound",
+  "CPU-heavy"
+ ],
+ "Scope": [
+  "scope"
+ ],
+ "Citation": [
+  "citation",
+  "引用"
+ ],
+ "Workflow / job": [
+  "workflow",
+  "GitHub Actions job"
+ ],
+ "OIDC token": [
+  "OIDC token",
+  "OIDC"
+ ],
+ "Pool / provider": [
+  "workload identity pool",
+  "pool"
+ ],
+ "Attribute condition": [
+  "attribute condition"
+ ],
+ "Service Account User role": [
+  "Service Account User"
+ ],
+ "Workload Identity Federation": [
+  "Workload Identity Federation",
+  "WIF"
+ ],
+ "Retrieval": [
+  "retrieval",
+  "檢索"
+ ],
+ "Chunk": [
+  "chunk",
+  "切塊"
+ ],
+ "Chunk overlap": [
+  "overlap",
+  "重疊"
+ ],
+ "Vector / dimension": [
+  "vector",
+  "dimension",
+  "向量",
+  "維度"
+ ],
+ "Task type": [
+  "task type"
+ ],
+ "Cosine similarity": [
+  "cosine similarity",
+  "cosine",
+  "餘弦相似度"
+ ],
+ "Top-k": [
+  "top-k",
+  "top k"
+ ],
+ "Vector database": [
+  "vector database",
+  "vector DB",
+  "向量資料庫"
+ ],
+ "Ingestion": [
+  "ingestion",
+  "匯入"
+ ],
+ "Parsing": [
+  "parsing",
+  "parse",
+  "解析"
+ ],
+ "Heading path": [
+  "heading path",
+  "標題路徑"
+ ],
+ "Text layer": [
+  "text layer",
+  "文字層"
+ ],
+ "Public access prevention": [
+  "public access prevention",
+  "public-access-prevention"
+ ],
+ "Keyword search (lexical / sparse)": [
+  "keyword search",
+  "lexical",
+  "關鍵字搜尋"
+ ],
+ "Vector search (semantic / dense)": [
+  "vector search",
+  "semantic search",
+  "向量搜尋"
+ ],
+ "Hybrid search": [
+  "hybrid search",
+  "hybrid",
+  "Hybrid Search"
+ ],
+ "Term frequency (TF)": [
+  "term frequency",
+  "詞頻"
+ ],
+ "IDF": [
+  "IDF"
+ ],
+ "k1 and b": [
+  "k1"
+ ],
+ "Tokenization": [
+  "tokenization",
+  "tokenising",
+  "tokenizing",
+  "分詞"
+ ],
+ "Bigram": [
+  "bigram",
+  "bigrams"
+ ],
+ "RRF": [
+  "RRF",
+  "Reciprocal Rank Fusion"
+ ],
+ "Recall vs precision": [
+  "recall",
+  "precision",
+  "召回率",
+  "精確率"
+ ],
+ "Reranking": [
+  "reranking",
+  "rerank",
+  "reranker",
+  "重排"
+ ],
+ "Candidate": [
+  "candidate",
+  "候選"
+ ],
+ "Two-stage retrieval": [
+  "two-stage",
+  "two stages",
+  "兩個階段"
+ ],
+ "Bi-encoder vs cross-encoder": [
+  "cross-encoder",
+  "bi-encoder",
+  "交叉編碼器"
+ ],
+ "Relevance score": [
+  "relevance score",
+  "相關分數"
+ ],
+ "topN": [
+  "topN"
+ ],
+ "Latency": [
+  "latency",
+  "延遲"
+ ]
+}

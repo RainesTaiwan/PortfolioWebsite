@@ -43,5 +43,47 @@
    "q": "Which location does the Ranking API documentation show, and why does it matter?",
    "a": "Only `global`. For customers with data-residency rules, you must say that this step does not stay in a single region (or check for a regional option)."
   }
+ ],
+ "terms": [
+  {
+   "term": "Reranking",
+   "en": "A second pass that re-scores the candidates from search and reorders them.",
+   "zh": "對搜尋撈到的候選再評一次分，重新排序。"
+  },
+  {
+   "term": "Candidate",
+   "en": "One of the results from the first, fast search, waiting to be reranked.",
+   "zh": "第一階段快速搜尋找到、等著被重排的結果。"
+  },
+  {
+   "term": "Two-stage retrieval",
+   "en": "Stage 1: fast search narrows thousands of chunks to dozens. Stage 2: a slower, precise model orders those dozens.",
+   "zh": "第一階段：快速搜尋把幾千段縮到幾十段。第二階段：比較慢但準的模型排這幾十段。"
+  },
+  {
+   "term": "Bi-encoder vs cross-encoder",
+   "en": "Bi-encoder: question and chunk are turned into vectors separately (embeddings). Cross-encoder: question and chunk are read together as one input — slower but more precise. Rerankers are usually cross-encoders; which design Google's Ranking API uses is not stated in its docs (not verified).",
+   "zh": "雙編碼器：問題和段落分開轉成向量（embedding）。交叉編碼器：問題和段落一起當成一個輸入來讀，比較慢但比較準。Reranker 通常是交叉編碼器；Google Ranking API 用哪一種，官方文件沒寫（未查證）。"
+  },
+  {
+   "term": "Relevance score",
+   "en": "A number saying how well a chunk answers the question. Google's Ranking API gives 0 to 1.",
+   "zh": "表示這段回答問題回答得多好的分數。Google Ranking API 給 0 到 1。"
+  },
+  {
+   "term": "topN",
+   "en": "Ranking API option: how many of the reranked records to return.",
+   "zh": "Ranking API 的參數：重排後回傳幾筆。"
+  },
+  {
+   "term": "Latency",
+   "en": "How long a request takes. Reranking adds latency, which is why only a few dozen candidates are reranked.",
+   "zh": "一個請求要花多久。Rerank 會增加延遲，所以只重排幾十個候選。"
+  },
+  {
+   "term": "Ranking API",
+   "en": "Google Cloud API (part of Vertex AI Search / Discovery Engine) that takes a query and up to 1,000 records and returns them sorted with a 0–1 relevance score.",
+   "zh": "Google Cloud 的 API（屬於 Vertex AI Search／Discovery Engine），輸入問題和最多 1,000 筆資料，回傳依 0–1 相關分數排序的結果。"
+  }
  ]
 }

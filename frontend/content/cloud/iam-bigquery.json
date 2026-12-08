@@ -32,5 +32,52 @@
    "q": "How are on-demand BigQuery queries billed, and how do you keep them cheap?",
    "a": "By the amount of data scanned. Select only needed columns instead of `SELECT *`."
   }
+ ],
+ "terms": [
+  {
+   "term": "IAM",
+   "en": "Identity and Access Management: decides who (which identity) can do what on which resource.",
+   "zh": "身分與存取管理：決定誰（哪個身分）可以對哪個資源做什麼。"
+  },
+  {
+   "term": "Principal",
+   "en": "The \"who\" in IAM: a user, a group or a service account.",
+   "zh": "IAM 裡的「誰」：使用者、群組或服務帳號。"
+  },
+  {
+   "term": "Role",
+   "en": "A bundle of permissions, e.g. \"BigQuery Data Viewer\". You grant roles, not single permissions.",
+   "zh": "一組權限的集合，例如「BigQuery Data Viewer」。授權時給的是角色，不是單一權限。"
+  },
+  {
+   "term": "Service account",
+   "en": "An identity for a program or service instead of a person.",
+   "zh": "給程式或服務用的身分，不是給人用的。"
+  },
+  {
+   "term": "Least privilege",
+   "en": "Give only the permissions a task needs, nothing more.",
+   "zh": "只給完成工作需要的權限，不多給。"
+  },
+  {
+   "term": "HTTP 403",
+   "en": "\"Forbidden\": you are identified, but not allowed to do this.",
+   "zh": "「禁止」：知道你是誰，但你沒有權限做這件事。"
+  },
+  {
+   "term": "BigQuery",
+   "en": "Google Cloud's data warehouse: store large tables and query them with SQL.",
+   "zh": "Google Cloud 的資料倉儲：存大型資料表，用 SQL 查詢。"
+  },
+  {
+   "term": "Dataset",
+   "en": "A container of tables in BigQuery (like a database schema).",
+   "zh": "BigQuery 裡放資料表的容器（類似資料庫的 schema）。"
+  },
+  {
+   "term": "On-demand pricing",
+   "en": "BigQuery billing by how much data each query scans.",
+   "zh": "BigQuery 依每次查詢掃描的資料量計費。"
+  }
  ]
 }

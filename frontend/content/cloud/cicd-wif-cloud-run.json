@@ -45,5 +45,57 @@
    "q": "A Cloud Run deploy from CI failed with \"act as service account\". What fixed it?",
    "a": "Also giving the deployer account Service Account User on the Compute Engine default service account."
   }
+ ],
+ "terms": [
+  {
+   "term": "CI/CD",
+   "en": "Continuous integration / continuous delivery: every push is tested automatically, and passing code is deployed automatically.",
+   "zh": "持續整合／持續交付：每次推送都自動測試，通過的程式自動部署。"
+  },
+  {
+   "term": "GitHub Actions",
+   "en": "GitHub's built-in automation that runs workflows on events like a push.",
+   "zh": "GitHub 內建的自動化，在 push 等事件發生時執行 workflow。"
+  },
+  {
+   "term": "Workflow / job",
+   "en": "A workflow is a YAML file of automation; it contains jobs, and each job is a list of steps.",
+   "zh": "workflow 是一個寫自動化流程的 YAML 檔；裡面有好幾個 job，每個 job 是一串步驟。"
+  },
+  {
+   "term": "pytest",
+   "en": "A Python testing tool: runs functions named test_* and reports pass/fail.",
+   "zh": "Python 的測試工具：執行 test_ 開頭的函式，回報通過或失敗。"
+  },
+  {
+   "term": "OIDC token",
+   "en": "OpenID Connect token: a short-lived, signed statement of identity (here: \"I am this GitHub repo's workflow\").",
+   "zh": "OpenID Connect token：短期、有簽章的身分證明（這裡是「我是這個 GitHub repo 的 workflow」）。"
+  },
+  {
+   "term": "Workload Identity Federation",
+   "en": "Lets an outside system (GitHub) exchange its OIDC token for short-lived Google credentials — no key file.",
+   "zh": "讓外部系統（GitHub）用它的 OIDC token 換成 Google 的短期憑證，不需要金鑰檔。"
+  },
+  {
+   "term": "Pool / provider",
+   "en": "The WIF pool groups outside identities; the provider says which outside issuer (GitHub) to trust and how.",
+   "zh": "WIF 的 pool 把外部身分歸成一組；provider 設定要信任哪個外部發行者（GitHub）、怎麼信任。"
+  },
+  {
+   "term": "Attribute condition",
+   "en": "A rule on the provider that only accepts tokens matching it, e.g. one repository.",
+   "zh": "provider 上的規則，只接受符合條件的 token，例如只限一個 repo。"
+  },
+  {
+   "term": "Secret Manager",
+   "en": "Google Cloud service for storing secrets (API keys, passwords) with versions and access control.",
+   "zh": "Google Cloud 存放密鑰（API 金鑰、密碼）的服務，有版本和權限控管。"
+  },
+  {
+   "term": "Service Account User role",
+   "en": "Permission to act as a service account, e.g. to deploy a service that runs as it.",
+   "zh": "可以「代表」某個服務帳號的權限，例如部署一個用它身分執行的服務。"
+  }
  ]
 }

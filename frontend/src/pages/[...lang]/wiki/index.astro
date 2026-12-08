@@ -1,0 +1,52 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { terms } from '../../../wiki'
+import { href, langParams } from '../../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+const groups = [
+  { id: 'cloud', en: 'Cloud & AI', zh: 'Cloud & AI' },
+  { id: 'cs', en: 'Algorithms & data structures', zh: '演算法與資料結構' }
+]
+const ui = {
+  en: { title: 'Wiki', lead: `${terms.length} terms, one page each. Every lesson links its terms here automatically — hover a link for a one-line definition.`, filter: 'Filter terms…' },
+  zh: { title: 'Wiki', lead: `${terms.length} 個名詞，每個一頁。課程內文提到的名詞會自動連到這裡，滑鼠移到連結上可以先看一句話的解釋。`, filter: '篩選名詞…' }
+}[lang]
+---
+<Base lang={lang} path="/wiki" title={ui.title} description={ui.lead}>
+  <div class="page container">
+    <h1>{ui.title}</h1>
+    <p class="lead-text">{ui.lead}</p>
+    <input id="wf" class="ninput" placeholder={ui.filter} aria-label={ui.filter} />
+    {groups.map((g) => (
+      <section class="wg">
+        <h2>{lang === 'zh' ? g.zh : g.en}</h2>
+        <ul class="wl-list">
+          {terms.filter((x) => x.scope === g.id).map((x) => (
+            <li data-k={(x.term + ' ' + x.aliases.join(' ')).toLowerCase()}>
+              <a href={href(`/wiki/${x.slug}`, lang)}>{x.term}</a>
+              <span>{lang === 'zh' ? x.zh : x.en}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<script is:inline>
+  document.getElementById('wf').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase()
+    document.querySelectorAll('.wl-list li').forEach((li) => { li.hidden = q && !li.dataset.k.includes(q) })
+  })
+</script>
+<style>
+#wf { width: 100%; max-width: 420px; margin: 16px 0 8px; }
+.wg { margin-top: 28px; }
+.wg h2 { font-size: 17px; margin-bottom: 8px; }
+.wl-list { list-style: none; display: grid; gap: 6px; }
+.wl-list li { display: grid; grid-template-columns: minmax(9em, 14em) minmax(0, 1fr); gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.wl-list a { color: var(--accent); font-weight: 500; }
+.wl-list span { color: var(--muted); font-size: 14px; }
+.wl-list li[hidden] { display: none; }
+@media (max-width: 640px) { .wl-list li { grid-template-columns: 1fr; gap: 2px; } }
+</style>

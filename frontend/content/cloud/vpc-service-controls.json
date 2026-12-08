@@ -35,5 +35,37 @@
    "q": "What error does a request blocked by a service perimeter return?",
    "a": "HTTP 403 with \"Request is prohibited by organization's policy.\""
   }
+ ],
+ "terms": [
+  {
+   "term": "VPC",
+   "en": "Virtual Private Cloud: your private network inside Google Cloud.",
+   "zh": "虛擬私有雲：你在 Google Cloud 裡的私有網路。"
+  },
+  {
+   "term": "VPC Service Controls",
+   "en": "A security layer that puts a perimeter around Google Cloud services so data cannot move out of it.",
+   "zh": "在 Google Cloud 服務外面畫一道邊界的安全機制，資料不能被移到邊界外。"
+  },
+  {
+   "term": "Service perimeter",
+   "en": "The boundary itself: which projects and services are inside.",
+   "zh": "邊界本身：哪些專案、哪些服務在裡面。"
+  },
+  {
+   "term": "Data exfiltration",
+   "en": "Data being copied out to a place it should not go.",
+   "zh": "資料被複製到不該去的地方。"
+  },
+  {
+   "term": "Organization",
+   "en": "The top-level node above projects, tied to a company domain. Needed for org-wide policies like VPC Service Controls.",
+   "zh": "專案上面的最上層節點，綁定公司網域。VPC Service Controls 這種全公司的政策需要它。"
+  },
+  {
+   "term": "Access level",
+   "en": "A condition (e.g. IP range, device) that lets requests from outside a perimeter in.",
+   "zh": "讓邊界外的請求可以進來的條件（例如 IP 範圍、裝置）。"
+  }
  ]
 }

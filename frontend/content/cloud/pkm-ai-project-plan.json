@@ -31,5 +31,32 @@
    "q": "Name the main stages of the PKM AI architecture.",
    "a": "Notes in Cloud Storage → ingestion and chunking → retrieval → Gemini answer with citations → API on Cloud Run."
   }
+ ],
+ "terms": [
+  {
+   "term": "PKM",
+   "en": "Personal knowledge management: collecting and organising your own notes so you can find and reuse them.",
+   "zh": "個人知識管理：收集、整理自己的筆記，方便找到和重複使用。"
+  },
+  {
+   "term": "MVP",
+   "en": "Minimum viable product: the smallest version that solves the core problem.",
+   "zh": "最小可行產品：能解決核心問題的最小版本。"
+  },
+  {
+   "term": "Scope",
+   "en": "What the project will and will not do.",
+   "zh": "專案要做什麼、不做什麼。"
+  },
+  {
+   "term": "RAG",
+   "en": "Retrieval-augmented generation: find relevant text first, then let the LLM answer from it.",
+   "zh": "檢索增強生成：先找出相關的文字，再讓 LLM 根據這些文字回答。"
+  },
+  {
+   "term": "Citation",
+   "en": "A pointer to where an answer came from (file, heading, page).",
+   "zh": "指出答案出自哪裡（檔案、標題、頁碼）。"
+  }
  ]
 }

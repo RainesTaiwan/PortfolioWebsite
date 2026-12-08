@@ -44,5 +44,52 @@
    "q": "The embedding API returned 404. What was the cause and the fix?",
    "a": "The model was not available in the `global` location. It works in `asia-east1`, so pin that region."
   }
+ ],
+ "terms": [
+  {
+   "term": "Retrieval",
+   "en": "Finding the pieces of text most related to a question.",
+   "zh": "找出跟問題最相關的幾段文字。"
+  },
+  {
+   "term": "Chunk",
+   "en": "A small piece of a document, sized so it can be searched and fed to an LLM.",
+   "zh": "文件切出來的一小段，大小適合拿來搜尋和交給 LLM。"
+  },
+  {
+   "term": "Chunk overlap",
+   "en": "Text shared between neighbouring chunks so a sentence cut at a boundary keeps its context.",
+   "zh": "相鄰兩塊共用的文字，句子在邊界被切斷時不會失去上下文。"
+  },
+  {
+   "term": "Embedding",
+   "en": "A list of numbers representing the meaning of a text; similar meanings give similar lists.",
+   "zh": "代表一段文字意思的一串數字；意思相近，數字也相近。"
+  },
+  {
+   "term": "Vector / dimension",
+   "en": "A vector is a list of numbers; its dimension is how many numbers (gemini-embedding-001 here: 768).",
+   "zh": "向量就是一串數字；維度是有幾個數字（這裡 gemini-embedding-001 用 768）。"
+  },
+  {
+   "term": "Task type",
+   "en": "A hint to the embedding model about how the text will be used (RETRIEVAL_DOCUMENT vs RETRIEVAL_QUERY).",
+   "zh": "告訴 embedding 模型這段文字的用途（RETRIEVAL_DOCUMENT 或 RETRIEVAL_QUERY）。"
+  },
+  {
+   "term": "Cosine similarity",
+   "en": "How closely two vectors point the same way, from −1 to 1. Higher = closer meaning.",
+   "zh": "兩個向量方向有多接近，範圍 −1 到 1。越高 = 意思越接近。"
+  },
+  {
+   "term": "Top-k",
+   "en": "Keep only the k best-scoring results.",
+   "zh": "只留分數最高的前 k 筆。"
+  },
+  {
+   "term": "Vector database",
+   "en": "A store that keeps vectors and quickly finds the nearest ones to a query vector.",
+   "zh": "存放向量、能快速找出跟查詢向量最接近的那些的資料庫。"
+  }
  ]
 }

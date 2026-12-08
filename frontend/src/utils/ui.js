@@ -4,6 +4,7 @@ export const UI = {
   navLeetcode: { en: 'LeetCode', zh: 'LeetCode' },
   navFlashcards: { en: 'Flashcards', zh: '閃卡' },
   navCloud: { en: 'Cloud & AI', zh: 'Cloud & AI' },
+  navWiki: { en: 'Wiki', zh: 'Wiki' },
   navExperience: { en: 'Experience', zh: '經歷' },
   navProjects: { en: 'Projects', zh: '專案' },
   navSkills: { en: 'Skills', zh: '技能' },

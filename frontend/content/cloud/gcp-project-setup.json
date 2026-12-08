@@ -31,5 +31,32 @@
    "q": "Which gcloud command shows the active account and project?",
    "a": "`gcloud config list`."
   }
+ ],
+ "terms": [
+  {
+   "term": "Google Cloud project",
+   "en": "The container for everything you create in Google Cloud: resources, permissions and billing all belong to one project.",
+   "zh": "Google Cloud 裡所有東西的容器：資源、權限、帳單都屬於某一個專案。"
+  },
+  {
+   "term": "Billing account",
+   "en": "Where the charges of a project go (the credit card or invoice). A project without an active billing account cannot use paid services.",
+   "zh": "專案的費用記到哪裡（信用卡或發票）。沒連到有效帳單帳戶的專案，不能用要付費的服務。"
+  },
+  {
+   "term": "Budget alert",
+   "en": "An email when spending reaches a set percentage of a budget. It only warns — it does not stop anything.",
+   "zh": "花費到達預算的某個百分比時寄信通知。只會提醒，不會幫你停掉任何東西。"
+  },
+  {
+   "term": "gcloud CLI",
+   "en": "Google Cloud's command-line tool: create and manage resources by typing commands instead of clicking in the console.",
+   "zh": "Google Cloud 的命令列工具：打指令來建立和管理資源，不用在網頁上點。"
+  },
+  {
+   "term": "Git commit",
+   "en": "A saved snapshot of your files in a Git repository, with a message describing the change.",
+   "zh": "Git 版本庫裡的一次存檔快照，附一句說明改了什麼。"
+  }
  ]
 }

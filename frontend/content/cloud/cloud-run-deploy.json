@@ -31,5 +31,42 @@
    "q": "gcloud fails with CERTIFICATE_VERIFY_FAILED. What should you NOT do?",
    "a": "Do not turn off SSL verification. Retry the command (it was intermittent here) and check for network interception."
   }
+ ],
+ "terms": [
+  {
+   "term": "Container",
+   "en": "A packaged app plus everything it needs (runtime, libraries), so it runs the same everywhere.",
+   "zh": "把程式和它需要的一切（執行環境、套件）打包在一起，在哪裡跑都一樣。"
+  },
+  {
+   "term": "Container image",
+   "en": "The saved, read-only package a container is started from.",
+   "zh": "啟動容器用的、存好的唯讀套件。"
+  },
+  {
+   "term": "Cloud Run",
+   "en": "Google Cloud service that runs containers and gives them an HTTPS URL; it adds or removes instances with traffic.",
+   "zh": "Google Cloud 執行容器的服務，給一個 HTTPS 網址，會依流量自動增減台數。"
+  },
+  {
+   "term": "Cloud Build",
+   "en": "Google Cloud service that builds container images from source code.",
+   "zh": "Google Cloud 把原始碼建成容器映像的服務。"
+  },
+  {
+   "term": "Region",
+   "en": "A geographic location of Google data centers, e.g. asia-east1 = Taiwan.",
+   "zh": "Google 資料中心所在的地理位置，例如 asia-east1 = 台灣。"
+  },
+  {
+   "term": "Instance",
+   "en": "One running copy of your service. More traffic → more instances.",
+   "zh": "服務正在跑的一份。流量越大，台數越多。"
+  },
+  {
+   "term": "Scale to zero",
+   "en": "When no requests come in, Cloud Run can run zero instances, so you pay (almost) nothing while idle.",
+   "zh": "沒有請求時，Cloud Run 可以縮到 0 台，閒置時（幾乎）不花錢。"
+  }
  ]
 }

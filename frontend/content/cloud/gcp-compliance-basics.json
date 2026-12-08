@@ -36,5 +36,37 @@
    "q": "How do you answer \"where is my data stored?\" on Google Cloud?",
    "a": "Choose the region for each resource (e.g. asia-east1 in Taiwan) so data is stored and processed there."
   }
+ ],
+ "terms": [
+  {
+   "term": "Compliance",
+   "en": "Meeting the rules a business must follow (laws, regulators, industry standards) and being able to prove it.",
+   "zh": "符合企業必須遵守的規定（法律、主管機關、產業標準），而且能證明有做到。"
+  },
+  {
+   "term": "Shared responsibility model",
+   "en": "The cloud provider secures the infrastructure; the customer secures access, configuration and their data.",
+   "zh": "雲端業者負責基礎設施的安全；客戶負責存取權限、設定和自己的資料。"
+  },
+  {
+   "term": "Data residency",
+   "en": "Keeping data stored (and processed) in a specific country or region.",
+   "zh": "把資料存放（和處理）在指定的國家或區域。"
+  },
+  {
+   "term": "Encryption at rest",
+   "en": "Data is encrypted while stored on disk. On Google Cloud this is on by default.",
+   "zh": "資料存在磁碟上時是加密的。Google Cloud 預設就開啟。"
+  },
+  {
+   "term": "CMEK",
+   "en": "Customer-managed encryption keys: the customer creates and controls the key that protects the data.",
+   "zh": "客戶自管加密金鑰：保護資料的金鑰由客戶自己建立和控制。"
+  },
+  {
+   "term": "Cloud Audit Logs",
+   "en": "Records of who did what and when in a project (admin actions, and data access if enabled).",
+   "zh": "記錄專案裡誰在什麼時候做了什麼（管理操作；有開的話也包含資料存取）。"
+  }
  ]
 }

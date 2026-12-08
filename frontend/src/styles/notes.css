@@ -94,3 +94,7 @@
 .fcard .blank { background: var(--accent-soft); color: var(--accent); font-weight: 700; border-radius: 4px; padding: 0 3px; }
 .fcard .ans { background: var(--n-donebg); color: var(--text); font-weight: 700; border-radius: 4px; padding: 0 3px; outline: 2px solid var(--n-done); }
 .fcard code { font-family: var(--font-mono); font-size: 0.88em; background: var(--n-soft); padding: 1px 5px; border-radius: 5px; }
+
+/* wiki auto-links */
+a.wl { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
+a.wl:hover { color: var(--accent); text-decoration-style: solid; }

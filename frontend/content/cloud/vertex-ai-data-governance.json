@@ -31,5 +31,42 @@
    "q": "Which Vertex AI feature keeps prompts for 30 days with no way to turn it off?",
    "a": "Grounding with Google Search."
   }
+ ],
+ "terms": [
+  {
+   "term": "Data governance",
+   "en": "The rules for how data is collected, stored, used, shared and deleted.",
+   "zh": "資料怎麼收集、存放、使用、分享、刪除的規則。"
+  },
+  {
+   "term": "Training restriction",
+   "en": "Google's term: customer data is not used to train or fine-tune models without permission.",
+   "zh": "Google 的條款：沒有允許，不會用客戶資料訓練或微調模型。"
+  },
+  {
+   "term": "Fine-tuning",
+   "en": "Further training a model on your own examples to change its behaviour.",
+   "zh": "用自己的範例再訓練模型，改變它的行為。"
+  },
+  {
+   "term": "Data caching",
+   "en": "Temporarily keeping inputs so repeated requests are answered faster.",
+   "zh": "暫時保留輸入，讓重複的請求回答得更快。"
+  },
+  {
+   "term": "Zero data retention",
+   "en": "Configuring a service so it keeps none of your data after answering.",
+   "zh": "把服務設定成回答完就不保留你的任何資料。"
+  },
+  {
+   "term": "Abuse monitoring",
+   "en": "Logging prompts to detect use that breaks the usage policy.",
+   "zh": "記錄提示內容，用來偵測違反使用政策的行為。"
+  },
+  {
+   "term": "Grounding",
+   "en": "Making a model base its answer on given sources (e.g. Google Search results or your documents).",
+   "zh": "讓模型根據指定的來源（例如 Google 搜尋結果或你的文件）來回答。"
+  }
  ]
 }

@@ -40,5 +40,42 @@
    "q": "A scanned PDF returns no text. Why, and what is needed?",
    "a": "A scanned page is just an image with no text layer. It needs OCR (text recognition) first."
   }
+ ],
+ "terms": [
+  {
+   "term": "Ingestion",
+   "en": "Loading source files and turning them into searchable chunks with their source information.",
+   "zh": "把原始檔案讀進來，變成可搜尋的小段，並記住出處。"
+  },
+  {
+   "term": "Parsing",
+   "en": "Reading a file format and extracting its text and structure.",
+   "zh": "讀懂檔案格式，取出文字和結構。"
+  },
+  {
+   "term": "Heading path",
+   "en": "The chain of headings above a section, e.g. FIFO > Applicable goods — used as a citation.",
+   "zh": "某一段上面的標題串，例如「先進先出 > 適用商品」，可以拿來當引用。"
+  },
+  {
+   "term": "Text layer",
+   "en": "The actual text stored inside a PDF. Scanned PDFs only have images, no text layer.",
+   "zh": "PDF 裡實際存的文字。掃描的 PDF 只有圖片，沒有文字層。"
+  },
+  {
+   "term": "OCR",
+   "en": "Optical character recognition: turning text in an image into real text.",
+   "zh": "光學字元辨識：把圖片裡的字轉成真正的文字。"
+  },
+  {
+   "term": "ADC",
+   "en": "Application Default Credentials: how Google client libraries find credentials automatically (your gcloud login locally, the attached service account in the cloud).",
+   "zh": "應用程式預設憑證：Google 套件自動找憑證的方式（本機用你的 gcloud 登入，雲端用掛上的服務帳號）。"
+  },
+  {
+   "term": "Public access prevention",
+   "en": "A bucket setting that blocks making any object public.",
+   "zh": "bucket 的設定，禁止把任何物件設成公開。"
+  }
  ]
 }

@@ -16,8 +16,8 @@
   "zh": "關鍵字搜尋很精確但換個說法就找不到；向量搜尋懂意思，但一定會回傳東西。兩個都跑，再用 Reciprocal Rank Fusion 合併排名。"
  },
  "notes": {
-  "en": "1. **BM25** = Σ IDF × saturated term frequency. Rare terms (an error code like `E1024`) get a high IDF; long documents are normalised down. No shared term → score 0 → no result.\n2. **Tokenising Chinese** without a word segmenter: keep ASCII runs whole (`E1024`, `SKU-77812`) and split Chinese into character bigrams.\n3. **Vector search** ranks by cosine similarity — it always ranks every chunk, so irrelevant chunks still appear at the bottom of the top-k (in practice add a similarity threshold).\n4. **RRF**: score = Σ 1 / (60 + rank). It uses ranks, not raw scores, because BM25 scores (unbounded) and cosine (−1…1) are on different scales.\n5. **Run 1** (6 notes, 16 sentences, 295 tokens ≈ $0.00004) — \"How should food shipments be ordered?\": BM25 only matched the sentence containing \"food\"; vectors found the FIFO sentences. RRF put the \"food\" sentence first because it appeared in **both** lists — hybrid recalls more but does not always order best.\n6. **Run 2** — `E1024`, `SKU-77812`: both methods found the exact sentence on this small set; vectors also pulled in unrelated codes below it.\n7. **Next (D27)**: reranking — reorder the merged top-k by relevance to the question.",
-  "zh": "1. **BM25** = Σ IDF × 飽和的詞頻。罕見的詞（例如錯誤碼 `E1024`）IDF 高；長文件會被扣分。沒有共同的詞 → 0 分 → 不會出現在結果裡。\n2. **中文分詞**（不用分詞套件）：英數字串整段當一個詞（`E1024`、`SKU-77812`），中文切成相鄰兩字（bigram）。\n3. **向量搜尋**依餘弦相似度排序，**每一塊都一定會有名次**，所以不相關的也會出現在前 k 名的後段（實務上要加相似度門檻）。\n4. **RRF**：分數 = Σ 1 / (60 + 名次)。只用名次不用原始分數，因為 BM25 分數沒有上限、cosine 在 −1 到 1，尺度不同。\n5. **第一次測試**（6 份筆記、16 句、295 token ≈ $0.00004）「食品要怎麼安排出貨順序？」：BM25 只找到含「食品」那句；向量找到先進先出的句子。RRF 把「食品」那句排第 1，因為它**兩邊都有**——Hybrid 撈得比較全，但不一定排得最好。\n6. **第二次測試**「`E1024`」「`SKU-77812`」：在這麼小的資料上兩種方法都找到正確的句子；向量搜尋的後幾名是不相關的代碼。\n7. **下一步（D27）**：Reranking，把合併後的前幾名依問題相關性重排。"
+  "en": "**What hybrid search is**: one question, two searches. Keyword search (BM25) finds chunks that share the question's exact words; vector search finds chunks with the same meaning. Each returns a ranked list, and RRF merges the two lists into one.\n\n```\nquestion ─┬─ keyword search (BM25) ───────→ ranked list A ─┐\n          └─ vector search (embeddings) ──→ ranked list B ─┴─→ RRF merge → top-k → (D27 reranking) → Gemini\n```\n\n**When each one wins**: keyword search — exact strings such as error codes, SKUs, names; vector search — the same meaning in different words. Hybrid search tries to get both. (On our small D26 sample vector search also found the exact codes, so keyword search's advantage was not demonstrated.)\n\n**How it was built**:\n\n1. **BM25** = Σ IDF × saturated term frequency. Rare terms (an error code like `E1024`) get a high IDF; long documents are normalised down. No shared term → score 0 → no result.\n2. **Tokenising Chinese** without a word segmenter: keep ASCII runs whole (`E1024`, `SKU-77812`) and split Chinese into character bigrams.\n3. **Vector search** ranks by cosine similarity — it always ranks every chunk, so irrelevant chunks still appear at the bottom of the top-k (in practice add a similarity threshold).\n4. **RRF**: score = Σ 1 / (60 + rank). It uses ranks, not raw scores, because BM25 scores (unbounded) and cosine (−1…1) are on different scales.\n5. **Run 1** (6 notes, 16 sentences, 295 tokens ≈ $0.00004) — \"How should food shipments be ordered?\": BM25 only matched the sentence containing \"food\"; vectors found the FIFO sentences. RRF put the \"food\" sentence first because it appeared in **both** lists — hybrid recalls more but does not always order best.\n6. **Run 2** — `E1024`, `SKU-77812`: both methods found the exact sentence on this small set; vectors also pulled in unrelated codes below it.\n7. **Next (D27)**: reranking — reorder the merged top-k by relevance to the question.",
+  "zh": "**Hybrid search 是什麼**：一個問題，兩種搜尋。關鍵字搜尋（BM25）找出和問題有一樣字詞的段落；向量搜尋找出意思相同的段落。兩邊各回傳一份排名，再用 RRF 合併成一份。\n\n```\n問題 ─┬─ 關鍵字搜尋（BM25）──────→ 排名 A ─┐\n      └─ 向量搜尋（embedding）───→ 排名 B ─┴─→ RRF 合併 → 前 k 名 →（D27 Reranking）→ Gemini\n```\n\n**各自擅長什麼**：關鍵字搜尋：完全一樣的字串，例如錯誤碼、料號、名字；向量搜尋：意思一樣但用字不同。Hybrid search 想兩邊都顧到。（在 D26 的小資料上，向量搜尋也找到了正確的代碼，所以關鍵字搜尋的優勢這次沒有被證明。）\n\n**實作重點**：\n\n1. **BM25** = Σ IDF × 飽和的詞頻。罕見的詞（例如錯誤碼 `E1024`）IDF 高；長文件會被扣分。沒有共同的詞 → 0 分 → 不會出現在結果裡。\n2. **中文分詞**（不用分詞套件）：英數字串整段當一個詞（`E1024`、`SKU-77812`），中文切成相鄰兩字（bigram）。\n3. **向量搜尋**依餘弦相似度排序，**每一塊都一定會有名次**，所以不相關的也會出現在前 k 名的後段（實務上要加相似度門檻）。\n4. **RRF**：分數 = Σ 1 / (60 + 名次)。只用名次不用原始分數，因為 BM25 分數沒有上限、cosine 在 −1 到 1，尺度不同。\n5. **第一次測試**（6 份筆記、16 句、295 token ≈ $0.00004）「食品要怎麼安排出貨順序？」：BM25 只找到含「食品」那句；向量找到先進先出的句子。RRF 把「食品」那句排第 1，因為它**兩邊都有**——Hybrid 撈得比較全，但不一定排得最好。\n6. **第二次測試**「`E1024`」「`SKU-77812`」：在這麼小的資料上兩種方法都找到正確的句子；向量搜尋的後幾名是不相關的代碼。\n7. **下一步（D27）**：Reranking，把合併後的前幾名依問題相關性重排。"
  },
  "cards": [
   {
@@ -47,6 +47,63 @@
   {
    "q": "Why does vector search always return results, even unrelated ones?",
    "a": "Every chunk has some similarity to the question, so all of them get ranked. Keyword search gives 0 when no word matches. Add a minimum similarity to vector search."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Keyword search (lexical / sparse)",
+   "en": "Finds text that contains the same words as the question. Exact, but misses different wording with the same meaning.",
+   "zh": "找出含有和問題一樣字詞的文字。很精確，但意思一樣、用字不同就找不到。"
+  },
+  {
+   "term": "Vector search (semantic / dense)",
+   "en": "Finds text whose embedding is close to the question's embedding — matches meaning, not exact words.",
+   "zh": "找出 embedding 跟問題的 embedding 接近的文字：比的是意思，不是字面。"
+  },
+  {
+   "term": "Hybrid search",
+   "en": "Run keyword search and vector search, then merge the two ranked lists into one.",
+   "zh": "關鍵字搜尋和向量搜尋都跑，再把兩份排名合併成一份。"
+  },
+  {
+   "term": "BM25",
+   "en": "The standard scoring formula for keyword search (\"Best Matching 25\"): shared words score, rare words count more, long chunks are scored down.",
+   "zh": "關鍵字搜尋的標準計分公式（Best Matching 25）：有共同的字就加分，罕見的字加更多，太長的段落會被扣分。"
+  },
+  {
+   "term": "Term frequency (TF)",
+   "en": "How many times a word appears in a chunk. In BM25 extra repeats add less and less (saturation).",
+   "zh": "某個字在一段裡出現幾次。BM25 裡重複越多次，加分越少（飽和）。"
+  },
+  {
+   "term": "IDF",
+   "en": "Inverse document frequency: the fewer chunks contain a word, the higher its weight.",
+   "zh": "逆文件頻率：越少段落含有這個字，它的權重越高。"
+  },
+  {
+   "term": "k1 and b",
+   "en": "BM25 settings: k1 controls how fast repeated words stop adding score; b controls how much long chunks are penalised. Our demo used k1 = 1.5, b = 0.75.",
+   "zh": "BM25 的參數：k1 控制重複的字多快不再加分；b 控制長段落扣多少分。我們的 demo 用 k1 = 1.5、b = 0.75。"
+  },
+  {
+   "term": "Tokenization",
+   "en": "Splitting text into the units search works on. Chinese has no spaces, so our demo used character pairs (bigrams).",
+   "zh": "把文字切成搜尋用的單位。中文沒有空格，所以 demo 用相鄰兩字（bigram）。"
+  },
+  {
+   "term": "Bigram",
+   "en": "Two neighbouring characters, e.g. 先進先出 → 先進, 進先, 先出.",
+   "zh": "相鄰的兩個字，例如「先進先出」→「先進」「進先」「先出」。"
+  },
+  {
+   "term": "RRF",
+   "en": "Reciprocal Rank Fusion: merge ranked lists by adding 1 / (60 + rank) from each list a chunk appears in.",
+   "zh": "倒數排名融合：一段在每份清單裡得到 1 / (60 + 名次)，加總後排序。"
+  },
+  {
+   "term": "Recall vs precision",
+   "en": "Recall: did we find all the relevant chunks? Precision: are the chunks we returned actually relevant?",
+   "zh": "召回率：相關的有沒有都找到？精確率：回傳的是不是真的相關？"
   }
  ]
 }

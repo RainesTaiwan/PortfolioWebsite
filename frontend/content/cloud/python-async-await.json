@@ -35,5 +35,37 @@
    "q": "Does async make CPU-heavy work faster?",
    "a": "No. It helps when the program is waiting on I/O (network, disk), not when it is computing."
   }
+ ],
+ "terms": [
+  {
+   "term": "Synchronous vs asynchronous",
+   "en": "Synchronous: wait for each step to finish before the next. Asynchronous: start something, do other work while waiting.",
+   "zh": "同步：一步做完才做下一步。非同步：先開始，等待的時候去做別的事。"
+  },
+  {
+   "term": "Coroutine",
+   "en": "A function defined with async def; it can pause at await and resume later.",
+   "zh": "用 async def 定義的函式，可以在 await 暫停，之後再繼續。"
+  },
+  {
+   "term": "await",
+   "en": "Pause here until the result is ready; meanwhile other tasks run.",
+   "zh": "在這裡暫停等結果；等待時讓其他工作先跑。"
+  },
+  {
+   "term": "Event loop",
+   "en": "The scheduler in asyncio that decides which paused task runs next.",
+   "zh": "asyncio 裡的排程器，決定下一個要跑哪個暫停中的工作。"
+  },
+  {
+   "term": "asyncio.gather",
+   "en": "Runs several coroutines at the same time and waits for all of them.",
+   "zh": "同時跑好幾個協程，等全部完成。"
+  },
+  {
+   "term": "I/O-bound vs CPU-bound",
+   "en": "I/O-bound: mostly waiting (network, disk) — async helps. CPU-bound: mostly computing — async does not help.",
+   "zh": "I/O 密集：大多在等（網路、磁碟），async 有幫助。CPU 密集：大多在計算，async 沒幫助。"
+  }
  ]
 }

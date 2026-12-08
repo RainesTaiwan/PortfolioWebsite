@@ -7,6 +7,7 @@ import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
 import { problems } from '../../leetcode'
 import { topics } from '../../cloud'
+import { terms } from '../../wiki'
 import { projects, profile } from '../../data/profile'
 import j from '../../../content/journey.json'
 import pit from '../../../content/pitfalls.json'
@@ -38,6 +39,8 @@ function cards(): Record<string, Card> {
   for (const x of topics as any[]) {
     c[`cloud/${x.slug}`] = { kicker: `Day ${x.day} · Cloud & AI`, title: x.title.en, sub: x.tags.join(' · ') }
   }
+  c['wiki'] = { kicker: 'Wiki', title: 'Wiki', sub: `${terms.length} terms, one page each.` }
+  for (const t of terms as any[]) c[`wiki/${t.slug}`] = { kicker: 'Wiki', title: t.term, sub: t.en.length > 110 ? t.en.slice(0, 107) + '…' : t.en }
   for (const p of projects as any[]) {
     const en = (x: any) => (typeof x === 'string' ? x : x?.en ?? '')
     c[`projects/${p.id}`] = { kicker: 'Project', title: en(p.title), sub: en(p.summary) }
