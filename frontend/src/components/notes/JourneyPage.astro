@@ -5,8 +5,8 @@ import { topicByDay } from '../../cloud'
 import { t, href } from '../../utils/i18n'
 const { lang } = Astro.props
 const UI = {
-  en: { goal: 'Goal:', lead: (r) => `An 84-day plan with one goal: an offer as an ${r}. Two tracks move forward every day — A: coding and algorithms (Python, LeetCode); B: the blueprint (GCP, a cloud AI project, system design, résumé, interviews).`, leetcode: 'LeetCode visual notes', pitfalls: 'Pitfalls I hit', today: (n) => `Jump to today (D${n})`, progress: (p, d) => `${p}% done · deadline ${d}`, weeks: 'Weeks', a: 'A · Coding', b: 'B · Blueprint', status: { done: 'Done', now: 'In progress', todo: 'Upcoming' } },
-  zh: { goal: '目標：', lead: (r) => `84 天的學習地圖，目標只有一個：拿到 ${r}的 offer。每天兩條線同時前進——A 程式與演算法（Python、LeetCode）；B 藍圖（GCP、雲端 AI 專案、系統設計、履歷、面試）。`, leetcode: 'LeetCode 視覺化筆記', pitfalls: '踩過的坑', today: (n) => `跳到今天 D${n}`, progress: (p, d) => `已完成 ${p}% · 截止 ${d}`, weeks: '週次', a: 'A 程式', b: 'B 藍圖', status: { done: '完成', now: '進行中', todo: '未開始' } }
+  en: { goal: 'Goal:', lead: (r, n) => `A ${n}-day plan with one goal: an offer as an ${r}. Two tracks move forward every day — A: coding and algorithms (Python, LeetCode); B: the blueprint (GCP, a RAG Q&A built on this site's own notes, system design, résumé, interviews).`, leetcode: 'LeetCode visual notes', pitfalls: 'Pitfalls I hit', today: (n) => `Jump to today (D${n})`, progress: (p, d) => `${p}% done · deadline ${d}`, weeks: 'Weeks', a: 'A · Coding', b: 'B · Blueprint', status: { done: 'Done', now: 'In progress', todo: 'Upcoming' } },
+  zh: { goal: '目標：', lead: (r, n) => `${n} 天的學習地圖，目標只有一個：拿到 ${r}的 offer。每天兩條線同時前進——A 程式與演算法（Python、LeetCode）；B 藍圖（GCP、用這個網站的筆記做 RAG 問答、系統設計、履歷、面試）。`, leetcode: 'LeetCode 視覺化筆記', pitfalls: '踩過的坑', today: (n) => `跳到今天 D${n}`, progress: (p, d) => `已完成 ${p}% · 截止 ${d}`, weeks: '週次', a: 'A 程式', b: 'B 藍圖', status: { done: '完成', now: '進行中', todo: '未開始' } }
 }
 const ui = UI[lang]
 const doneN = j.days.filter((d) => d.day <= j.doneUntil).length
@@ -27,7 +27,7 @@ const weeks = Array.from({ length: 12 }, (_, i) => i + 1)
     <div>
       <p class="eyebrow">Road to an Offer</p>
       <h1>{ui.goal} <span>{t(j.goal, lang)}</span></h1>
-      <p>{ui.lead(t(j.roles, lang))}</p>
+      <p>{ui.lead(t(j.roles, lang), j.days.length)}</p>
       <p class="rule">{t(j.rule, lang)}</p>
       <div class="links">
         <a class="nbtn" href={href('/leetcode', lang)}>{ui.leetcode} →</a>
@@ -67,7 +67,7 @@ const weeks = Array.from({ length: 12 }, (_, i) => i + 1)
       </ol>
     </section>
   ))}
-  <div class="finish">D93 · {j.deadline} → {t(j.goal, lang)}</div>
+  <div class="finish">D{j.days[j.days.length - 1].day} · {j.deadline} → {t(j.goal, lang)}</div>
 </div>
 <style>
 .goal { background: #0f2a1a; color: #eafff1; border-radius: 20px; padding: clamp(22px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: center; }
