@@ -237,7 +237,8 @@
     "days": [
      "D23",
      "D24",
-     "D25"
+     "D25",
+     "D27"
     ]
    },
    "title": {
@@ -249,8 +250,8 @@
     "zh": "測試顯示 `FAIL ... got None`。"
    },
    "cause": {
-    "en": "A function without `return` returns `None`.",
-    "zh": "函式沒有 return，預設回傳 None。"
+    "en": "A function without `return` returns `None`. On D27 the review function still only had `pass`, so all three 238 tests got `None`.",
+    "zh": "沒有 `return` 的函式會回傳 `None`。D27 複習題的函式裡還只有 `pass`，所以 238 的三個測試都拿到 `None`。"
    },
    "fix": {
     "en": "Make sure the final `return` exists and is indented inside the function.",
