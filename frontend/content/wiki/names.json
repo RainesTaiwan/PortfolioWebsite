@@ -638,5 +638,49 @@
  "Offline deployment": {
   "en": "Offline = without a network connection.",
   "zh": "offline = 沒有網路連線。"
+ },
+ "WMS": {
+  "en": "Warehouse Management System.",
+  "zh": "Warehouse Management System（倉儲管理系統）。"
+ },
+ "WCS / WES": {
+  "en": "WCS = Warehouse Control System; WES = Warehouse Execution System.",
+  "zh": "WCS = Warehouse Control System；WES = Warehouse Execution System。"
+ },
+ "HighJump (Körber WMS)": {
+  "en": "A product name; Körber is the company that later acquired HighJump.",
+  "zh": "產品名稱；Körber 是後來收購 HighJump 的公司。"
+ },
+ "Integration gateway": {
+  "en": "Gateway = the entrance between two areas; everything passes through it.",
+  "zh": "gateway = 兩個區域之間的出入口，所有東西都從這裡經過。"
+ },
+ "Stored procedure": {
+  "en": "A procedure (set of steps) stored in the database.",
+  "zh": "存放（stored）在資料庫裡的一組步驟（procedure）。"
+ },
+ "SQL CLR": {
+  "en": "CLR = Common Language Runtime, the engine that runs .NET code.",
+  "zh": "CLR = Common Language Runtime，執行 .NET 程式的引擎。"
+ },
+ "EDI": {
+  "en": "Electronic Data Interchange.",
+  "zh": "Electronic Data Interchange（電子資料交換）。"
+ },
+ "Deadlock": {
+  "en": "Dead (nothing moves) + lock.",
+  "zh": "dead（動彈不得）+ lock（鎖）。"
+ },
+ "Idempotency": {
+  "en": "From Latin idem (\"same\") + potent (\"power\"): the same result however many times.",
+  "zh": "來自拉丁文 idem（相同）+ potent（力量）：做幾次結果都一樣。"
+ },
+ "Sorter / chute": {
+  "en": "Sorter = something that sorts; chute = a slide that items drop down.",
+  "zh": "sorter = 分類的東西；chute = 物品滑下去的滑道。"
+ },
+ "Job queue": {
+  "en": "A queue (line) of jobs waiting to run.",
+  "zh": "排隊等著執行的工作。"
  }
 }

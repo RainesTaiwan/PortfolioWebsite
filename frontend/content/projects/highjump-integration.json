@@ -1,0 +1,147 @@
+{
+ "id": "highjump-integration",
+ "architecture": "                    ┌──────── HighJump WMS (vendor product) ────────┐\n                    │ orders · inventory · inbound / outbound        │\n                    └──────────────▲────────────────────┬────────────┘\n                     upload cases  │                    │ read orders\n                     & documents   │                    ▼\n┌─ Warehouse execution (SQL Server) ─┐   ┌─ Integration gateway (SQL Server) ──┐\n│ sorter batches · chute assignment │   │ job queue (status, retry count)      │\n│ boxes / cases · ship IDs · labels │   │ SQL CLR (C#) → HTTP APIs             │\n│ daily reports                     │   │ every call logged · EDI / FTP files  │\n└───────────────────────────────────┘   └───┬─────────┬─────────┬──────────────┘\n                                            ▼         ▼         ▼\n                                    AGV system   e-commerce   ERP (SAP) · SMS / mail\n                                    orders, waves, shipping labels,\n                                    receipts, SKU  tracking numbers",
+ "interview": [
+  {
+   "q": {
+    "en": "HighJump is a full WMS. Why build a separate gateway and warehouse-execution layer around it?",
+    "zh": "HighJump 已經是完整的 WMS，為什麼還要在外面做 gateway 和倉儲執行層？"
+   },
+   "a": {
+    "en": "Its built-in functions were too rigid for the automation and the partners we had to connect. So HighJump stayed the system of record for orders and inventory, and the automation-specific work moved outside it: the gateway talks to the AGV system, e-commerce platforms, ERP and file-based partners, and the execution layer runs sorters, chutes, boxes and labels, sending results back to HighJump.",
+    "zh": "它內建的功能太死，配合不了我們要接的自動化設備和外部夥伴。所以 HighJump 仍是訂單和庫存的主系統，自動化相關的工作移到外面：gateway 負責跟 AGV 系統、電商平台、ERP、檔案交換的夥伴溝通；倉儲執行層負責分揀機、格口、裝箱和標籤，再把結果傳回 HighJump。"
+   },
+   "tradeoff": {
+    "en": "Gain: the vendor product stays close to standard, and integration logic changes on our schedule, not the vendor's. Cost: a second and third system to run and keep consistent with HighJump, and data now lives in two places, so every hand-off needs logs and reconciliation. Customizing inside the WMS is better when the changes are small and the vendor supports them.",
+    "zh": "得到：原廠產品維持接近標準版，整合邏輯照我們自己的節奏改，不用等原廠。代價：多了第二、第三個系統要維運，還要跟 HighJump 保持一致；資料分在兩個地方，每次交接都要有紀錄和對帳。改動小、原廠也支援的話，直接在 WMS 裡客製比較好。"
+   }
+  },
+  {
+   "q": {
+    "en": "The gateway is a SQL Server database with stored procedures and C# (SQL CLR). What are the pros and cons of putting integration logic in the database?",
+    "zh": "gateway 是用 SQL Server 的 stored procedure 加 C#（SQL CLR）做的。把整合邏輯放在資料庫裡，好處和壞處是什麼？"
+   },
+   "a": {
+    "en": "In this system, procedures read HighJump's data directly, build the XML or JSON request in SQL, and call external HTTP APIs through CLR assemblies — one procedure per interface, such as AGV orders, waves, receipts, SKU master and cancellations. Every call and its result are written to log tables.",
+    "zh": "在這套系統裡，程序直接讀 HighJump 的資料，用 SQL 組出 XML 或 JSON 請求，再透過 CLR 組件呼叫外部的 HTTP API。每個介面一個程序，例如 AGV 的訂單、波次、收貨、SKU 主檔和取消。每次呼叫和結果都寫進紀錄表。"
+   },
+   "tradeoff": {
+    "en": "Gain: no extra service layer, data is one query away, and transactions and logs sit next to the data. Cost: business logic is spread over hundreds of procedures that are hard to unit-test and version; slow HTTP calls run inside the database and can hold locks; CLR assemblies are binaries, so the code is not reviewable in the database project. A separate service with a queue is better once the logic grows or needs automated tests.",
+    "zh": "得到：不用多一層服務，資料一個查詢就拿得到，交易和紀錄都在資料旁邊。代價：業務邏輯分散在上百個程序裡，很難做單元測試和版本管理；很慢的 HTTP 呼叫在資料庫裡執行，可能長時間佔住鎖；CLR 組件是編譯好的檔案，資料庫專案裡看不到原始碼。邏輯一變多、或需要自動化測試時，獨立服務加佇列比較好。"
+   }
+  },
+  {
+   "q": {
+    "en": "How do you keep calls to external systems reliable?",
+    "zh": "呼叫外部系統，怎麼確保可靠？"
+   },
+   "a": {
+    "en": "Work goes through a job-queue table: each job has a status code, a retry count and timestamps, and every attempt is logged. Failed jobs can be found and re-run instead of being lost, and maintenance procedures clear finished files and archive old rows.",
+    "zh": "工作都經過一張 job queue 表：每筆工作有狀態碼、重試次數和時間戳記，每次嘗試都有紀錄。失敗的工作找得到、可以重跑，不會不見；另外有維護程序清掉已完成的檔案、把舊資料歸檔。"
+   },
+   "tradeoff": {
+    "en": "Gain: nothing is silently dropped, and support can see exactly which call failed and why. Cost: polling a table adds delay, status codes must be understood by everyone, and a job can run more than once — so each job must be safe to repeat (idempotent). A real message broker gives better delivery guarantees, at the cost of more infrastructure.",
+    "zh": "得到：不會默默掉資料，支援人員看得到哪一個呼叫失敗、為什麼失敗。代價：輪詢資料表會有延遲，狀態碼要每個人都看得懂；而且同一個工作可能執行不只一次，所以每個工作都必須可以安全重跑（冪等）。真正的訊息佇列有更好的送達保證，代價是基礎設施更多。"
+   }
+  },
+  {
+   "q": {
+    "en": "Tell me about a production problem you fixed in this system.",
+    "zh": "講一個你在這套系統裡修過的正式環境問題。"
+   },
+   "a": {
+    "en": "Jobs in the queue were failing with database deadlock errors and then stayed failed. I wrote a recovery procedure that finds today's and yesterday's jobs that failed with those deadlock error codes, copies them into an audit table first, and resets them to a state the scheduler picks up again.",
+    "zh": "queue 裡的工作會因為資料庫死結失敗，之後就一直停在失敗狀態。我寫了一個復原程序：找出今天和昨天因為這幾種死結錯誤碼失敗的工作，先複製到稽核表，再把它們重設成排程會重新處理的狀態。"
+   },
+   "tradeoff": {
+    "en": "Gain: deadlocks — which are usually temporary — no longer leave orders stuck, and every reset is traceable in the audit table. Cost: automatic re-runs are only safe if the job is idempotent, and resetting treats the symptom; reducing the deadlocks themselves (shorter transactions, consistent lock order) is the deeper fix.",
+    "zh": "得到：死結通常只是暫時的，現在不會再讓訂單卡住，而且每一次重設都能從稽核表追到。代價：自動重跑只有在工作是冪等的情況下才安全；而且重設只是處理症狀，真正的解法是減少死結本身（縮短交易、固定上鎖順序）。"
+   }
+  },
+  {
+   "q": {
+    "en": "What does the warehouse-execution layer do, and why separate it from the gateway?",
+    "zh": "倉儲執行層做什麼？為什麼跟 gateway 分開？"
+   },
+   "a": {
+    "en": "It runs the physical outbound work: it groups orders into sorter batches, assigns chutes, builds boxes and case IDs, generates ship IDs and label print records, and uploads finished cases and documents back to HighJump. The gateway, by contrast, only exchanges data with outside systems.",
+    "zh": "它負責實體的出貨作業：把訂單分成分揀機批次、分配格口、建立箱子和箱號、產生出貨編號和標籤列印紀錄，再把完成的箱子和單據上傳回 HighJump。相對的，gateway 只負責跟外部系統交換資料。"
+   },
+   "tradeoff": {
+    "en": "Gain: floor operations and partner integrations change for different reasons and at different times, so separating them limits the impact of each change. Cost: two databases that must agree on order and box status, and more hand-offs to monitor.",
+    "zh": "得到：現場作業和外部整合改動的原因、時間都不一樣，分開之後，每次改動影響的範圍比較小。代價：兩個資料庫要對訂單和箱子的狀態保持一致，要監控的交接點也比較多。"
+   }
+  },
+  {
+   "q": {
+    "en": "You have also built an event-driven flow engine. How would you compare the two approaches?",
+    "zh": "你也做過事件驅動的流程引擎，這兩種做法怎麼比較？"
+   },
+   "a": {
+    "en": "This gateway is database-centric: logic in procedures, a polled job table, logs in tables. The later automated warehouse control system is event-driven: a flow engine with templates in the database, message queues, a single router, sending only after commit, and integration tests with real containers.",
+    "zh": "這個 gateway 是以資料庫為中心：邏輯在程序裡、用輪詢的工作表、紀錄寫在表裡。後來做的自動化倉儲控制系統是事件驅動：流程範本存在資料庫的流程引擎、訊息佇列、單一路由者、commit 之後才送出，還有用真實容器跑的整合測試。"
+   },
+   "tradeoff": {
+    "en": "Database-centric is fast to build when the data already lives in one database and a small team knows SQL well. Event-driven costs more up front — a broker, more services, more infrastructure — but gives clearer routing, better delivery guarantees and code that can be tested automatically. The choice depends on how much the logic will grow and how often it must change safely.",
+    "zh": "資料本來就在同一個資料庫、小團隊又熟 SQL 的時候，以資料庫為中心做得最快。事件驅動一開始成本比較高（要有 broker、更多服務、更多基礎設施），但換來更清楚的路由、更好的送達保證，以及能自動測試的程式碼。要選哪一種，看邏輯會長多大、多常需要安全地修改。"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "term": "WMS",
+   "en": "Warehouse management system: the system of record for orders, inventory and locations.",
+   "zh": "倉儲管理系統：訂單、庫存、儲位的主系統。"
+  },
+  {
+   "term": "WCS / WES",
+   "en": "Warehouse control / execution system: the layer that turns WMS work into actions for machines and floor operations (conveyors, sorters, AGVs).",
+   "zh": "倉儲控制／執行系統：把 WMS 的工作轉成機器和現場作業（輸送帶、分揀機、AGV）實際動作的那一層。"
+  },
+  {
+   "term": "HighJump (Körber WMS)",
+   "en": "A commercial WMS product; now sold under the Körber name.",
+   "zh": "一套商用 WMS 產品，現在以 Körber 的名稱銷售。"
+  },
+  {
+   "term": "Integration gateway",
+   "en": "A layer that sits between a core system and outside systems, translating formats and handling calls, retries and logs.",
+   "zh": "放在核心系統和外部系統之間的一層，負責轉換格式、處理呼叫、重試和紀錄。"
+  },
+  {
+   "term": "Stored procedure",
+   "en": "A named block of SQL saved inside the database and run with EXEC.",
+   "zh": "存在資料庫裡、有名字的一段 SQL，用 EXEC 執行。"
+  },
+  {
+   "term": "SQL CLR",
+   "en": "SQL Server can run .NET (C#) code inside the database, called like a stored procedure.",
+   "zh": "SQL Server 可以在資料庫裡執行 .NET（C#）程式，呼叫方式跟 stored procedure 一樣。"
+  },
+  {
+   "term": "EDI",
+   "en": "Electronic data interchange: companies exchanging business documents (orders, shipping notices) in agreed file formats.",
+   "zh": "電子資料交換：公司之間用約定好的檔案格式交換商業文件（訂單、出貨通知）。"
+  },
+  {
+   "term": "Deadlock",
+   "en": "Two transactions each hold a lock the other needs, so neither can continue; the database kills one of them.",
+   "zh": "兩個交易各自握著對方需要的鎖，誰都無法繼續；資料庫會強制結束其中一個。"
+  },
+  {
+   "term": "Idempotency",
+   "en": "An operation is idempotent if running it twice has the same effect as running it once.",
+   "zh": "一個操作做兩次和做一次的結果一樣，就叫冪等。"
+  },
+  {
+   "term": "Sorter / chute",
+   "en": "A sorter is a machine that routes items to destinations; a chute is one destination lane (e.g. one store or carrier).",
+   "zh": "分揀機把物品送到不同的目的地；格口（chute）是其中一個目的地出口，例如一家門市或一個物流商。"
+  },
+  {
+   "term": "Job queue",
+   "en": "A table or service holding work items with a status, processed by a scheduler and retried on failure.",
+   "zh": "存放待辦工作（含狀態）的表或服務，由排程處理，失敗會重試。"
+  }
+ ]
+}

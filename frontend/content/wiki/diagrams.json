@@ -158,5 +158,16 @@
  "pgvector": "documents → embeddings → Postgres table (vector column)\nquery vector ──▶ \"top 4 most similar, similarity ≥ 0.75\"",
  "Tool calling": "user: \"move the pallet from A to B\"\nLLM  → call createMoveTask(source=A, target=B)\napp  → queues a normal flow request → returns \"queued\"\nLLM  → \"Your move task is queued.\"",
  "Audit log": "2026-07-15 10:31  user asked \"move pallet A→B\"  tool=createMoveTask  result=QUEUED",
- "Offline deployment": "build machine: docker build → docker save → app-<tag>.tar\ncopy to site:  scp app-<tag>.tar site-server:/tmp\nsite server:   docker load → replace container → verify the jar"
+ "Offline deployment": "build machine: docker build → docker save → app-<tag>.tar\ncopy to site:  scp app-<tag>.tar site-server:/tmp\nsite server:   docker load → replace container → verify the jar",
+ "WMS": "WMS knows: order SO-1001 needs 3× SKU-A from bin A1-01\n  ↓ tells\nWCS / WES: move tote, sort to chute 12, print label",
+ "WCS / WES": "WMS (what)      → \"ship order SO-1001\"\nWCS / WES (how) → conveyor route · sorter chute 12 · AGV pick-up\nmachines        → motors, sensors, robots",
+ "HighJump (Körber WMS)": "vendor WMS ── orders · inventory · locations\n   ▲ extend around it (gateway, execution layer)\n   instead of changing the product itself",
+ "Integration gateway": "core system ──▶ [gateway: map format · call API · retry · log] ──▶ partner A\n                                                              ──▶ partner B",
+ "Stored procedure": "CREATE PROCEDURE GetOrder @id INT AS\n  SELECT * FROM orders WHERE id = @id\nEXEC GetOrder 1001",
+ "SQL CLR": "EXEC CallAPI_ORDER ... ──▶ SQL Server runs C# assembly ──HTTP──▶ external API\n                          (code compiled into a .dll inside the database)",
+ "EDI": "company A ──order file (agreed format)──▶ FTP / API ──▶ company B\n          ◀──shipping notice file────────",
+ "Deadlock": "tx 1: locks row A, waits for row B\ntx 2: locks row B, waits for row A   → nobody moves\ndatabase picks a victim → that job fails → retry later",
+ "Idempotency": "\"set status = SHIPPED\"   run twice → still SHIPPED   ✔ idempotent\n\"stock = stock - 1\"      run twice → minus 2         ✘ not idempotent",
+ "Sorter / chute": "items ──▶ [ sorter ] ──▶ chute 1 (store A)\n                     ──▶ chute 2 (store B)\n                     ──▶ chute 3 (carrier C)",
+ "Job queue": "PID  job        status  retries\n101  send order  done    0\n102  send label  failed  3   ← visible, can be re-run\n103  send SKU    waiting 0"
 }
