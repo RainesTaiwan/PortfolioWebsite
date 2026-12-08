@@ -72,7 +72,7 @@
   "scope": "cs"
  },
  {
-  "term": "Bucket",
+  "term": "Hash bucket",
   "aliases": [
    "bucket",
    "buckets"

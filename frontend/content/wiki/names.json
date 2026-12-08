@@ -1,0 +1,562 @@
+{
+ "CI/CD": {
+  "en": "CI = Continuous Integration (merge and test code often); CD = Continuous Delivery / Deployment (release automatically).",
+  "zh": "CI = Continuous Integration（持續整合：常常合併並測試程式）；CD = Continuous Delivery／Deployment（持續交付／部署：自動發布）。"
+ },
+ "GitHub Actions": {
+  "en": "\"Actions\" = the automated steps GitHub runs for you.",
+  "zh": "「Actions」= GitHub 幫你執行的自動化動作。"
+ },
+ "Workflow / job": {
+  "en": "Workflow = the whole flow of work; job = one piece of work inside it.",
+  "zh": "workflow = 整個工作流程；job = 流程裡的一項工作。"
+ },
+ "pytest": {
+  "en": "py (Python) + test.",
+  "zh": "py（Python）+ test（測試）。"
+ },
+ "OIDC token": {
+  "en": "OIDC = OpenID Connect, an identity standard built on OAuth 2.0. Token = a piece of data that proves something (like a ticket).",
+  "zh": "OIDC = OpenID Connect，建立在 OAuth 2.0 上的身分標準。token = 用來證明某件事的一段資料（像一張票）。"
+ },
+ "Workload Identity Federation": {
+  "en": "Workload = a program doing work (here a CI job); identity federation = trusting identities issued by another system.",
+  "zh": "workload = 在工作的程式（這裡是 CI job）；identity federation（身分聯合）= 信任另一個系統發出的身分。"
+ },
+ "Pool / provider": {
+  "en": "Pool = a group (of outside identities); provider = the outside system that provides the identity (GitHub).",
+  "zh": "pool = 一群（外部身分）；provider = 提供身分的外部系統（GitHub）。"
+ },
+ "Attribute condition": {
+  "en": "Attribute = a field inside the token (e.g. repository); condition = a rule it must satisfy.",
+  "zh": "attribute（屬性）= token 裡的欄位（例如 repository）；condition（條件）= 必須符合的規則。"
+ },
+ "Secret Manager": {
+  "en": "Literal: a manager for secrets (keys, passwords).",
+  "zh": "字面意思：管理 secret（金鑰、密碼）的服務。"
+ },
+ "Service Account User role": {
+  "en": "The role that lets you be a \"user\" of a service account, i.e. act as it.",
+  "zh": "讓你成為某個服務帳號的「使用者」，也就是可以代表它的角色。"
+ },
+ "Container": {
+  "en": "From shipping containers: one standard box that fits any ship, truck or crane.",
+  "zh": "來自貨櫃：一個標準的箱子，哪艘船、哪台卡車、哪台吊車都能用。"
+ },
+ "Container image": {
+  "en": "Image = a saved snapshot (like a disk image) that containers are started from.",
+  "zh": "image（映像）= 存起來的快照（像磁碟映像），容器從它啟動。"
+ },
+ "Cloud Run": {
+  "en": "Literal: run (your container) in the cloud.",
+  "zh": "字面意思：在雲端 run（執行）你的容器。"
+ },
+ "Cloud Build": {
+  "en": "Literal: build (your code into an image) in the cloud.",
+  "zh": "字面意思：在雲端 build（建置）你的程式成映像。"
+ },
+ "Region": {
+  "en": "A geographic area. Google names them by area + number, e.g. asia-east1.",
+  "zh": "地理區域。Google 用「地區 + 編號」命名，例如 asia-east1。"
+ },
+ "Instance": {
+  "en": "One \"instance\" = one occurrence / copy.",
+  "zh": "一個 instance（實例）= 一份、一個複本。"
+ },
+ "Scale to zero": {
+  "en": "Scale = change the number of instances; to zero = all the way down to none.",
+  "zh": "scale = 調整台數；to zero = 一路減到 0 台。"
+ },
+ "Cloud Storage": {
+  "en": "Literal: storage in the cloud.",
+  "zh": "字面意思：雲端的儲存空間。"
+ },
+ "Bucket": {
+  "en": "A bucket you drop things into; in Cloud Storage, the container for objects.",
+  "zh": "可以把東西丟進去的水桶；在 Cloud Storage 指放物件的容器。"
+ },
+ "Object": {
+  "en": "\"Object storage\" stores each file as an object (data + metadata), not in a folder tree.",
+  "zh": "「物件儲存」把每個檔案存成一個物件（資料 + 中繼資料），而不是放在資料夾樹裡。"
+ },
+ "Prefix": {
+  "en": "Prefix = the beginning part of a name (pre- = before).",
+  "zh": "prefix（前綴）= 名稱開頭的部分（pre- = 在前面）。"
+ },
+ "Ingestion": {
+  "en": "From \"ingest\" = to take in (food). Here: take data into the system.",
+  "zh": "來自 ingest = 吃進去。這裡指把資料「吃進」系統。"
+ },
+ "Parsing": {
+  "en": "From Latin pars (\"part\"): break text into its parts to understand its structure.",
+  "zh": "來自拉丁文 pars（部分）：把文字拆成各部分來理解結構。"
+ },
+ "Heading path": {
+  "en": "Path = the route from the top heading down to this section, like a file path.",
+  "zh": "path（路徑）= 從最上層標題走到這一段的路線，像檔案路徑。"
+ },
+ "Text layer": {
+  "en": "Layer = a sheet on top of the page image that holds the real text.",
+  "zh": "layer（圖層）= 蓋在頁面圖片上、存放真正文字的一層。"
+ },
+ "OCR": {
+  "en": "Optical Character Recognition = recognising characters from an image (optical = by seeing).",
+  "zh": "Optical Character Recognition = 光學字元辨識（optical = 用「看」的）。"
+ },
+ "ADC": {
+  "en": "Application Default Credentials = the credentials an application uses by default.",
+  "zh": "Application Default Credentials = 應用程式預設使用的憑證。"
+ },
+ "Public access prevention": {
+  "en": "Literal: prevent public access.",
+  "zh": "字面意思：防止公開存取。"
+ },
+ "API": {
+  "en": "Application Programming Interface = the interface programs use to talk to an application.",
+  "zh": "Application Programming Interface = 應用程式介面：程式跟應用程式溝通的介面。"
+ },
+ "REST API": {
+  "en": "REST = Representational State Transfer (from Roy Fielding's 2000 dissertation).",
+  "zh": "REST = Representational State Transfer（表現層狀態轉移，出自 Roy Fielding 2000 年的博士論文）。"
+ },
+ "FastAPI": {
+  "en": "Fast + API: the framework's own name for \"fast to build, fast to run\".",
+  "zh": "Fast + API：框架自己取的名字，意思是「寫得快、跑得快」。"
+ },
+ "Virtual environment (venv)": {
+  "en": "venv = virtual environment: an environment that is separate but not a real separate machine.",
+  "zh": "venv = virtual environment（虛擬環境）：獨立的環境，但不是真的另一台機器。"
+ },
+ "Path parameter": {
+  "en": "Parameter that lives in the URL path.",
+  "zh": "放在網址路徑裡的參數。"
+ },
+ "Query parameter": {
+  "en": "Parameter in the query string (the part after ?).",
+  "zh": "放在 query string（? 後面那段）裡的參數。"
+ },
+ "JSON": {
+  "en": "JavaScript Object Notation: it started as JavaScript's way of writing objects; now used by every language.",
+  "zh": "JavaScript Object Notation：原本是 JavaScript 寫物件的方式，現在各種語言都用。"
+ },
+ "HTTP 422": {
+  "en": "HTTP status codes: 4xx = the client sent something wrong; 422 = Unprocessable Content.",
+  "zh": "HTTP 狀態碼：4xx = 用戶端送錯了；422 = Unprocessable Content（無法處理的內容）。"
+ },
+ "Uvicorn": {
+  "en": "A product name; the project does not explain it in the docs I checked (not verified).",
+  "zh": "產品名稱；我查到的官方文件沒有解釋名字由來（未查證）。"
+ },
+ "Compliance": {
+  "en": "From \"comply\" = to act according to a rule.",
+  "zh": "來自 comply = 依照規定做。"
+ },
+ "Shared responsibility model": {
+  "en": "Responsibility is shared (split) between provider and customer.",
+  "zh": "責任由雲端業者和客戶「共同分擔」。"
+ },
+ "Data residency": {
+  "en": "Residency = where something lives. Where the data \"lives\".",
+  "zh": "residency = 居住地。資料「住」在哪裡。"
+ },
+ "Encryption at rest": {
+  "en": "At rest = stored and not moving (vs \"in transit\" = moving over a network).",
+  "zh": "at rest = 存著、沒在移動（相對於 in transit = 在網路上傳輸）。"
+ },
+ "CMEK": {
+  "en": "Customer-Managed Encryption Keys.",
+  "zh": "Customer-Managed Encryption Keys（客戶自管加密金鑰）。"
+ },
+ "Cloud Audit Logs": {
+  "en": "Audit = an official check of records; logs = the records.",
+  "zh": "audit = 稽核（正式檢查紀錄）；logs = 紀錄。"
+ },
+ "Google Cloud project": {
+  "en": "Project = one piece of work with its own resources and budget.",
+  "zh": "project = 一項有自己資源和預算的工作。"
+ },
+ "Billing account": {
+  "en": "The account that gets billed (charged).",
+  "zh": "被 bill（收費）的帳戶。"
+ },
+ "Budget alert": {
+  "en": "An alert about your budget.",
+  "zh": "跟預算有關的警示。"
+ },
+ "gcloud CLI": {
+  "en": "gcloud = Google Cloud; CLI = Command-Line Interface.",
+  "zh": "gcloud = Google Cloud；CLI = Command-Line Interface（命令列介面）。"
+ },
+ "Git commit": {
+  "en": "Commit = to commit (record for good) a set of changes.",
+  "zh": "commit = 提交、正式記錄一組變更。"
+ },
+ "Keyword search (lexical / sparse)": {
+  "en": "Lexical = about words; sparse = most positions in its word vector are 0 (only the words that appear count).",
+  "zh": "lexical = 跟字詞有關；sparse（稀疏）= 它的字詞向量大部分是 0（只有出現的字有值）。"
+ },
+ "Vector search (semantic / dense)": {
+  "en": "Semantic = about meaning; dense = every number in the embedding has a value.",
+  "zh": "semantic = 跟意思有關；dense（稠密）= embedding 的每個數字都有值。"
+ },
+ "Hybrid search": {
+  "en": "Hybrid = a mix of two kinds.",
+  "zh": "hybrid = 兩種混在一起。"
+ },
+ "BM25": {
+  "en": "BM = Best Matching; 25 is just the model number in the BM family of formulas (siblings: BM11, BM15) — not a rank and not a percentage. Also called Okapi BM25, after the Okapi search system that first used it.",
+  "zh": "BM = Best Matching（最佳匹配）；25 只是 BM 系列公式的編號（同系列還有 BM11、BM15），不是第 25 名，也不是 25%。也叫 Okapi BM25，Okapi 是第一個使用它的搜尋系統。"
+ },
+ "Term frequency (TF)": {
+  "en": "TF = Term Frequency: how frequently a term (word) appears.",
+  "zh": "TF = Term Frequency：某個詞出現的頻率。"
+ },
+ "IDF": {
+  "en": "Inverse Document Frequency: \"inverse\" because a word in fewer documents gets a bigger weight.",
+  "zh": "Inverse Document Frequency（逆文件頻率）：叫「逆」是因為出現在越少文件的字，權重越大。"
+ },
+ "k1 and b": {
+  "en": "Parameter names from the formula; k1 sets term-frequency saturation, b sets length normalisation (b = 0 off, b = 1 full).",
+  "zh": "公式裡的參數名稱；k1 控制詞頻飽和，b 控制長度正規化（b = 0 不扣、b = 1 全扣）。"
+ },
+ "Tokenization": {
+  "en": "Tokenize = cut text into tokens (units).",
+  "zh": "tokenize = 把文字切成 token（單位）。"
+ },
+ "Bigram": {
+  "en": "Bi = two; gram = a written unit. Part of the n-gram family (unigram, bigram, trigram).",
+  "zh": "bi = 二；gram = 書寫單位。屬於 n-gram 家族（unigram、bigram、trigram）。"
+ },
+ "RRF": {
+  "en": "Reciprocal Rank Fusion: reciprocal = 1/x of the rank; fusion = merging lists.",
+  "zh": "Reciprocal Rank Fusion：reciprocal = 名次的倒數（1/x）；fusion = 合併清單。"
+ },
+ "Recall vs precision": {
+  "en": "Recall = how much you can recall (bring back) of what exists; precision = how exact what you brought back is.",
+  "zh": "recall = 能「召回」多少存在的東西；precision = 召回的東西有多準。"
+ },
+ "IAM": {
+  "en": "Identity and Access Management.",
+  "zh": "Identity and Access Management（身分與存取管理）。"
+ },
+ "Principal": {
+  "en": "Security term for \"the one acting\": who is making the request.",
+  "zh": "資安用語，指「行動的主體」：是誰發出請求。"
+ },
+ "Role": {
+  "en": "Like a job role: a set of things that role may do.",
+  "zh": "像職位：這個角色被允許做的一組事情。"
+ },
+ "Service account": {
+  "en": "An account for a service (program), not for a person.",
+  "zh": "給 service（程式）用的帳號，不是給人用的。"
+ },
+ "Least privilege": {
+  "en": "Privilege = a right/permission; least = the minimum.",
+  "zh": "privilege = 權限；least = 最少。"
+ },
+ "HTTP 403": {
+  "en": "4xx = client-side problem; 403 = Forbidden.",
+  "zh": "4xx = 用戶端的問題；403 = Forbidden（禁止）。"
+ },
+ "BigQuery": {
+  "en": "Big (large data) + query.",
+  "zh": "Big（大量資料）+ query（查詢）。"
+ },
+ "Dataset": {
+  "en": "A set of data (tables).",
+  "zh": "一組資料（資料表）。"
+ },
+ "On-demand pricing": {
+  "en": "On demand = pay when you use it, no reservation.",
+  "zh": "on demand = 用了才付錢，不用預約。"
+ },
+ "PKM": {
+  "en": "Personal Knowledge Management.",
+  "zh": "Personal Knowledge Management（個人知識管理）。"
+ },
+ "MVP": {
+  "en": "Minimum Viable Product: minimum = smallest; viable = able to work and be useful.",
+  "zh": "Minimum Viable Product：minimum = 最小；viable = 可行、能用。"
+ },
+ "Scope": {
+  "en": "Scope = the range something covers (like a scope's field of view).",
+  "zh": "scope = 涵蓋的範圍（像望遠鏡看得到的視野）。"
+ },
+ "RAG": {
+  "en": "Retrieval-Augmented Generation: generation (writing the answer) augmented (strengthened) by retrieval (finding sources).",
+  "zh": "Retrieval-Augmented Generation：用 retrieval（檢索）來 augment（增強）generation（生成答案）。"
+ },
+ "Citation": {
+  "en": "From \"cite\" = to quote or point to a source.",
+  "zh": "來自 cite = 引用、指出來源。"
+ },
+ "Synchronous vs asynchronous": {
+  "en": "Syn- = together, chronos = time: steps happen in lockstep. A- = not: steps do not wait for each other.",
+  "zh": "syn- = 一起、chronos = 時間：步驟同步進行。a- = 不：步驟不互相等待。"
+ },
+ "Coroutine": {
+  "en": "Co- (together) + routine (a function): routines that take turns cooperatively.",
+  "zh": "co-（一起）+ routine（函式）：輪流合作執行的函式。"
+ },
+ "await": {
+  "en": "Literal: wait for (a result).",
+  "zh": "字面意思：等待（結果）。"
+ },
+ "Event loop": {
+  "en": "A loop that keeps checking for events (a task is ready) and runs the next one.",
+  "zh": "一直檢查事件（某個工作準備好了）並執行下一個的迴圈。"
+ },
+ "asyncio.gather": {
+  "en": "asyncio = async I/O library; gather = collect the results of several tasks.",
+  "zh": "asyncio = 非同步 I/O 函式庫；gather = 把好幾個工作的結果收集起來。"
+ },
+ "I/O-bound vs CPU-bound": {
+  "en": "I/O = Input/Output; bound = limited by. Which resource limits the speed.",
+  "zh": "I/O = Input/Output（輸入輸出）；bound = 受限於。速度被哪個資源卡住。"
+ },
+ "Retrieval": {
+  "en": "From \"retrieve\" = to fetch back.",
+  "zh": "來自 retrieve = 取回。"
+ },
+ "Chunk": {
+  "en": "A chunk = a piece / a lump.",
+  "zh": "chunk = 一塊、一段。"
+ },
+ "Chunk overlap": {
+  "en": "Overlap = the part two pieces have in common.",
+  "zh": "overlap = 兩塊重疊的部分。"
+ },
+ "Embedding": {
+  "en": "Embed = to place inside: text is placed into a space of numbers (vector space).",
+  "zh": "embed = 嵌入：把文字放進一個數字空間（向量空間）裡。"
+ },
+ "Vector / dimension": {
+  "en": "Vector (math) = an ordered list of numbers; dimension = how many numbers it has.",
+  "zh": "vector（向量，數學）= 一串有順序的數字；dimension（維度）= 有幾個數字。"
+ },
+ "Task type": {
+  "en": "The type of task the embedding is for.",
+  "zh": "這個 embedding 要做的任務類型。"
+ },
+ "Cosine similarity": {
+  "en": "Cosine = the trigonometry function of the angle between two vectors; cos 0° = 1 means same direction.",
+  "zh": "cosine = 兩個向量夾角的三角函數；cos 0° = 1 代表方向相同。"
+ },
+ "Top-k": {
+  "en": "k = a number you choose; top-k = the best k results.",
+  "zh": "k = 自己決定的數字；top-k = 最好的 k 筆。"
+ },
+ "Vector database": {
+  "en": "A database made for storing and searching vectors.",
+  "zh": "專門存放和搜尋向量的資料庫。"
+ },
+ "Reranking": {
+  "en": "Re- (again) + ranking: rank a second time.",
+  "zh": "re-（再一次）+ ranking（排名）：再排一次。"
+ },
+ "Candidate": {
+  "en": "From Latin candidatus: someone up for selection. Here: a result waiting to be picked.",
+  "zh": "來自拉丁文 candidatus：等待被選的人。這裡指等著被挑選的結果。"
+ },
+ "Two-stage retrieval": {
+  "en": "Retrieval done in two stages (steps).",
+  "zh": "分兩個 stage（階段）做檢索。"
+ },
+ "Bi-encoder vs cross-encoder": {
+  "en": "Bi- = two (two separate encoders); cross = the question and the chunk cross into one input. Encoder = model that turns text into numbers.",
+  "zh": "bi- = 二（兩個分開的編碼器）；cross = 問題和段落「交叉」成一個輸入。encoder = 把文字轉成數字的模型。"
+ },
+ "Relevance score": {
+  "en": "A score for relevance (how related it is).",
+  "zh": "相關程度的分數。"
+ },
+ "topN": {
+  "en": "The top N results (N = how many).",
+  "zh": "前 N 名的結果（N = 幾筆）。"
+ },
+ "Latency": {
+  "en": "From Latin latere, \"to lie hidden\": the delay before the response appears.",
+  "zh": "來自拉丁文 latere（隱藏）：回應出現前的那段延遲。"
+ },
+ "Ranking API": {
+  "en": "An API that ranks (orders) records.",
+  "zh": "用來 rank（排名）資料的 API。"
+ },
+ "Data governance": {
+  "en": "Governance = the rules and who decides them.",
+  "zh": "governance（治理）= 規則，以及由誰決定規則。"
+ },
+ "Training restriction": {
+  "en": "A restriction (limit) on using data for training.",
+  "zh": "限制資料被拿去訓練。"
+ },
+ "Fine-tuning": {
+  "en": "From tuning an instrument or radio: small adjustments to an existing model.",
+  "zh": "來自調音、調收音機：在既有模型上做小幅調整。"
+ },
+ "Data caching": {
+  "en": "Cache = a hidden store (from French cacher, \"to hide\"), kept nearby for quick access.",
+  "zh": "cache = 藏東西的地方（法文 cacher = 藏），放在附近方便快速拿。"
+ },
+ "Zero data retention": {
+  "en": "Retention = keeping; zero = keeping none.",
+  "zh": "retention = 保留；zero = 一點都不留。"
+ },
+ "Abuse monitoring": {
+  "en": "Monitoring (watching) for abuse (misuse).",
+  "zh": "監看（monitoring）濫用（abuse）。"
+ },
+ "Grounding": {
+  "en": "Like a wire to the ground: keeps the answer connected to real sources instead of floating.",
+  "zh": "像電線接地：讓答案連在真實來源上，不會亂飄。"
+ },
+ "Vertex AI": {
+  "en": "Product name; Google does not explain \"Vertex\" in the docs I checked (not verified). A vertex in math is a corner point.",
+  "zh": "產品名稱；我查到的 Google 文件沒解釋「Vertex」（未查證）。數學上 vertex 是頂點。"
+ },
+ "Gemini": {
+  "en": "Product name; Gemini is Latin for \"twins\" (the constellation). Google's own reason for the name: not verified.",
+  "zh": "產品名稱；Gemini 是拉丁文的「雙子」（雙子座）。Google 取這個名字的理由：未查證。"
+ },
+ "LLM": {
+  "en": "Large Language Model.",
+  "zh": "Large Language Model（大型語言模型）。"
+ },
+ "Token": {
+  "en": "Token = a small sign or piece (like a game token).",
+  "zh": "token = 小記號、小片（像遊戲代幣）。"
+ },
+ "Input / output tokens": {
+  "en": "Tokens that go in (input) and come out (output).",
+  "zh": "進去的（input）和出來的（output）token。"
+ },
+ "Thinking tokens": {
+  "en": "Tokens used for the model's thinking (reasoning) step.",
+  "zh": "模型「思考」（推理）時用掉的 token。"
+ },
+ "SDK": {
+  "en": "Software Development Kit.",
+  "zh": "Software Development Kit（軟體開發套件）。"
+ },
+ "VPC": {
+  "en": "Virtual Private Cloud.",
+  "zh": "Virtual Private Cloud（虛擬私有雲）。"
+ },
+ "VPC Service Controls": {
+  "en": "The name contains VPC, but it protects Google-managed services (APIs such as Cloud Storage and BigQuery), not only VPC networks. Why Google chose this name: not verified.",
+  "zh": "名字有 VPC，但它保護的是 Google 代管的服務（Cloud Storage、BigQuery 等 API），不只是 VPC 網路。Google 為什麼這樣命名：未查證。"
+ },
+ "Service perimeter": {
+  "en": "Perimeter = the outer boundary (Greek peri \"around\" + metron \"measure\").",
+  "zh": "perimeter = 外圍邊界（希臘文 peri「周圍」+ metron「測量」）。"
+ },
+ "Data exfiltration": {
+  "en": "Exfiltrate = military term for leaving enemy territory secretly; here, data sneaking out.",
+  "zh": "exfiltrate = 軍事用語，偷偷撤出敵區；這裡指資料被偷偷帶出去。"
+ },
+ "Organization": {
+  "en": "Google Cloud's name for the top node that represents a company.",
+  "zh": "Google Cloud 用來代表一間公司的最上層節點名稱。"
+ },
+ "Access level": {
+  "en": "A level (condition) a request must meet to get access.",
+  "zh": "請求要符合的條件等級，才能存取。"
+ },
+ "Big-O notation": {
+  "en": "O stands for \"order\" (of growth), from German Ordnung; notation popularised by Bachmann and Landau.",
+  "zh": "O 代表 order（成長的階），來自德文 Ordnung；由 Bachmann 和 Landau 推廣的寫法。"
+ },
+ "Hash table": {
+  "en": "Hash = to chop and mix (like hash browns): the key is mixed into a number.",
+  "zh": "hash = 切碎攪拌（像薯餅 hash browns）：把 key 攪成一個數字。"
+ },
+ "Hash set": {
+  "en": "A set built on a hash table.",
+  "zh": "用雜湊表做的集合。"
+ },
+ "Hash map": {
+  "en": "A map (key → value) built on a hash table.",
+  "zh": "用雜湊表做的 map（key → value 對應表）。"
+ },
+ "Hash collision": {
+  "en": "Collision = two keys \"crash\" into the same slot.",
+  "zh": "collision = 兩個 key「撞」到同一格。"
+ },
+ "Separate chaining": {
+  "en": "Each slot keeps a separate chain (linked list) of its keys.",
+  "zh": "每一格各自有一條 chain（鏈，鏈結串列）放它的 key。"
+ },
+ "Hash bucket": {
+  "en": "A bucket that collects everything landing in one slot.",
+  "zh": "把落在同一格的東西都收進來的水桶。"
+ },
+ "Bucket sort": {
+  "en": "Sort by first dropping items into buckets.",
+  "zh": "先把東西丟進 bucket 再排序。"
+ },
+ "Stack": {
+  "en": "Like a stack of plates: you take the top one first.",
+  "zh": "像一疊盤子：先拿最上面那個。"
+ },
+ "Queue": {
+  "en": "Like a line of people (queue = line in British English; from French \"tail\").",
+  "zh": "像排隊（英式英文 queue = 排隊的隊伍；來自法文「尾巴」）。"
+ },
+ "Deque": {
+  "en": "Double-Ended QUEue; pronounced \"deck\".",
+  "zh": "Double-Ended QUEue（雙端佇列）；唸作 \"deck\"。"
+ },
+ "Linked list": {
+  "en": "A list whose items are linked by pointers.",
+  "zh": "項目用指標「連」在一起的清單。"
+ },
+ "Fast and slow pointers": {
+  "en": "Two pointers, one moving fast and one slow (also called tortoise and hare).",
+  "zh": "兩個指標，一快一慢（也叫龜兔賽跑法）。"
+ },
+ "Binary tree": {
+  "en": "Binary = two: each node has at most two children. Tree = it branches like an upside-down tree.",
+  "zh": "binary = 二：每個節點最多兩個子節點。tree = 像倒過來的樹一樣分岔。"
+ },
+ "Node": {
+  "en": "From Latin nodus, \"knot\": a point where links meet.",
+  "zh": "來自拉丁文 nodus（結）：連結交會的點。"
+ },
+ "Leaf": {
+  "en": "Tree metaphor: the end of a branch.",
+  "zh": "樹的比喻：樹枝的末端。"
+ },
+ "Recursion": {
+  "en": "From Latin recurrere, \"to run back\": the function runs back into itself.",
+  "zh": "來自拉丁文 recurrere（跑回來）：函式又跑回自己。"
+ },
+ "Base case": {
+  "en": "The base (bottom) the recursion stands on — where it stops.",
+  "zh": "遞迴的「底」，在這裡停下來。"
+ },
+ "DFS": {
+  "en": "Depth-First Search: go deep first.",
+  "zh": "Depth-First Search（深度優先搜尋）：先往深處走。"
+ },
+ "BFS": {
+  "en": "Breadth-First Search: go wide (one level at a time) first.",
+  "zh": "Breadth-First Search（廣度優先搜尋）：先往寬處走（一次一層）。"
+ },
+ "Preorder / inorder / postorder": {
+  "en": "Pre = before, in = between, post = after: when the node itself is visited relative to its children.",
+  "zh": "pre = 之前、in = 中間、post = 之後：自己相對於子節點什麼時候被拜訪。"
+ },
+ "Prefix / suffix product": {
+  "en": "Prefix = the front part, suffix = the back part; product = result of multiplying.",
+  "zh": "prefix = 前段、suffix = 後段；product = 乘積。"
+ },
+ "Anagram": {
+  "en": "Greek ana- (\"back, again\") + gramma (\"letter\"): the letters rearranged.",
+  "zh": "希臘文 ana-（再一次）+ gramma（字母）：字母重新排列。"
+ },
+ "Tuple": {
+  "en": "From quintuple, sextuple, … n-tuple: a group of n items.",
+  "zh": "來自 quintuple（五個一組）、sextuple…… n-tuple：n 個一組。"
+ }
+}

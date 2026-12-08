@@ -17,8 +17,8 @@ const rel = related(term, lang)
 const linkedFrom = terms.filter((x) => x.slug !== term.slug && related(x, 'en').some((r) => r.slug === term.slug))
 const pages = backlinks[term.slug] || []
 const ui = {
-  en: { wiki: 'Wiki', other: lang === 'zh' ? '' : 'In Chinese', area: term.scope === 'cs' ? 'Algorithms & data structures' : 'Cloud & AI', aka: 'Also matched as', rel: 'Related terms', from: 'Terms that link here', pages: 'Used in lessons', none: 'Not used in a lesson yet.' },
-  zh: { wiki: 'Wiki', other: '', area: term.scope === 'cs' ? '演算法與資料結構' : 'Cloud & AI', aka: '文中會連到這頁的寫法', rel: '相關名詞', from: '連到這頁的名詞', pages: '出現在這些課程', none: '還沒有課程用到。' }
+  en: { wiki: 'Wiki', other: lang === 'zh' ? '' : 'In Chinese', area: term.scope === 'cs' ? 'Algorithms & data structures' : 'Cloud & AI', aka: 'Also matched as', name: 'About the name', rel: 'Related terms', from: 'Terms that link here', pages: 'Used in lessons', none: 'Not used in a lesson yet.' },
+  zh: { wiki: 'Wiki', other: '', area: term.scope === 'cs' ? '演算法與資料結構' : 'Cloud & AI', aka: '文中會連到這頁的寫法', name: '名稱由來', rel: '相關名詞', from: '連到這頁的名詞', pages: '出現在這些課程', none: '還沒有課程用到。' }
 }[lang]
 ---
 <Base lang={lang} path={`/wiki/${term.slug}`} title={`${term.term} — Wiki`} description={def}>
@@ -27,6 +27,7 @@ const ui = {
     <h1>{term.term}</h1>
     <p class="def" set:html={body} />
     {lang === 'zh' ? <p class="alt" lang="en">{term.en}</p> : <p class="alt" lang="zh-Hant">{term.zh}</p>}
+    {term.name && (<section class="name"><h2>{ui.name}</h2><p>{lang === 'zh' ? term.name.zh : term.name.en}</p></section>)}
     <p class="hint">{ui.aka}: {term.aliases.map((a) => <code>{a}</code>)}</p>
     {rel.length > 0 && (<section><h2>{ui.rel}</h2><div class="chips">{rel.map((r) => <a class="chip" href={href(`/wiki/${r.slug}`, lang)}>{r.term}</a>)}</div></section>)}
     {linkedFrom.length > 0 && (<section><h2>{ui.from}</h2><div class="chips">{linkedFrom.map((r) => <a class="chip" href={href(`/wiki/${r.slug}`, lang)}>{r.term}</a>)}</div></section>)}
@@ -41,6 +42,9 @@ const ui = {
 .def { font-size: 19px; line-height: 1.7; }
 .alt { color: var(--muted); margin-top: 8px; }
 .hint code { margin: 0 4px; }
+.wiki .name { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 8px; }
+.wiki .name h2 { margin-bottom: 4px; }
+.wiki .name p { margin: 0; }
 .wiki section { margin-top: 28px; }
 .wiki h2 { font-size: 16px; margin-bottom: 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

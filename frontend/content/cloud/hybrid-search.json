@@ -67,8 +67,8 @@
   },
   {
    "term": "BM25",
-   "en": "The standard scoring formula for keyword search: shared words score, rare words count more, long chunks are scored down. Name: \"BM\" = Best Matching, and 25 is just the model number in the BM family of formulas (siblings: BM11, BM15) — it is not a rank and not a percentage. Also called Okapi BM25, after the Okapi search system that first used it.",
-   "zh": "關鍵字搜尋的標準計分公式：有共同的字就加分，罕見的字加更多，太長的段落會被扣分。名字：「BM」= Best Matching（最佳匹配），25 只是 BM 這一系列公式裡的編號（同系列還有 BM11、BM15），不是第 25 名，也不是 25%。也叫 Okapi BM25，Okapi 是第一個使用它的搜尋系統。"
+   "en": "The standard scoring formula for keyword search: shared words score, rare words count more, long chunks are scored down.",
+   "zh": "關鍵字搜尋的標準計分公式：有共同的字就加分，罕見的字加更多，太長的段落會被扣分。"
   },
   {
    "term": "Term frequency (TF)",

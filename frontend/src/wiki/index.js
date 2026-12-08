@@ -3,6 +3,7 @@
 import { topics } from '../cloud'
 import cs from '../../content/wiki/cs.json'
 import aliasMap from '../../content/wiki/aliases.json'
+import names from '../../content/wiki/names.json'
 import { esc } from '../utils/md'
 
 export const slugify = (s) =>
@@ -22,7 +23,7 @@ const bySlug = {}
 function add(t) {
   const slug = slugify(t.term)
   if (bySlug[slug]) { bySlug[slug].topics.push(...t.topics); return }
-  const e = { ...t, slug, aliases: t.aliases || aliasMap[t.term] || defaultAliases(t.term) }
+  const e = { ...t, slug, name: names[t.term] || null, aliases: t.aliases || aliasMap[t.term] || defaultAliases(t.term) }
   bySlug[slug] = e
   terms.push(e)
 }
