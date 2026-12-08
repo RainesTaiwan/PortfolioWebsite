@@ -17,7 +17,7 @@
  "Two-stage retrieval": "stage 1 (fast, cheap)     stage 2 (slow, precise)\n10,000 ──▶ 30            30 ──▶ 5\n keyword + vector         reranker\n\nReal world: hiring  résumé screen (stage 1) → interviews (stage 2)",
  "Relevance score": "question: \"how should food shipments be ordered?\"\n  \"FIFO: first received ships first\"   0.92  ████████████\n  \"food must be checked on arrival\"    0.41  █████\n  \"AGV error E1024 means low battery\"  0.02  ▏",
  "topN": "rerank 30 records, topN = 5\n  → returns #1 … #5 only (all 30 were still scored)",
- "Latency": "request ─────────────────────────▶ response\n        |search 80ms|rerank 120ms|LLM 900ms|\n        └──────── latency ≈ 1.1 s ─────────┘   (illustrative numbers)",
+ "Latency": "request ─────────────────────────▶ response\n        |search 80ms|rerank 120ms|LLM 900ms|\n        └──────── latency ≈ 1.1 s ─────────┘   (example numbers)",
  "Ranking API": "POST .../rankingConfigs/default_ranking_config:rank\n  query:   \"how should food shipments be ordered?\"\n  records: [{id:\"1\", content:\"...\"}, {id:\"2\", ...}, ...]  ≤ 1,000\n  topN:    5\n◀── records sorted, each with score 0..1",
  "Chunk": "note (600 chars)\n┌──────────┬──────────┬──────────┐\n│ chunk 1  │ chunk 2  │ chunk 3  │  each small enough to search\n└──────────┴──────────┴──────────┘  and to paste into the LLM prompt",
  "Chunk overlap": "size 40, overlap 10\n  chunk 1: [0 ......................... 40)\n  chunk 2:                  [30 ......................... 70)\n                            └─ 10 chars shared ─┘\na sentence cut at 40 still appears whole in chunk 2",

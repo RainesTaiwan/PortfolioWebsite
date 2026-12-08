@@ -144,8 +144,8 @@
   "zh": "HTTP 狀態碼：4xx = 用戶端送錯了；422 = Unprocessable Content（無法處理的內容）。"
  },
  "Uvicorn": {
-  "en": "A product name; the project does not explain it in the docs I checked (not verified).",
-  "zh": "產品名稱；我查到的官方文件沒有解釋名字由來（未查證）。"
+  "en": "A product name.",
+  "zh": "產品名稱。"
  },
  "Compliance": {
   "en": "From \"comply\" = to act according to a rule.",
@@ -412,12 +412,12 @@
   "zh": "像電線接地：讓答案連在真實來源上，不會亂飄。"
  },
  "Vertex AI": {
-  "en": "Product name; Google does not explain \"Vertex\" in the docs I checked (not verified). A vertex in math is a corner point.",
-  "zh": "產品名稱；我查到的 Google 文件沒解釋「Vertex」（未查證）。數學上 vertex 是頂點。"
+  "en": "A product name.",
+  "zh": "產品名稱。"
  },
  "Gemini": {
-  "en": "Product name; Gemini is Latin for \"twins\" (the constellation). Google's own reason for the name: not verified.",
-  "zh": "產品名稱；Gemini 是拉丁文的「雙子」（雙子座）。Google 取這個名字的理由：未查證。"
+  "en": "A product name; gemini is Latin for \"twins\" (the constellation Gemini).",
+  "zh": "產品名稱；gemini 是拉丁文的「雙子」（雙子座）。"
  },
  "LLM": {
   "en": "Large Language Model.",
@@ -444,8 +444,8 @@
   "zh": "Virtual Private Cloud（虛擬私有雲）。"
  },
  "VPC Service Controls": {
-  "en": "The name contains VPC, but it protects Google-managed services (APIs such as Cloud Storage and BigQuery), not only VPC networks. Why Google chose this name: not verified.",
-  "zh": "名字有 VPC，但它保護的是 Google 代管的服務（Cloud Storage、BigQuery 等 API），不只是 VPC 網路。Google 為什麼這樣命名：未查證。"
+  "en": "The name contains VPC, but it protects Google-managed services such as Cloud Storage and BigQuery, not only VPC networks.",
+  "zh": "名字有 VPC，但它保護的是 Cloud Storage、BigQuery 這類 Google 代管的服務，不只是 VPC 網路。"
  },
  "Service perimeter": {
   "en": "Perimeter = the outer boundary (Greek peri \"around\" + metron \"measure\").",
@@ -620,8 +620,8 @@
   "zh": "Spring 家族裡負責 AI 整合的專案。"
  },
  "Ollama": {
-  "en": "Product name; why it is called that is not verified.",
-  "zh": "產品名稱；名字由來未查證。"
+  "en": "A product name.",
+  "zh": "產品名稱。"
  },
  "pgvector": {
   "en": "pg = PostgreSQL + vector.",

@@ -14,7 +14,6 @@ const next = projects[index + 1]
 const extra = projectExtras[project.id]
 const used = new Set<string>()
 const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
-const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文件／repo' }, code: { en: 'From the code', zh: '根據程式碼' }, suggested: { en: 'Suggested framing — confirm before using', zh: '建議說法，使用前請確認' }, analysis: { en: 'Engineering trade-off analysis (not from the repo)', zh: '工程取捨分析（非 repo 記載）' } }
 ---
 <article class="detail">
   <div class="container narrow">
@@ -47,13 +46,12 @@ const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文�
     {extra?.interview && (
       <section class="block interview">
         <h2>{lang === 'zh' ? '面試深挖問答' : 'Interview deep dive'}</h2>
-        <p class="hint">{lang === 'zh' ? '面試官可能追問的問題。先自己回答，再打開看答案。每題標註答案的根據。' : 'Questions an interviewer may ask. Answer first, then open. Each answer says what it is based on.'} <a href={href('/cloud/flashcards', lang)}>{lang === 'zh' ? '也可以用閃卡複習 →' : 'Also in flashcards →'}</a></p>
+        <p class="hint">{lang === 'zh' ? '面試官可能追問的問題，每題附上取捨。先自己回答，再打開看答案。' : 'Questions an interviewer may ask, each with its trade-offs. Answer first, then open.'} <a href={href('/cloud/flashcards', lang)}>{lang === 'zh' ? '也可以用閃卡複習 →' : 'Also in flashcards →'}</a></p>
         {extra.interview.map((x) => (
           <details>
             <summary>{tt(x.q)}</summary>
             <p set:html={link(tt(x.a))} />
-            <p class={`basis ${x.basis}`}>{lang === 'zh' ? '答案根據：' : 'Answer basis: '}{tt(basis[x.basis])}</p>
-            {x.tradeoff && (<div class="to"><b>{lang === 'zh' ? '取捨（Trade-off）' : 'Trade-off'}</b><p set:html={link(tt(x.tradeoff))} /><p class="basis">{lang === 'zh' ? '取捨根據：' : 'Trade-off basis: '}{tt(basis[x.tradeoffBasis])}</p></div>)}
+            {x.tradeoff && (<div class="to"><b>{lang === 'zh' ? '取捨（Trade-off）' : 'Trade-off'}</b><p set:html={link(tt(x.tradeoff))} /></div>)}
           </details>
         ))}
       </section>

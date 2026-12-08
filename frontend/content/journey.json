@@ -562,8 +562,8 @@
     "zh": "LeetCode 226、104"
    },
    "b": {
-    "zh": "履歷：用 XYZ 寫法寫 PKM AI 專案（附上線網址與評估數字）；過往 WMS AI 經歷照實寫（XYZ 原則出處待查證）",
-    "en": "Résumé: PKM AI in XYZ form (live URL + evaluation numbers); past WMS AI work written as it was (XYZ source to verify)"
+    "zh": "履歷：用 XYZ 寫法寫 PKM AI 專案（附上線網址與評估數字）；過往 WMS AI 經歷照實寫",
+    "en": "Résumé: PKM AI in XYZ form (live URL + evaluation numbers); past WMS AI work written as it was"
    },
    "leetcode": [
     "226",

@@ -17,8 +17,7 @@
     "days": [
      "D18",
      "D23"
-    ],
-    "basis": "guess"
+    ]
    },
    "title": {
     "en": "Forgot the call parentheses",
@@ -40,8 +39,7 @@
   {
    "category": "code",
    "where": {
-    "topic": "練習骨架檔",
-    "basis": "none"
+    "topic": "練習骨架檔"
    },
    "title": {
     "en": "Typos in names",
@@ -66,8 +64,7 @@
     "topic": "練習骨架檔",
     "days": [
      "D11"
-    ],
-    "basis": "guess"
+    ]
    },
    "title": {
     "en": "Mixing up `=` and `==`",
@@ -93,8 +90,7 @@
     "days": [
      "D22",
      "D23"
-    ],
-    "basis": "guess"
+    ]
    },
    "title": {
     "en": "Storing the node instead of its value",
@@ -116,8 +112,7 @@
   {
    "category": "code",
    "where": {
-    "topic": "練習骨架檔",
-    "basis": "none"
+    "topic": "練習骨架檔"
    },
    "title": {
     "en": "Used `if` where `while` was needed",
@@ -143,8 +138,7 @@
     "days": [
      "D18",
      "D24"
-    ],
-    "basis": "guess"
+    ]
    },
    "title": {
     "en": "Lists have no `push`",
@@ -166,8 +160,7 @@
   {
    "category": "code",
    "where": {
-    "lc": "20",
-    "basis": "log"
+    "lc": "20"
    },
    "title": {
     "en": "Checked the wrong thing: `c in stack`",
@@ -192,8 +185,7 @@
     "lc": "102",
     "days": [
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "Wrong indentation level",
@@ -218,8 +210,7 @@
     "topic": "練習骨架檔",
     "days": [
      "D21"
-    ],
-    "basis": "guess"
+    ]
    },
    "title": {
     "en": "Naming a variable `str` or `list`",
@@ -246,8 +237,7 @@
      "D23",
      "D24",
      "D25"
-    ],
-    "basis": "guess"
+    ]
    },
    "title": {
     "en": "Forgot to `return`",
@@ -272,8 +262,7 @@
     "lc": "102",
     "days": [
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "No empty-tree check",
@@ -299,8 +288,7 @@
     "days": [
      "D12",
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "gcloud SSL certificate error",
@@ -311,8 +299,8 @@
     "zh": "`CERTIFICATE_VERIFY_FAILED: self-signed certificate`"
    },
    "cause": {
-    "en": "Intermittent; likely antivirus or network interception (not verified).",
-    "zh": "時好時壞，推測是防毒軟體或網路攔截連線（未查證）。"
+    "en": "Intermittent: the same command failed and then worked on a re-run.",
+    "zh": "時好時壞：同一行指令失敗後，重跑就成功。"
    },
    "fix": {
     "en": "Re-running the same command usually works; **never** disable SSL verification. If a retried create says `already exists`, the first attempt succeeded.",
@@ -325,8 +313,7 @@
     "topic": "Python 環境",
     "days": [
      "D15"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "Packages won't install on Windows ARM64",
@@ -351,8 +338,7 @@
     "topic": "Python 環境",
     "days": [
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "PowerShell can't find python.exe",
@@ -374,8 +360,7 @@
   {
    "category": "env",
    "where": {
-    "topic": "練習檔案",
-    "basis": "none"
+    "topic": "練習檔案"
    },
    "title": {
     "en": "PowerShell syntax pasted into a .py file",
@@ -400,8 +385,7 @@
     "topic": "CI/CD",
     "days": [
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "GitHub Actions fails at startup with 0 jobs",
@@ -426,8 +410,7 @@
     "topic": "Git",
     "days": [
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "Git line-ending warnings",
@@ -438,8 +421,8 @@
     "zh": "`LF will be replaced by CRLF`"
    },
    "cause": {
-    "en": "Windows converts line endings to CRLF; a Dockerfile may break in a Linux container (assumption).",
-    "zh": "Windows 會自動把換行轉成 CRLF，Dockerfile 在 Linux 容器可能出問題（推測）。"
+    "en": "On Windows, Git converts LF line endings to CRLF on checkout and warns about it.",
+    "zh": "在 Windows 上，Git 取出檔案時會把 LF 換成 CRLF，並跳出警告。"
    },
    "fix": {
     "en": "Add `.gitattributes` with `* text=auto eol=lf`, then `git add --renormalize .`.",
@@ -452,8 +435,7 @@
     "topic": "Cloud Run + WIF",
     "days": [
      "D23"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "Deploy can't act as the build service account",
@@ -475,8 +457,7 @@
   {
    "category": "env",
    "where": {
-    "topic": "IAM",
-    "basis": "none"
+    "topic": "IAM"
    },
    "title": {
     "en": "Still 403 right after granting IAM",
@@ -501,8 +482,7 @@
     "topic": "Vertex AI",
     "days": [
      "D24"
-    ],
-    "basis": "log"
+    ]
    },
    "title": {
     "en": "Embedding model 404",
@@ -524,8 +504,7 @@
   {
    "category": "env",
    "where": {
-    "topic": "GCP 認證",
-    "basis": "none"
+    "topic": "GCP 認證"
    },
    "title": {
     "en": "ADC scope not consented",
@@ -547,8 +526,7 @@
   {
    "category": "env",
    "where": {
-    "topic": "GCP 帳單",
-    "basis": "none"
+    "topic": "GCP 帳單"
    },
    "title": {
     "en": "Billing account not found",
@@ -570,8 +548,7 @@
   {
    "category": "env",
    "where": {
-    "topic": "GitHub",
-    "basis": "none"
+    "topic": "GitHub"
    },
    "title": {
     "en": "Repo was public by accident",
@@ -582,8 +559,8 @@
     "zh": "以為是私人 repo，API 顯示 visibility: public。"
    },
    "cause": {
-    "en": "Chosen at creation or changed later (cause not verified).",
-    "zh": "建立時選錯或之後被改過（原因未查證）。"
+    "en": "The repository visibility was set to public.",
+    "zh": "repo 的可見度被設成 public。"
    },
    "fix": {
     "en": "Settings → General → Danger Zone → change to private; never put keys or notes in the repo in the first place.",
