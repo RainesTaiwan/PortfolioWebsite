@@ -184,7 +184,8 @@
    "where": {
     "lc": "102",
     "days": [
-     "D23"
+     "D23",
+     "D27"
     ]
    },
    "title": {
@@ -192,16 +193,16 @@
     "zh": "縮排放錯層"
    },
    "symptom": {
-    "en": "`else` doesn't line up with its `if`, or `res.append(level)` runs many times.",
-    "zh": "`else` 對不到 `if`，或 `res.append(level)` 存了很多次。"
+    "en": "`else` doesn't line up with its `if`, `res.append(level)` runs many times, or Python stops with `IndentationError: unexpected indent`.",
+    "zh": "`else` 對不到 `if`、`res.append(level)` 存了很多次，或 Python 直接報 `IndentationError: unexpected indent`。"
    },
    "cause": {
     "en": "Python uses indentation to decide which block a line belongs to.",
     "zh": "Python 用縮排決定程式屬於哪一層。"
    },
    "fix": {
-    "en": "Align `else` with its `if`; work done after a whole level lines up with the `for`.",
-    "zh": "`else` 跟對應的 `if` 對齊；整層做完才做的事，跟 `for` 對齊。"
+    "en": "Align `else` with its `if`; work done after a whole level lines up with the `for`. Lines that run one after another in the same block (like `best = 0` and the `for` under it) must start in the same column.",
+    "zh": "`else` 跟對應的 `if` 對齊；整層做完才做的事，跟 `for` 對齊。同一層依序執行的幾行（例如 `best = 0` 和下面的 `for`）要從同一欄開始。"
    }
   },
   {
@@ -565,6 +566,56 @@
    "fix": {
     "en": "Settings → General → Danger Zone → change to private; never put keys or notes in the repo in the first place.",
     "zh": "到 Settings → General → Danger Zone 改回 private；repo 裡從一開始就不放金鑰和筆記。"
+   }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "PowerShell",
+    "days": [
+     "D27"
+    ]
+   },
+   "title": {
+    "en": "Extra backslash after the file name",
+    "zh": "檔名後面多打了反斜線"
+   },
+   "symptom": {
+    "en": "`can't open file 'C:\\\\git\\\\python\\\\lc27.py\\\\': [Errno 22] Invalid argument`",
+    "zh": "`can't open file 'C:\\\\git\\\\python\\\\lc27.py\\\\': [Errno 22] Invalid argument`"
+   },
+   "cause": {
+    "en": "The command ended with `lc27.py\\`, so Windows read it as a folder path.",
+    "zh": "指令結尾打成 `lc27.py\\`，Windows 把它當成資料夾路徑。"
+   },
+   "fix": {
+    "en": "Run `.\\.venv\\Scripts\\python.exe .\\lc27.py` with nothing after the file name.",
+    "zh": "執行 `.\\.venv\\Scripts\\python.exe .\\lc27.py`，檔名後面不要再接任何字元。"
+   }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "Vertex AI Ranking API",
+    "days": [
+     "D27"
+    ]
+   },
+   "title": {
+    "en": "Ranking API: SERVICE_DISABLED",
+    "zh": "Ranking API：SERVICE_DISABLED"
+   },
+   "symptom": {
+    "en": "`403 Discovery Engine API has not been used in project ... or it is disabled`",
+    "zh": "`403 Discovery Engine API has not been used in project ... or it is disabled`"
+   },
+   "cause": {
+    "en": "The Ranking API belongs to the Discovery Engine API, which wasn't enabled on the project. Right after enabling it, the same error came back once more.",
+    "zh": "Ranking API 屬於 Discovery Engine API，專案還沒啟用它。剛啟用完馬上跑，還是出現一次同樣的錯誤。"
+   },
+   "fix": {
+    "en": "`gcloud services enable discoveryengine.googleapis.com --project <id>`, check it with `gcloud services list --enabled`, then wait a few minutes before retrying.",
+    "zh": "`gcloud services enable discoveryengine.googleapis.com --project <id>`，用 `gcloud services list --enabled` 確認，再等幾分鐘重跑。"
    }
   }
  ]
