@@ -62,8 +62,8 @@
   },
   {
    "term": "Bi-encoder vs cross-encoder",
-   "en": "Bi-encoder: question and chunk are turned into vectors separately (embeddings). Cross-encoder: question and chunk are read together as one input — slower but more precise. Rerankers are usually cross-encoders; which design Google's Ranking API uses is not stated in its docs (not verified).",
-   "zh": "雙編碼器：問題和段落分開轉成向量（embedding）。交叉編碼器：問題和段落一起當成一個輸入來讀，比較慢但比較準。Reranker 通常是交叉編碼器；Google Ranking API 用哪一種，官方文件沒寫（未查證）。"
+   "en": "Bi-encoder = make a \"business card\" (a list of numbers) for the question and for every chunk separately, then compare cards. Chunk cards can be made in advance, so it is fast even for 10,000 chunks — this is what embeddings do. Cross-encoder = read the question and one chunk together as one input (e.g. \"Question: how should food shipments be ordered? Chunk: FIFO — goods received first ship first\") and output one relevance score. More precise because it sees both at once, but slow: nothing can be precomputed, so it is only used to rerank the top few dozen. Rerankers are usually cross-encoders; which design Google's Ranking API uses is not stated in its docs (not verified).",
+   "zh": "雙編碼器（bi-encoder）= 問題做一張「名片」（一串數字），每一段也各做一張，最後比名片像不像。段落的名片可以事先做好存起來，所以一萬段也很快，embedding 就是這種。交叉編碼器（cross-encoder）= 把問題和某一段接在一起整段讀，例如「問題：食品要怎麼安排出貨順序？ 段落：先進先出，先收貨的先出貨」，直接輸出一個相關分數。因為同時看到兩邊，所以比較準；但沒辦法事先算好，每次都要重讀，所以只用在重排前幾十名。Reranker 通常是交叉編碼器；Google Ranking API 用哪一種，官方文件沒寫（未查證）。"
   },
   {
    "term": "Relevance score",

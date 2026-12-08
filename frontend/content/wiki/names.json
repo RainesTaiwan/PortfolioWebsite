@@ -364,8 +364,8 @@
   "zh": "分兩個 stage（階段）做檢索。"
  },
  "Bi-encoder vs cross-encoder": {
-  "en": "Bi- = two (two separate encoders); cross = the question and the chunk cross into one input. Encoder = model that turns text into numbers.",
-  "zh": "bi- = 二（兩個分開的編碼器）；cross = 問題和段落「交叉」成一個輸入。encoder = 把文字轉成數字的模型。"
+  "en": "Bi- = two: the question and each chunk are handled separately. Cross = crossed together: the question and the chunk are joined into one input. Encoder = a model that turns text into numbers.",
+  "zh": "bi- = 二：問題和段落「分開」處理。cross = 交叉：問題和段落「接在一起」變成一個輸入。encoder（編碼器）= 把文字轉成數字的模型。"
  },
  "Relevance score": {
   "en": "A score for relevance (how related it is).",
