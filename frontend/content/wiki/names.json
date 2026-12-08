@@ -332,8 +332,8 @@
   "zh": "embed = 嵌入：把文字放進一個數字空間（向量空間）裡。"
  },
  "Vector / dimension": {
-  "en": "Vector (math) = an ordered list of numbers; dimension = how many numbers it has.",
-  "zh": "vector（向量，數學）= 一串有順序的數字；dimension（維度）= 有幾個數字。"
+  "en": "Vector = a row of numbers in a fixed order, like a shelf location (aisle 3, rack 12, level 2). Dimension = how many numbers are in the row: the shelf location has 3, our embeddings have 768. See the picture below.",
+  "zh": "vector（向量）= 一排有固定順序的數字，像儲位（第 3 走道、第 12 架、第 2 層）。dimension（維度）= 這排有幾個數字：儲位是 3 個，我們的 embedding 是 768 個。看下面的圖解。"
  },
  "Task type": {
   "en": "The type of task the embedding is for.",
@@ -364,8 +364,8 @@
   "zh": "分兩個 stage（階段）做檢索。"
  },
  "Bi-encoder vs cross-encoder": {
-  "en": "Bi- = two: the question and each chunk are handled separately. Cross = crossed together: the question and the chunk are joined into one input. Encoder = a model that turns text into numbers.",
-  "zh": "bi- = 二：問題和段落「分開」處理。cross = 交叉：問題和段落「接在一起」變成一個輸入。encoder（編碼器）= 把文字轉成數字的模型。"
+  "en": "Bi- = two: the model runs TWICE — once on the question, once on the chunk — giving two lists of numbers that are then compared. Cross = crossed together: the question and the chunk are glued into ONE input and the model runs ONCE. Encoder = a model that turns text into numbers. See the picture below.",
+  "zh": "bi- = 二：模型跑「兩次」，問題一次、段落一次，得到兩串數字再比較。cross = 交叉：問題和段落黏成「一個」輸入，模型只跑「一次」。encoder（編碼器）= 把文字轉成數字的模型。看下面的圖解。"
  },
  "Relevance score": {
   "en": "A score for relevance (how related it is).",
