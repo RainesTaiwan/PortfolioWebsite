@@ -1,0 +1,47 @@
+{
+ "slug": "reranking",
+ "day": 27,
+ "title": {
+  "en": "Reranking: put the best chunks first",
+  "zh": "Reranking：把最好的段落排到最前面"
+ },
+ "tags": [
+  "Reranking",
+  "Ranking API",
+  "RAG"
+ ],
+ "lead": {
+  "en": "Hybrid search (D26) finds the right chunks but does not always put them in the best order. A reranker reads the question together with each candidate and scores how well it answers it, then the list is reordered.",
+  "zh": "Hybrid search（D26）能撈到對的段落，但不一定排得好。Reranker 會把問題和每一個候選段落放在一起讀，評分「這段回答這個問題回答得多好」，再重新排序。"
+ },
+ "notes": {
+  "en": "1. **Two stages**: fast retrieval finds about 20–50 candidates (hybrid search) → a slower, more precise reranker reorders them → only the top few go to Gemini. Reranking everything would be too slow and costly.\n2. **Why it is more precise**: embeddings turn the question and the chunk into vectors separately and compare them. A reranker looks at the question and the chunk together, so it can judge whether the chunk actually answers the question.\n3. **Google's Ranking API**: send the query and up to 1,000 records (`id`, `title`, `content`); it returns them sorted with a relevance **score from 0 to 1**. `topN` limits how many come back. Default model: `semantic-ranker-default@latest`.\n4. **Limits**: newer models (004+) read up to 1,024 tokens per record (003: 512); longer text is cut.\n5. **Price**: $1.00 per 1,000 queries; one query covers up to 100 records (132 records = 2 queries). Today's practice: 3 questions × 16 sentences = 3 queries ≈ **$0.003**.\n6. **Location**: the documentation only shows the `global` endpoint, so data leaves the Taiwan region for this step — worth stating to a regulated customer. (Whether a regional endpoint exists: not verified.)\n7. **D26 problem to test today**: for \"how should food shipments be ordered?\" hybrid ranked the sentence that merely contains \"food\" first. Expectation (not yet tested): the reranker moves the FIFO sentences above it.\n\n**Results**: added after the practice run.\n\nSources: [Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking), [pricing](https://cloud.google.com/generative-ai-app-builder/pricing).",
+  "zh": "1. **兩個階段**：先用快速檢索（hybrid search）撈 20–50 個候選 → 再用比較慢但比較準的 reranker 重排 → 只把前幾名交給 Gemini。全部都拿去 rerank 太慢也太貴。\n2. **為什麼比較準**：embedding 是把問題和段落「分開」轉成向量再比較。Reranker 是把問題和段落「放在一起」看，所以能判斷這段到底有沒有回答到問題。\n3. **Google 的 Ranking API**：送出問題和最多 1,000 筆資料（`id`、`title`、`content`），回傳排好序的結果，每筆有 **0 到 1 的相關分數**。`topN` 限制回傳幾筆。預設模型 `semantic-ranker-default@latest`。\n4. **限制**：新模型（004 之後）每筆最多讀 1,024 個 token（003 是 512），超過的部分會被截掉。\n5. **價格**：每 1,000 次查詢 $1.00；一次查詢最多算 100 筆（132 筆 = 2 次）。今天練習：3 個問題 × 16 句 = 3 次 ≈ **$0.003**。\n6. **區域**：官方文件只列出 `global` 端點，所以這一步資料會離開台灣區域，面對受監管的客戶要講清楚。（有沒有區域端點：未查證。）\n7. **今天要測的 D26 問題**：問「食品要怎麼安排出貨順序？」時，hybrid 把只是有「食品」兩個字的句子排第 1。預期（還沒測）：reranker 會把先進先出的句子排到它前面。\n\n**實測結果**：練習跑完後補上。\n\n來源：[Ranking API](https://cloud.google.com/generative-ai-app-builder/docs/ranking)、[價格](https://cloud.google.com/generative-ai-app-builder/pricing)。"
+ },
+ "cards": [
+  {
+   "q": "What is reranking in a RAG pipeline?",
+   "a": "After a fast search returns candidates, a more precise model rescores each (question, candidate) pair and reorders the list, so the best chunks go to the LLM."
+  },
+  {
+   "q": "Why not use the reranker on every chunk instead of running search first?",
+   "a": "It is slower and costs more per record. Search narrows thousands of chunks to a few dozen; the reranker only orders those."
+  },
+  {
+   "q": "Why can a reranker judge relevance better than embedding similarity?",
+   "a": "Embeddings encode the question and the chunk separately and compare vectors; a reranker reads them together and scores how well the chunk answers the question."
+  },
+  {
+   "q": "What does Google's Ranking API return for each record?",
+   "a": "The records sorted by relevance, each with a score between 0 and 1 (and its id; title/content if requested)."
+  },
+  {
+   "q": "How is the Ranking API priced?",
+   "a": "$1.00 per 1,000 queries, where one query covers up to 100 records (e.g. 132 records = 2 queries)."
+  },
+  {
+   "q": "Which location does the Ranking API documentation show, and why does it matter?",
+   "a": "Only `global`. For customers with data-residency rules, you must say that this step does not stay in a single region (or check for a regional option)."
+  }
+ ]
+}

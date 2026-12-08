@@ -1,0 +1,37 @@
+{
+ "num": "128",
+ "slug": "longest-consecutive-sequence",
+ "title": "Longest Consecutive Sequence",
+ "difficulty": "Medium",
+ "group": "hash",
+ "tags": [
+  "Array",
+  "Hash Table"
+ ],
+ "lead": {
+  "en": "Put every number in a set. Only start counting at a number whose predecessor (n − 1) is missing — that is the start of a run. From there, count up while n + 1, n + 2, … are in the set. Each number is counted once, so the whole thing is O(n).",
+  "zh": "把所有數字放進 set。只有當 n − 1 不在 set 裡時，n 才是一段連續數字的起點，才開始數。從起點往上數 n + 1、n + 2…還在不在 set 裡。每個數字只會被數到一次，所以整體是 O(n)。"
+ },
+ "problem": "You get an integer array `nums` in no particular order. Return the length of the longest run of **consecutive integers** (like 1, 2, 3, 4) that can be formed from its values. The values do not have to be next to each other in the array, and repeated values count once.\n\nThe solution must run in **O(n)** time — so sorting (O(n log n)) is not allowed.\n\n**Examples**\n\n```\nInput: nums = [100,4,200,1,3,2]          Output: 4   (1, 2, 3, 4)\nInput: nums = [0,3,7,2,5,8,4,6,0,1]      Output: 9   (0 … 8)\nInput: nums = [1,0,1,2]                  Output: 3   (0, 1, 2)\n```\n\n**Constraints**\n\n- `0 <= nums.length <= 10^5`\n- `-10^9 <= nums[i] <= 10^9`\n\nOriginal problem: [LeetCode 128](https://leetcode.com/problems/longest-consecutive-sequence/)",
+ "notes": {
+  "en": "1. **`num_set = set(nums)`** — O(1) average lookups, and duplicates disappear (example 3 has two 1s).\n2. **Loop over `num_set`, not `nums`.** With many duplicates, looping over `nums` would start the same run again and again.\n3. **`if n - 1 not in num_set`** — only a run's first number starts counting. Without this check every number would count its own run: O(n²).\n4. **`while n + length in num_set`** — count up from the start. `length` begins at 1 (the start itself).\n5. **`best = max(best, length)`** — keep the longest run. An empty array never enters the loop and returns 0.\n6. **Why O(n)?** Each number is checked by the `while` loop only inside the one run it belongs to, so all the `while` steps together add up to at most n.\n7. **Why not sort?** Sorting is O(n log n); the problem asks for O(n).\n\n**Complexity:** O(n) time, O(n) extra space for the set.",
+  "zh": "1. **`num_set = set(nums)`**：平均 O(1) 查詢，而且重複的值會消失（範例 3 有兩個 1）。\n2. **走訪 `num_set`，不要走訪 `nums`。** 如果重複的值很多，走訪 nums 會一直從同一個起點重新數。\n3. **`if n - 1 not in num_set`**：只有一段的第一個數字才開始數。少了這個判斷，每個數字都會往上數一次，變成 O(n²)。\n4. **`while n + length in num_set`**：從起點往上數。`length` 從 1 開始（起點本身）。\n5. **`best = max(best, length)`**：記住最長的一段。空陣列不會進迴圈，直接回傳 0。\n6. **為什麼是 O(n)？** 每個數字只會在它所屬的那一段被 while 數到一次，所有 while 的次數加起來最多 n。\n7. **為什麼不排序？** 排序是 O(n log n)，題目要求 O(n)。\n\n**複雜度**：時間 O(n)，額外空間 O(n)（set）。"
+ },
+ "file": "longest_consecutive.py",
+ "cx": "O(n) time · O(n) extra space",
+ "presets": [
+  "100,4,200,1,3,2",
+  "0,3,7,2,5,8,4,6,0,1",
+  "1,0,1,2"
+ ],
+ "inputLabel": {
+  "en": "nums",
+  "zh": "nums"
+ },
+ "flashcards": {
+  "ds": "Hash set",
+  "idea": "Only start counting at a number whose n − 1 is missing; count up through the set. Every number is counted once, so O(n).",
+  "diagram": " [LeetCode 128 run starts]                    [Real world: shelf slots A1-01, A1-02, ...]\n  nums = [100, 4, 200, 1, 3, 2]                Which run of empty slots is longest?\n  set  = {100, 4, 200, 1, 3, 2}\n  1   : 0 missing -> start, count 1,2,3,4 -> 4   Only start where the previous slot\n  2,3,4: previous number exists -> skip        is NOT empty, then walk forward.\n  100 : start -> 1      200 : start -> 1\n  answer = 4",
+  "cloze": "def longestConsecutive(nums):\n    num_set = [[c1::set(nums)::O(1) lookups, duplicates removed]]\n    best = 0\n    for n in num_set:\n        if [[c2::n - 1 not in num_set::only the start of a run]]:\n            length = 1\n            while [[c3::n + length in num_set::count up]]:\n                length += 1\n            best = [[c4::max(best, length)::keep the longest]]\n    return best"
+ }
+}
