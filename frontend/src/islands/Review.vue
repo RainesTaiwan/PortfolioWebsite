@@ -14,7 +14,7 @@
 
     <template v-if="card">
       <div class="top"><span class="kind">{{ card.deckLabel }} · {{ card.kind }}</span><span class="hint">{{ card.isNew ? ui.newCard : ui.reviewCard }}</span></div>
-      <div class="card fcard" :class="{ back: flipped }" tabindex="0" role="button" aria-live="polite" @click="flip" @keydown.enter.prevent="flip">
+      <div class="card fcard" :class="{ back: flipped }" tabindex="0" role="button" aria-live="polite" @click="onCard" @keydown.enter.prevent="flip">
         <div class="side">{{ flipped ? 'Answer' : 'Question' }}</div>
         <!-- built from this repo's content; every value is escaped (src/utils/cards.js) -->
         <div v-html="card.front"></div>
@@ -65,7 +65,8 @@ const UI = {
 export default {
   name: 'Review',
   props: {
-    collection: { type: String, default: 'leetcode' }, // remembers the last deck per collection
+    collection: { type: String, default: 'leetcode' },
+    prebuilt: { type: Array, default: () => [] }, // cards already built (and wiki-linked) at build time // remembers the last deck per collection
     problems: { type: Array, default: () => [] }, // [{ num, title, group, fc }]
     groups: { type: Array, default: () => [] }, // [{ id, label }] — deck order
     qa: { type: Array, default: () => [] }, // [{ id, group, q, a, title }]
@@ -79,6 +80,7 @@ export default {
     ui() { return UI[this.lang] || UI.en },
     allCards() {
       const label = Object.fromEntries(this.groups.map((g) => [g.id, g.label]))
+      if (this.prebuilt.length) return this.prebuilt.map((c) => ({ ...c, deckLabel: c.deck === 'pitfalls' ? this.ui.pitfalls : label[c.deck] || c.deck }))
       const lc = this.problems.flatMap((p) => problemCards(p.num, p.title, p.fc).map((c) => ({ ...c, deck: p.group, deckLabel: label[p.group] || p.group })))
       const qa = this.qa.map((c) => ({ ...qaCard(c), deck: c.group, deckLabel: label[c.group] || c.group }))
       const pit = this.pitfalls.map((p) => ({ ...pitfallCard(p), deck: 'pitfalls', deckLabel: this.ui.pitfalls }))
@@ -117,6 +119,7 @@ export default {
     window.removeEventListener('keydown', this.onKey)
   },
   methods: {
+    onCard(e) { if (!e.target.closest('a')) this.flip() },
     pick(id) {
       this.deck = id
       this.flipped = false

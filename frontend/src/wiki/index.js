@@ -60,7 +60,7 @@ function lookup(look, m) {
 
 /**
  * Link the first mention of each term in an HTML string.
- * @param {string} html  @param {string} lang  @param {{scope?: string, self?: string, used?: Set<string>}} [opt]
+ * @param {string} html  @param {string} lang  @param {{scope?: string, self?: string, used?: Set<string>, newTab?: boolean}} [opt]
  */
 export function wikify(html, lang, opt = {}) {
   const { re, look } = matcher(opt.scope || 'all')
@@ -82,7 +82,8 @@ export function wikify(html, lang, opt = {}) {
         used.add(slug)
         const t = bySlug[slug]
         const tip = esc(lang === 'zh' ? t.zh : t.en)
-        return `<a class="wl" href="${lang === 'zh' ? '/zh' : ''}/wiki/${slug}" title="${tip}">${m}</a>`
+        const tgt = opt.newTab ? ' target="_blank" rel="noopener"' : ''
+        return `<a class="wl" href="${lang === 'zh' ? '/zh' : ''}/wiki/${slug}" title="${tip}"${tgt}>${m}</a>`
       })
     })
     .join('')

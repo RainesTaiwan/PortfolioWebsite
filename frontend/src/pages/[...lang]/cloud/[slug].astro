@@ -44,7 +44,7 @@ const ui = {
       {topic.cards.map((c) => (
         <details class="fcard">
           <summary set:html={inline(c.q)} />
-          <p set:html={inline(c.a)} />
+          <p set:html={wikify(inline(c.a), lang, { scope: 'cloud', used: new Set<string>() })} />
         </details>
       ))}
       <p class="hint"><a href={href('/cloud/flashcards', lang)}>{ui.review} →</a></p>

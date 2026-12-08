@@ -4,6 +4,8 @@ import FlashCards from '../../islands/FlashCards.vue'
 import { t, href } from '../../utils/i18n'
 import { md } from '../../utils/md'
 import { wikify } from '../../wiki'
+import { linkCards } from '../../wiki/cards'
+import { problemCards } from '../../utils/cards'
 const { problem, lang } = Astro.props
 const UI = {
   en: { back: 'LeetCode Visual Notes', notes: 'Key points', pitfalls: 'Pitfalls I hit', foot: 'Problem text is my own restatement; every step and value is computed live from the code.' },
@@ -33,7 +35,7 @@ const ui = UI[lang]
       lang={lang}
     />
   )}
-  <FlashCards client:visible num={problem.num} title={problem.title} fc={problem.flashcards} />
+  <FlashCards client:visible num={problem.num} title={problem.title} fc={problem.flashcards} prebuilt={linkCards(problemCards(problem.num, problem.title, problem.flashcards), lang, 'cs')} />
   <section class="panel mdx notes">
     <h2>{ui.notes}</h2>
     <div set:html={wikify(md(t(problem.notes, lang)), lang, { scope: 'cs' })} />
