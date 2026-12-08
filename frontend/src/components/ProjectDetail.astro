@@ -45,13 +45,13 @@ const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
     <section class="block"><h2>{u('results')}</h2><ul class="results">{project.results.map((r) => <li>{tt(r)}</li>)}</ul></section>
     {extra?.interview && (
       <section class="block interview">
-        <h2>{lang === 'zh' ? '面試深挖問答' : 'Interview deep dive'}</h2>
-        <p class="hint">{lang === 'zh' ? '面試官可能追問的問題，每題附上取捨。先自己回答，再打開看答案。' : 'Questions an interviewer may ask, each with its trade-offs. Answer first, then open.'} <a href={href('/cloud/flashcards', lang)}>{lang === 'zh' ? '也可以用閃卡複習 →' : 'Also in flashcards →'}</a></p>
+        <h2>{lang === 'zh' ? '面試可能會被問的問題' : 'Questions I expect in an interview'}</h2>
+        <p class="hint">{lang === 'zh' ? '點開看我的回答和取捨。' : 'Open a question to see my answer and the trade-offs.'} <a href={href('/cloud/flashcards', lang)}>{lang === 'zh' ? '也可以用閃卡複習 →' : 'Also in flashcards →'}</a></p>
         {extra.interview.map((x) => (
           <details>
             <summary>{tt(x.q)}</summary>
             <p set:html={link(tt(x.a))} />
-            {x.tradeoff && (<div class="to"><b>{lang === 'zh' ? '取捨（Trade-off）' : 'Trade-off'}</b><p set:html={link(tt(x.tradeoff))} /></div>)}
+            {x.tradeoff && (<div class="to"><b>{lang === 'zh' ? '取捨' : 'Trade-offs'}</b><p set:html={link(tt(x.tradeoff))} /></div>)}
           </details>
         ))}
       </section>
