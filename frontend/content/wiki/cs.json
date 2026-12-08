@@ -34,7 +34,7 @@
    "set",
    "集合"
   ],
-  "en": "A hash table that stores only keys — answers \"have I seen this?\" in O(1) on average. Python: set().",
+  "en": "A hash table that stores only keys. It answers \"have I seen this?\" in O(1) on average. Python: set().",
   "zh": "只存 key 的雜湊表，平均 O(1) 回答「看過這個嗎？」。Python 是 set()。",
   "scope": "cs"
  },
@@ -77,7 +77,7 @@
    "bucket",
    "buckets"
   ],
-  "en": "A slot that groups several items — a list per hash slot, or a list per count in bucket sort.",
+  "en": "A slot that holds several items: a list per hash slot, or a list per count in bucket sort.",
   "zh": "把好幾個項目放在一起的格子，例如雜湊表每格的清單，或 bucket sort 裡每個次數一格。",
   "scope": "cs"
  },
@@ -263,7 +263,7 @@
    "tuple",
    "tuples"
   ],
-  "en": "An immutable Python sequence like (1, 2). Hashable, so it can be a dict key — lists cannot.",
+  "en": "An immutable Python sequence like (1, 2). Hashable, so it can be a dict key. A list can't.",
   "zh": "不可修改的 Python 序列，例如 (1, 2)。可雜湊，所以能當 dict 的 key，list 不行。",
   "scope": "cs"
  }

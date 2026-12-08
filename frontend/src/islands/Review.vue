@@ -13,7 +13,7 @@
     </div>
 
     <p v-if="loading" class="hint">{{ lang === 'zh' ? '載入卡片中…' : 'Loading cards…' }}</p>
-    <p v-else-if="failed" class="hint">{{ lang === 'zh' ? '卡片載入失敗，請重新整理。' : 'Could not load the cards — please reload.' }}</p>
+    <p v-else-if="failed" class="hint">{{ lang === 'zh' ? '卡片載入失敗，請重新整理。' : "Couldn't load the cards. Please reload." }}</p>
     <template v-else-if="card">
       <div class="top"><span class="kind">{{ card.deckLabel }} · {{ card.kind }}</span><span class="hint">{{ card.isNew ? ui.newCard : ui.reviewCard }}</span></div>
       <div class="card fcard" :class="{ back: flipped }" tabindex="0" role="button" aria-live="polite" @click="onCard" @keydown.enter.prevent="flip">

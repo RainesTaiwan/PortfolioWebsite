@@ -396,7 +396,7 @@
     "zh": "Startup failure，畫面沒有任何 job。"
    },
    "cause": {
-    "en": "Header lines copied from a chat preview were at the top of the YAML (syntax error on line 4). I first guessed it was the lockfile — wrong.",
+    "en": "Header lines copied from a chat preview were at the top of the YAML (syntax error on line 4). At first I guessed it was the lockfile. It wasn't.",
     "zh": "YAML 開頭多了從預覽畫面複製來的標題行（第 4 行語法錯）。一開始誤以為是 lockfile，猜錯了。"
    },
    "fix": {

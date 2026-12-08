@@ -204,7 +204,7 @@
   "zh": "hybrid = 兩種混在一起。"
  },
  "BM25": {
-  "en": "BM = Best Matching; 25 is just the model number in the BM family of formulas (siblings: BM11, BM15) — not a rank and not a percentage. Also called Okapi BM25, after the Okapi search system that first used it.",
+  "en": "BM = Best Matching; 25 is just the model number in the BM family of formulas (siblings: BM11, BM15). It's not a rank and not a percentage. Also called Okapi BM25, after the Okapi search system that first used it.",
   "zh": "BM = Best Matching（最佳匹配）；25 只是 BM 系列公式的編號（同系列還有 BM11、BM15），不是第 25 名，也不是 25%。也叫 Okapi BM25，Okapi 是第一個使用它的搜尋系統。"
  },
  "Term frequency (TF)": {
@@ -364,7 +364,7 @@
   "zh": "分兩個 stage（階段）做檢索。"
  },
  "Bi-encoder vs cross-encoder": {
-  "en": "Bi- = two: the model runs TWICE — once on the question, once on the chunk — giving two lists of numbers that are then compared. Cross = crossed together: the question and the chunk are glued into ONE input and the model runs ONCE. Encoder = a model that turns text into numbers. See the picture below.",
+  "en": "Bi- = two: the model runs twice, once on the question and once on the chunk, giving two lists of numbers that are then compared. Cross = crossed together: the question and the chunk are glued into ONE input and the model runs ONCE. Encoder = a model that turns text into numbers. See the picture below.",
   "zh": "bi- = 二：模型跑「兩次」，問題一次、段落一次，得到兩串數字再比較。cross = 交叉：問題和段落黏成「一個」輸入，模型只跑「一次」。encoder（編碼器）= 把文字轉成數字的模型。看下面的圖解。"
  },
  "Relevance score": {
@@ -532,7 +532,7 @@
   "zh": "來自拉丁文 recurrere（跑回來）：函式又跑回自己。"
  },
  "Base case": {
-  "en": "The base (bottom) the recursion stands on — where it stops.",
+  "en": "The base (bottom) the recursion stands on, where it stops.",
   "zh": "遞迴的「底」，在這裡停下來。"
  },
  "DFS": {
@@ -580,7 +580,7 @@
   "zh": "transaction（交易）= 一筆要嘛完整完成、要嘛完全不算的交易。"
  },
  "Flyway": {
-  "en": "Product name (a flyway is a bird migration route — fitting for \"migrations\").",
+  "en": "Product name (a flyway is a bird migration route, which fits \"migrations\").",
   "zh": "產品名稱（flyway 是候鳥遷徙路線，呼應「migration」）。"
  },
  "Testcontainers": {

@@ -20,7 +20,7 @@ export function generate(s) {
       phase: L(`Letter ${i}`, `讀第 ${i} 個字母`), lines: [3, 4], i,
       title: L(`Read s[${i}] = '${c}' and compare with the top`, `讀到 s[${i}] = '${c}'，跟頂端比較`),
       desc: top === null
-        ? L('The stack is empty, so there is nothing to compare — the condition is False.', '堆疊是空的，沒有可以比較的字母，條件不成立。')
+        ? L('The stack is empty, so there is nothing to compare, so the condition is False.', '堆疊是空的，沒有可以比較的字母，條件不成立。')
         : same
           ? L(`The top is also '${top}': two equal neighbours, so they cancel.`, `頂端也是 '${top}'，兩個相鄰而且相同，可以抵銷。`)
           : L(`The top is '${top}', different from '${c}', so nothing cancels.`, `頂端是 '${top}'，跟 '${c}' 不同，不能抵銷。`),

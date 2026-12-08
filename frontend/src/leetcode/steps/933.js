@@ -26,7 +26,7 @@ export function generate(calls) {
     while (q[0] < lo) {
       snap({ phase: ph, lines: [7], k, t, act: 'check', title: L(`Front ${q[0]} < ${lo}: too old`, `最前面的 ${q[0]} < ${lo}：太舊了`), desc: L(`${q[0]} is outside [${lo}, ${t}] and must go.`, `${q[0]} 不在視窗 [${lo}, ${t}] 內，要移除。`), formula: `self.q[0] < t - 3000   # ${q[0]} < ${lo} → True` })
       const old = q.shift()
-      snap({ phase: ph, lines: [8], k, t, act: 'pop', removed: old, title: L(`popleft(): remove ${old}`, `popleft()：移除 ${old}`), desc: L('Removed from the left — the oldest end.', '從左邊（最舊的一端）拿掉。'), formula: `self.q.popleft()   # removes ${old}` })
+      snap({ phase: ph, lines: [8], k, t, act: 'pop', removed: old, title: L(`popleft(): remove ${old}`, `popleft()：移除 ${old}`), desc: L('Removed from the left, which is the oldest end.', '從左邊（最舊的一端）拿掉。'), formula: `self.q.popleft()   # removes ${old}` })
     }
     snap({ phase: ph, lines: [7], k, t, act: 'stop', title: L(`Front ${q[0]} >= ${lo}: stop`, `最前面的 ${q[0]} >= ${lo}：停止`), desc: L(`${q[0]} is inside the window; everything behind it is newer, so it is inside too.`, `${q[0]} 在視窗內；後面的都比它新，也一定在視窗內，所以不用再檢查。`), formula: `self.q[0] < t - 3000   # ${q[0]} < ${lo} → False` })
     out.push(q.length)

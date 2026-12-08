@@ -14,7 +14,7 @@ export function generate(nums) {
   let best = 0
   const snap = (o) => S.push(Object.assign({ nums, set, n: null, run: [], best, starts: [], result: null }, o))
   const starts = []
-  snap({ phase: L('Setup', '初始化'), lines: [2, 3], title: L(`set(nums) → ${set.length} distinct values`, `set(nums) → ${set.length} 個不重複的值`), desc: L('Duplicates disappear and lookups become O(1) on average. (Shown in first-seen order; a real Python set may use another order — the answer is the same.) The "sorted" row is only a picture to help you see the runs — the code never sorts.', '重複的值消失，查詢平均 O(1)。（這裡照第一次出現的順序顯示；真正的 Python set 順序可能不同，答案一樣。）「排序後」那一列只是幫你看出連續的段落，程式本身沒有排序。'), formula: `num_set = set(nums)   # ${set.length} values\nbest = 0` })
+  snap({ phase: L('Setup', '初始化'), lines: [2, 3], title: L(`set(nums) → ${set.length} distinct values`, `set(nums) → ${set.length} 個不重複的值`), desc: L('Duplicates disappear and lookups become O(1) on average. (Shown in first-seen order; a real Python set may use another order, but the answer is the same.) The "sorted" row is only a picture to help you see the runs. The code never sorts.', '重複的值消失，查詢平均 O(1)。（這裡照第一次出現的順序顯示；真正的 Python set 順序可能不同，答案一樣。）「排序後」那一列只是幫你看出連續的段落，程式本身沒有排序。'), formula: `num_set = set(nums)   # ${set.length} values\nbest = 0` })
   for (const n of set) {
     const ph = L(`n = ${n}`, `n = ${n}`)
     if (has(n - 1)) {
