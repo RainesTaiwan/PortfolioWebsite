@@ -192,12 +192,12 @@
   "zh": "commit = 提交、正式記錄一組變更。"
  },
  "Keyword search (lexical / sparse)": {
-  "en": "Lexical = about words; sparse = most positions in its word vector are 0 (only the words that appear count).",
-  "zh": "lexical = 跟字詞有關；sparse（稀疏）= 它的字詞向量大部分是 0（只有出現的字有值）。"
+  "en": "Lexical = about words. Sparse = \"mostly empty\": the text becomes one slot per word in the vocabulary (e.g. 10,000 slots). Only the few words that appear get a number; all the other slots are 0. Example: \"food FIFO shipping\" fills 3 slots and leaves about 9,997 empty. Remember: sparse records WHICH WORDS appear.",
+  "zh": "lexical = 跟「字詞」有關。sparse（稀疏）=「大部分是空的」：把一句話變成一張表，字典裡每個詞一格（例如 10,000 格），只有句子裡出現的詞那幾格有數字，其他全部是 0。例子：「食品先進先出」只填了「食品」「先進」「先出」幾格，剩下九千多格都是 0。一句話記：sparse 記的是「出現了哪些字」。"
  },
  "Vector search (semantic / dense)": {
-  "en": "Semantic = about meaning; dense = every number in the embedding has a value.",
-  "zh": "semantic = 跟意思有關；dense（稠密）= embedding 的每個數字都有值。"
+  "en": "Semantic = about meaning. Dense = \"full\": the embedding model turns the text into a fixed list of numbers (768 here), and every slot holds a value, e.g. [0.12, −0.53, 0.07, …]. No slot is \"the word X\"; together the numbers encode the meaning. Remember: dense records WHAT IT MEANS. (Compare keyword search = sparse.)",
+  "zh": "semantic = 跟「意思」有關。dense（稠密）=「是滿的」：embedding 模型把一句話變成固定長度的一串數字（這裡 768 個），每一格都有值，例如 [0.12, −0.53, 0.07, …]。沒有哪一格代表某個字，是全部數字合起來表示整句的意思。一句話記：dense 記的是「整句的意思」。（對照：關鍵字搜尋 = sparse。）"
  },
  "Hybrid search": {
   "en": "Hybrid = a mix of two kinds.",
