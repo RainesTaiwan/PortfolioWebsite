@@ -28,7 +28,7 @@ export function cloudDeck(lang) {
     ...Object.values(projectExtras).flatMap((pe) => (pe.interview || []).map((x, k) => {
       const title = t(projectList.find((p) => p.id === pe.id)?.title || pe.id, 'en')
       const note = x.basis === 'suggested' ? ' (Suggested framing — confirm it matches your real reasons.)' : ''
-      return { ...linkCards([qaCard({ id: `${pe.id}-iv-${k + 1}`, title: `Interview · ${title}`, q: x.q.en, a: x.a.en + note })], lang, 'cloud')[0], deck: `iv-${pe.id}` }
+      return { ...linkCards([qaCard({ id: `${pe.id}-iv-${k + 1}`, title: `Interview · ${title}`, q: x.q.en, a: x.a.en + note + (x.tradeoff ? ' — **Trade-off:** ' + x.tradeoff.en : '') })], lang, 'cloud')[0], deck: `iv-${pe.id}` }
     })),
     ...linkCards(pits('env').map(pitfallCard), lang, 'cloud').map((c) => ({ ...c, deck: 'pitfalls' }))
   ]

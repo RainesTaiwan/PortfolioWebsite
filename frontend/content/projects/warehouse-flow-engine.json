@@ -11,7 +11,12 @@
     "en": "The project rule is that every decision happens on the flow engine, so each run is visible, traceable and maintainable: every node of every order is logged. Flows are data (templates, nodes, links), so a new order type can be cloned from an existing one by a migration — two flows were created exactly that way — and a new step is \"add a node type: one master row, one executor, register it\". Trade-off: more moving parts than a plain method, and the flow data itself must be migrated and tested.",
     "zh": "專案的原則是「所有決策都在流程引擎上做」，所以每次執行都看得到、追得到、好維護：每張訂單的每個節點都有紀錄。流程是資料（範本、節點、連線），新的訂單類型可以用 migration 從既有流程複製，其中兩條流程就是這樣建的；新增步驟＝新增一種節點：一筆主檔、一個 executor、註冊。代價：比直接寫方法多了很多元件，流程資料本身也要做 migration 和測試。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain: every step is logged and traceable, and new order types are cloned as data. Cost: more indirection — the end-to-end path is spread across DB rows and executors, so it is harder to read than one method, and flow data itself needs migrations and tests. Alternatives: a plain coded state machine (better when there are few, stable flows) or a BPMN engine such as Camunda (better when business users must edit flows visually).",
+    "zh": "得到：每一步都有紀錄、可追蹤，新訂單類型用資料複製。代價：多了一層間接，整條路徑分散在資料庫的資料和 executor 之間，比讀一個方法難懂；流程資料本身也要 migration 和測試。替代方案：直接寫成程式的狀態機（流程少又穩定時更好）、Camunda 這類 BPMN 引擎（業務人員需要用圖形介面自己改流程時更好）。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -22,7 +27,12 @@
     "en": "One rule: only the node-end consumer decides what runs next. Executors only report \"I finished\". That gives one place to read and debug routing, keeps executors independent, and means a node-end signal is only sent after the database transaction commits, so the next step never sees half-written state. Every outbound message is also logged before sending. Cost: an extra hop of latency and more infrastructure (ActiveMQ) to run.",
     "zh": "規則只有一條：只有「節點結束的 consumer」能決定下一步，executor 只回報「我做完了」。這樣路由邏輯只在一個地方，好讀好除錯；executor 彼此獨立；而且節點結束訊號只會在資料庫交易 commit 之後送出，下一步不會看到寫到一半的資料。每則送出的訊息在送出前都會先記錄。代價：多一跳延遲，也要多維運 ActiveMQ。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain: one routing authority, routing only after commit, executors decoupled, every message logged. Cost: an extra network hop per step, a broker to operate, eventual consistency, and you must handle duplicate or out-of-order messages; local debugging needs the broker running. Alternative: in-process synchronous orchestration — simpler and faster when everything runs in one process and steps are short.",
+    "zh": "得到：只有一個路由者、commit 之後才路由、executor 彼此解耦、每則訊息都有紀錄。代價：每一步多一次網路往返、多一個 broker 要維運、資料是最終一致，還要處理重複或順序錯亂的訊息；本機除錯也得把 broker 跑起來。替代方案：同一個程式內同步串接，所有東西在同一個程序、步驟又短的時候更簡單也更快。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -33,7 +43,12 @@
     "en": "When an operator presses a button to release a waiting step, the claim is saved and, in the same transaction, a row is written to an outbox table. A dispatcher sends the node-end message only after that commit, retries failed sends, and after 5 failed attempts marks it DEAD, which fails the flow as a system error. Lesson learned: the retry method existed and was tested, but nothing scheduled it in production — a stuck row had no real retry until I added a scheduler.",
     "zh": "操作員按下按鈕放行等待中的步驟時，這次領取和一筆 outbox 紀錄在同一個交易裡寫入。dispatcher 在 commit 之後才送出節點結束訊息，送失敗會重試，連續 5 次失敗標成 DEAD，流程以系統錯誤結束。學到的事：重試方法寫好了也有測試，但正式環境沒有排程去呼叫它，卡住的紀錄根本不會重試，後來補了排程器才修好。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain: a message is never sent for data that was rolled back, and never lost if sending fails. Cost: an extra table, a dispatcher and a scheduler, a small delay before sending, and delivery is at-least-once, so the receiver must tolerate duplicates. Alternatives: sending inside the transaction (simpler, but can send a message for data that later rolls back) or change-data-capture such as Debezium (no polling, but much more infrastructure).",
+    "zh": "得到：不會為了被 rollback 的資料送出訊息，送失敗也不會遺失。代價：多一張表、一個 dispatcher 和排程器，送出前會有一點延遲；而且是「至少送達一次」，接收端必須能處理重複訊息。替代方案：在交易內直接送（簡單，但可能替之後被 rollback 的資料送出訊息），或用 Debezium 這類 CDC（不用輪詢，但基礎設施多很多）。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -44,7 +59,12 @@
     "en": "Before: one table with fixed columns for conveyor positions 1–3, so adding a fourth position meant changing the schema. After: a type → unit → status model with a JSON payload, so a new conveyor or device is just a new unit and payload; PLC and AGV use the same abstraction. All PLC writes go through one motion-control service and one data converter, so no register indices are scattered in the code. Cost: the unit master data and type config must be maintained and migrations kept aligned.",
     "zh": "之前：一張表、輸送帶位置 1–3 是固定欄位，要加第 4 個位置就得改表。之後：型別 → 單元 → 狀態三層，狀態用 JSON，新增輸送帶或設備只要加一個單元和 payload；PLC 和 AGV 共用同一套抽象。所有 PLC 寫入都走同一個 motion-control service 和同一個資料轉換器，程式裡不會到處散落暫存器編號。代價：要維護單元主檔和型別設定，migration 也要對齊。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain (from the design doc): a new conveyor or device is new data, not a schema change, and PLC and AGV share one model. Cost (also from the doc): unit master data and type config must be maintained and migrations kept aligned. Plus: state in a JSON payload loses column types and database constraints, so validation moves into code. Fixed columns are better when the device set will never change.",
+    "zh": "得到（設計文件寫的）：新增輸送帶或設備只是加資料，不用改表，PLC 和 AGV 共用同一套模型。代價（文件也寫了）：要維護單元主檔和型別設定，migration 要對齊。另外：狀態放在 JSON 裡會失去欄位型別和資料庫約束，檢查要移到程式裡做。設備種類永遠不會變的話，固定欄位反而比較好。"
+   },
+   "tradeoffBasis": "docs"
   },
   {
    "q": {
@@ -55,7 +75,12 @@
     "en": "Integration tests start real MySQL and ActiveMQ in containers (Testcontainers), wait for async results with Awaitility instead of sleeping, and use a PLC simulator. The repo has 72 test classes. A lesson from staging: a unit test that injected a value straight into the flow context passed, but production went through a JSON round-trip and the value was wrong — so I test what the consumer writes and what the executor reads separately, plus the link between them.",
     "zh": "整合測試用 Testcontainers 啟動真的 MySQL 和 ActiveMQ，非同步結果用 Awaitility 等，不用 sleep，硬體用 PLC 模擬器。repo 裡有 72 個測試類別。staging 學到的教訓：直接把值塞進流程 context 的單元測試會過，但正式環境要經過 JSON 序列化再讀回來，值就錯了。所以我分開測「consumer 寫了什麼」和「executor 讀到什麼」，也測兩者之間的串接。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain: tests exercise real SQL, real transactions and real message delivery — they caught bugs mocks would hide. Cost: slower test runs, Docker is required in CI, and async timing can make tests flaky unless waits are well bounded (a fixed production delay forced test timeouts from 10 s to 20 s). Mocks are faster and fine for pure logic, but they gave false confidence on the data pipeline.",
+    "zh": "得到：測試跑的是真的 SQL、真的交易、真的訊息傳遞，抓到 mock 會藏住的 bug。代價：測試比較慢、CI 要有 Docker，非同步時序沒設好上限的話測試會不穩（正式環境加了一段固定延遲，測試等待上限就得從 10 秒加到 20 秒）。mock 比較快，純邏輯用 mock 沒問題，但在資料管線上給了錯誤的信心。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -66,7 +91,12 @@
     "en": "The Copilot never commands hardware. Its tools only create a request in QUEUED status and enqueue the same flow-start message production uses, so every move still goes through the flow engine, its checks and its logs. The design rule for AI routing goes further: the LLM may only rank candidates the system already generated, its output must match a strict schema, and there is a fallback if it fails. Every chat is written to an audit log.",
     "zh": "Copilot 絕不直接控制硬體。它的工具只會建立一筆 QUEUED 狀態的請求，再送出和正式流程一模一樣的流程開始訊息，所以每一次搬運都還是經過流程引擎、它的檢查和紀錄。AI 調度的設計規則更嚴：LLM 只能替系統已經產生的候選排序，輸出必須符合嚴格的格式，失敗就走備援。每次對話都寫進稽核紀錄。"
    },
-   "basis": "code"
+   "basis": "code",
+   "tradeoff": {
+    "en": "Gain: the AI cannot cause an unsafe physical action; everything goes through the same checks and logs as normal orders. Cost: the Copilot is less capable — it cannot do anything the flow engine does not already support, and actions are slower because they go through the queue. A direct device tool would be faster and more flexible, but on physical equipment that is the wrong trade.",
+    "zh": "得到：AI 不可能造成不安全的實體動作，所有事都經過跟一般訂單一樣的檢查和紀錄。代價：Copilot 能力受限，流程引擎沒支援的事它做不到；動作要經過佇列，也比較慢。直接控制設備的工具會更快、更靈活，但在實體設備上，這是錯誤的取捨。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -77,7 +107,12 @@
     "en": "What the repo shows: the chat and embedding models are served by Ollama, vectors live in Postgres with pgvector, separate from the MySQL operational database, and the system is deployed offline (images built, copied over and loaded on site). Suggested framing — the reason is not written in the repo docs, confirm it matches yours: on-site systems may have no reliable internet, operational data stays inside the site, and RAG can be switched off without touching the core flows.",
     "zh": "repo 裡看得到的：對話和 embedding 模型由 Ollama 提供，向量存在 Postgres（pgvector），和營運用的 MySQL 分開，整套系統是離線部署（建好映像、複製過去、在現場載入）。建議說法（repo 文件沒寫理由，請確認跟你的考量一致）：現場不一定有穩定的網路、營運資料留在廠內、RAG 可以關掉而不影響核心流程。"
    },
-   "basis": "suggested"
+   "basis": "suggested",
+   "tradeoff": {
+    "en": "Gain: works without internet and data stays on site. Cost: smaller local models usually answer less well than large cloud models, the site needs hardware for them, and model updates are manual. The second database (Postgres for vectors) had a real cost: its JdbcTemplate bean silently replaced the MySQL one and broke the timeout path. A cloud API wins when there is reliable internet and the data may leave the site.",
+    "zh": "得到：沒網路也能用、資料留在廠內。代價：地端的小模型通常不如雲端大模型回答得好，現場要有跑模型的硬體，模型更新也要手動。第二個資料庫（放向量的 Postgres）真的付出過代價：它的 JdbcTemplate bean 默默取代了 MySQL 的那個，弄壞了逾時處理路徑。網路穩定、資料可以離開現場的話，雲端 API 比較好。"
+   },
+   "tradeoffBasis": "docs"
   },
   {
    "q": {
@@ -88,7 +123,12 @@
     "en": "The schema is the source of truth and every environment must reach it by the same ordered steps; editing an applied file makes environments disagree. Story: a migration that deleted flow nodes passed locally because the local database was freshly rebuilt, then crash-looped staging on boot because real runs still referenced those nodes through a foreign key. Rule since then: release the references first, and pair targeted UPDATE migrations with a test that asserts the content actually changed — another one had silently matched zero rows.",
     "zh": "資料庫結構以 migration 為準，每個環境都要照同樣的順序走到同一個狀態；改已套用的檔案會讓環境之間不一致。實例：一個刪除流程節點的 migration 在本機會過，因為本機資料庫剛重建過；到了 staging 卻每次開機都崩潰，因為真實執行紀錄還透過外鍵指著那些節點。之後的規則：先解除參照；目標明確的 UPDATE migration 要配一個檢查內容真的有改到的測試，因為另一個 migration 曾經默默更新了 0 筆。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain: every environment is built by the same ordered steps and can be reproduced. Cost: mistakes are fixed forward with new migrations — the history grows (104 files) and a typo cannot be quietly corrected. Alternatives: running SQL by hand or letting the ORM generate the schema are faster at first, but environments drift apart and production changes become untraceable.",
+    "zh": "得到：每個環境都照同樣的順序建出來，可以重現。代價：錯誤只能用新的 migration 往前修，歷史越來越長（104 個檔），寫錯字也不能默默改掉。替代方案：手動跑 SQL 或讓 ORM 自動產生結構，一開始比較快，但環境會越來越不一致，正式環境的改動也追不到。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -99,7 +139,12 @@
     "en": "Two candidates. (1) Race condition: the first check that a conveyor position was empty required two stable sensor readings, but the asynchronous wake-up path completed on a single reading. A transient \"empty\" while a pallet was still crossing could release the next pallet into a collision. Fix: persist the stable-reading counter in the flow context so both paths use the same debounce. (2) A Postgres JdbcTemplate bean for vectors silently replaced Spring Boot's MySQL one, so one repository ran on the wrong database and the whole timeout path never worked — no startup error. Fix: explicit @Qualifier on every MySQL injection.",
     "zh": "兩個可以講。(1) 競態條件：第一次檢查輸送帶位置是否淨空時，要求連續兩次穩定讀值；但非同步喚醒的那條路徑只看一次就放行。棧板還在通過時出現一次短暫的「空」，就可能放下一個棧板進來撞上。修法：把穩定讀值的計數存進流程 context，兩條路徑用同樣的防抖。(2) 向量用的 Postgres JdbcTemplate bean 默默取代了 Spring Boot 的 MySQL 那個，有一個 repository 連到錯的資料庫，整條逾時處理路徑從來沒運作過，啟動時也沒報錯。修法：每個 MySQL 注入都明確加 @Qualifier。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Fix trade-offs: debouncing waits for several stable readings, so each release is slightly slower — accepted, because a collision costs far more than a second. Explicit qualifiers on every database injection are more verbose than implicit wiring, but they turn a silent wrong-database bug into a compile-time choice.",
+    "zh": "修法本身的取捨：防抖要等好幾次穩定讀值，每次放行都會慢一點；但碰撞的代價遠大於多等一秒，所以接受。每個資料庫注入都明確加 qualifier，比自動注入囉嗦，但能把「默默連錯資料庫」變成寫程式時就要明確做的選擇。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -110,7 +155,12 @@
     "en": "The flow pauses at a gate node and waits for an operator button press, with a timeout. Timeout is a business outcome: the flow ends FAILED. If the routing message cannot be delivered after retries, that is a system error: SYS_ERROR, and generic recovery is blocked for these gates. The timeout was raised from 5 to 15 minutes after a production run where the press arrived about 17 seconds late.",
     "zh": "流程停在一個關卡節點，等操作員按按鈕，有逾時限制。逾時是業務結果：流程以 FAILED 結束。路由訊息重試後還是送不出去，是系統錯誤：SYS_ERROR，而且這類關卡不允許一般的復原。正式環境有一次按鈕晚了大約 17 秒才按，之後逾時從 5 分鐘調成 15 分鐘。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "A longer timeout (15 instead of 5 minutes) means fewer false failures when an operator is a bit late, but an abandoned step holds the conveyor longer before anyone is alerted. Separating FAILED (business) from SYS_ERROR (system) gives clearer operations and recovery rules, at the cost of more states for operators and code to handle.",
+    "zh": "逾時加長（從 5 分鐘到 15 分鐘）：操作員晚一點按，不會被誤判失敗；但沒人處理的步驟會佔住輸送帶更久才有人被通知。把 FAILED（業務）和 SYS_ERROR（系統）分開，維運和復原規則比較清楚，代價是操作員和程式要處理的狀態變多。"
+   },
+   "tradeoffBasis": "docs"
   },
   {
    "q": {
@@ -121,7 +171,12 @@
     "en": "Images are built with a unique tag, saved as a tar, copied to the site server and loaded; the deploy script replaces the container and checks inside the jar that the expected code is really there. The reason: deploying \"latest\" had run an old image, so a fixed step still failed on site. Also: restarting a container does not pick up code changes — the image must be rebuilt.",
     "zh": "映像用唯一的 tag 建置、存成 tar、複製到現場伺服器再載入；部署腳本會換掉容器，並檢查 jar 裡面真的有預期的程式碼。原因：用「latest」部署時跑到舊映像，已經修好的步驟在現場還是失敗。另外：重啟容器不會吃到新程式碼，一定要重建映像。"
    },
-   "basis": "docs"
+   "basis": "docs",
+   "tradeoff": {
+    "en": "Gain: works with no registry or internet on site, and the jar check proves the right code is running. Cost: manual steps, large files to copy, and no automatic rollback unless you keep the previous tar. A private registry plus a CI/CD pull is better as soon as the site has a reliable network.",
+    "zh": "得到：現場不需要映像倉庫或網路，檢查 jar 能證明跑的是對的程式碼。代價：步驟要手動、檔案很大要複製，除非留著上一版的 tar，否則沒有自動回滾。只要現場網路穩定，私有映像倉庫加 CI/CD 自動拉取比較好。"
+   },
+   "tradeoffBasis": "analysis"
   },
   {
    "q": {
@@ -132,7 +187,12 @@
     "en": "Honest gaps: one conveyor position's in-position sensor did not behave like the others; I worked around it with a fixed delay instead of finding the real bit layout from the PLC logic — that is the real fix. A diagnostic API for stuck operator tasks is designed but not built. Suggested framing for the rest — confirm: earlier contract tests between the queues and the router, and moving more checks from manual staging runs into automated tests.",
     "zh": "老實說的缺口：有一個輸送帶位置的到位感測器跟其他位置行為不一樣，我用固定延遲繞過，沒有從 PLC 邏輯找出真正的位元配置，那才是根本解法。查卡住的操作員任務的診斷 API 已經設計好，還沒實作。其餘建議說法（請確認）：更早在佇列和路由之間加契約測試、把更多 staging 手動驗證改成自動測試。"
    },
-   "basis": "suggested"
+   "basis": "suggested",
+   "tradeoff": {
+    "en": "The fixed delay is itself a trade-off: it unblocked production immediately, but it hides the real cause and adds a fixed wait to every run. The honest answer in an interview: the workaround was the right short-term call, and the root cause — the real sensor bit layout — is still owed.",
+    "zh": "固定延遲本身就是一個取捨：它讓正式環境馬上能繼續運作，但把真正的原因藏起來，每次執行也多一段固定等待。面試時誠實的說法：短期內這個繞道是對的決定，但根本原因（真正的感測器位元配置）還沒找出來。"
+   },
+   "tradeoffBasis": "docs"
   }
  ],
  "terms": [

@@ -14,7 +14,7 @@ const next = projects[index + 1]
 const extra = projectExtras[project.id]
 const used = new Set<string>()
 const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
-const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文件／repo' }, code: { en: 'From the code', zh: '根據程式碼' }, suggested: { en: 'Suggested framing — confirm before using', zh: '建議說法，使用前請確認' } }
+const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文件／repo' }, code: { en: 'From the code', zh: '根據程式碼' }, suggested: { en: 'Suggested framing — confirm before using', zh: '建議說法，使用前請確認' }, analysis: { en: 'Engineering trade-off analysis (not from the repo)', zh: '工程取捨分析（非 repo 記載）' } }
 ---
 <article class="detail">
   <div class="container narrow">
@@ -52,7 +52,8 @@ const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文�
           <details>
             <summary>{tt(x.q)}</summary>
             <p set:html={link(tt(x.a))} />
-            <p class={`basis ${x.basis}`}>{tt(basis[x.basis])}</p>
+            <p class={`basis ${x.basis}`}>{lang === 'zh' ? '答案根據：' : 'Answer basis: '}{tt(basis[x.basis])}</p>
+            {x.tradeoff && (<div class="to"><b>{lang === 'zh' ? '取捨（Trade-off）' : 'Trade-off'}</b><p set:html={link(tt(x.tradeoff))} /><p class="basis">{lang === 'zh' ? '取捨根據：' : 'Trade-off basis: '}{tt(basis[x.tradeoffBasis])}</p></div>)}
           </details>
         ))}
       </section>
@@ -70,6 +71,8 @@ const basis = { docs: { en: 'From the design docs / repo', zh: '根據設計文�
 .interview summary { cursor: pointer; font-weight: 600; }
 .interview .basis { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .interview .basis.suggested { color: #b45309; }
+.interview .to { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 8px; }
+.interview .to p { margin: 4px 0 0; }
 
 .detail {
   padding: 48px 0 96px;
