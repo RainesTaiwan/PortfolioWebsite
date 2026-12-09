@@ -177,5 +177,7 @@
  "Identity Platform": "browser ── sign in with Google ──▶ ID token\nbrowser ── request + token ──▶ Cloud Run (public)\n                               code: verify token → OK / 401",
  "Identity-Aware Proxy (IAP)": "user ──▶ [ IAP: signed in? allowed? ] ──▶ app\n               │ no\n               ▼\n            blocked before reaching the app",
  "Allowlist": "allowlist = { me@example.com }\nme@example.com     ─▶ in list  ─▶ answer\nsomeone@else.com   ─▶ not in   ─▶ 403",
- "Corpus": "corpus.json\n├─ wiki terms\n├─ Cloud & AI notes\n└─ LeetCode notes\n   each piece: text + URL + title + language"
+ "Corpus": "corpus.json\n├─ wiki terms\n├─ Cloud & AI notes\n└─ LeetCode notes\n   each piece: text + URL + title + language",
+ "SMART goals": "vague:  \"build an AI Q&A\"\nSMART:  S owner-only Ask box on the site\n        M 30 test questions: hit rate + citations\n        A pipeline + retrieval already built\n        R shows a full RAG system for AI roles\n        T live 2026-12-19, report 2026-12-23",
+ "OKR": "Objective:   make PKM AI answers trustworthy\n  KR1: hit rate on 30 test questions   → graded 0–1.0\n  KR2: citation accuracy               → graded 0–1.0\n  KR3: 0 paid calls from blocked users → graded 0–1.0"
 }
