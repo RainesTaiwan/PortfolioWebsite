@@ -60,6 +60,20 @@
   },
   {
    "q": {
+    "en": "The node-end signal goes out after the commit. What if the process dies, or ActiveMQ is down, right after the commit?",
+    "zh": "node-end 訊號在 commit 之後才送。如果 commit 完、送出前程式掛了，或 ActiveMQ 剛好掛掉呢？"
+   },
+   "a": {
+    "en": "That gap is real for ordinary nodes. They send the signal from an after-commit hook, and if the send fails it is only logged, not retried. Operator steps are different: their signal is written to an outbox table in the same transaction, and a scheduler retries it every 15 seconds, because those steps can wait a long time. If an ordinary signal is lost, the flow stops on that node. The dashboard refreshes about every 5 seconds and shows each active flow's current node, plus prompts such as \"please restock\" when a person has to act, so a stuck flow is visible on the floor.",
+    "zh": "一般節點確實有這個空窗。它們在 commit 後的 hook 裡送訊號，送失敗只會留 log，不會重試。操作員步驟不一樣：訊號在同一個交易裡寫進 outbox 表，排程每 15 秒重試，因為這類步驟可能等很久。一般節點的訊號如果掉了，流程就會停在那個節點。dashboard 大約每 5 秒更新一次，顯示每條進行中流程的當前節點，需要人處理時也會跳出「請補貨」這類提示，所以現場看得到流程停住了。"
+   },
+   "tradeoff": {
+    "en": "Sending straight after commit is simple and fast, and the outbox went where waits are long and losing a signal hurts most. The cost is that recovery for ordinary nodes depends on someone noticing the dashboard; nothing alerts on its own. If I did it again I'd route every node-end signal through the outbox, or add a job that flags flows sitting on one node for too long.",
+    "zh": "commit 後直接送很簡單也很快，outbox 先放在等待時間長、掉訊號影響最大的地方。代價是一般節點的復原要靠人注意到 dashboard，系統本身不會主動告警。重來的話，我會讓所有 node-end 訊號都走 outbox，或加一個排程，找出停在同一個節點太久的流程。"
+   }
+  },
+  {
+   "q": {
     "en": "Why put the PLC behind Resource Units?",
     "zh": "為什麼把 PLC 包在 Resource Unit 後面？"
    },
