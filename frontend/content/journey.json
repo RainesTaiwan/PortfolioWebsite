@@ -1071,8 +1071,8 @@
     "zh": "錯題庫重做"
    },
    "b": {
-    "zh": "STAR 故事 #1：獨立顧問時期從 0 到 1 交付",
-    "en": "STAR story #1: 0-to-1 delivery as an independent consultant"
+    "en": "Story practice in English #1, #2",
+    "zh": "故事英文版 #1、#2"
    },
    "leetcode": []
   },
@@ -1085,8 +1085,8 @@
     "en": "LeetCode 146 LRU Cache"
    },
    "b": {
-    "zh": "STAR 故事 #2：誠品跨部門需求溝通",
-    "en": "STAR story #2: cross-team requirements"
+    "en": "Story practice in English #3, #4",
+    "zh": "故事英文版 #3、#4"
    },
    "leetcode": [
     "146"
@@ -1101,8 +1101,8 @@
     "en": "LeetCode 23 Merge k Sorted Lists"
    },
    "b": {
-    "zh": "STAR 故事 #3：衝突解決",
-    "en": "STAR story #3: resolving conflict"
+    "en": "Story practice in English #5, #6",
+    "zh": "故事英文版 #5、#6"
    },
    "leetcode": [
     "23"
@@ -1117,8 +1117,8 @@
     "en": "LeetCode 76 Minimum Window Substring"
    },
    "b": {
-    "zh": "STAR 故事 #4：WMS / ERP 資料一致性難題",
-    "en": "STAR story #4: WMS / ERP data consistency"
+    "en": "Story practice in English #7, #8",
+    "zh": "故事英文版 #7、#8"
    },
    "leetcode": [
     "76"
@@ -1133,8 +1133,8 @@
     "en": "LeetCode 56 Merge Intervals (intervals)"
    },
    "b": {
-    "zh": "STAR 故事 #5：失敗與學到的事",
-    "en": "STAR story #5: a failure and what I learned"
+    "en": "Random behavioral questions in English",
+    "zh": "英文行為題隨機抽考"
    },
    "leetcode": [
     "56"
