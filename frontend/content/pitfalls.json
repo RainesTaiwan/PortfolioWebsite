@@ -238,7 +238,8 @@
      "D23",
      "D24",
      "D25",
-     "D27"
+     "D27",
+     "D28"
     ]
    },
    "title": {
@@ -250,8 +251,8 @@
     "zh": "測試顯示 `FAIL ... got None`。"
    },
    "cause": {
-    "en": "A function without `return` returns `None`. On D27 the review function still only had `pass`, so all three 238 tests got `None`.",
-    "zh": "沒有 `return` 的函式會回傳 `None`。D27 複習題的函式裡還只有 `pass`，所以 238 的三個測試都拿到 `None`。"
+    "en": "A function without `return` returns `None`. On D27 the 238 review still only had `pass`; on D28 the 102 redo had no `return res` at the end, so the empty-tree test passed (it returns `[]` early) but the other two got `None`.",
+    "zh": "沒有 `return` 的函式會回傳 `None`。D27 的 238 複習題只有 `pass`；D28 重做 102 時最後沒寫 `return res`，所以空樹的測試會過（它提早 `return []`），另外兩個拿到 `None`。"
    },
    "fix": {
     "en": "Make sure the final `return` exists and is indented inside the function.",
