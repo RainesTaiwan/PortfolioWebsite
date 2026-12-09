@@ -4,7 +4,7 @@ import { UI } from '../utils/ui'
 import { t, href } from '../utils/i18n'
 import { projectExtras } from '../projects'
 import { wikify } from '../wiki'
-import { esc } from '../utils/md'
+import { esc, inline } from '../utils/md'
 const { project, lang } = Astro.props
 const u = (k) => t(UI[k], lang)
 const tt = (x) => t(x, lang)
@@ -13,7 +13,11 @@ const prev = projects[index - 1]
 const next = projects[index + 1]
 const extra = projectExtras[project.id]
 const used = new Set<string>()
-const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
+const link = (s) => wikify(s.includes('<') ? s : esc(s), lang, { scope: 'cloud', used })
+const star = project.star
+const SL = lang === 'zh'
+  ? { situation: '情境', task: '任務', action: '行動：我做了什麼決定、為什麼', result: '結果', reflection: '反思：如果重來一次' }
+  : { situation: 'Situation', task: 'Task', action: 'Action: what I decided and why', result: 'Result', reflection: 'Reflection: if I did it again' }
 ---
 <article class="detail">
   <div class="container narrow">
@@ -38,11 +42,26 @@ const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
       )}
     </header>
     {project.image && <figure class="figure"><img src={project.image} alt={`${tt(project.title)} architecture`} /></figure>}
-    <section class="block"><h2>{u('problem')}</h2><p>{tt(project.problem)}</p></section>
-    <section class="block"><h2>{u('approach')}</h2><p set:html={link(tt(project.approach))} /></section>
-    {extra?.architecture && <section class="block"><h2>{lang === 'zh' ? '架構圖' : 'Architecture'}</h2><pre class="arch" lang="en">{extra.architecture}</pre></section>}
-    <section class="block"><h2>{u('challenges')}</h2><ul>{project.challenges.map((c) => <li>{tt(c)}</li>)}</ul></section>
-    <section class="block"><h2>{u('results')}</h2><ul class="results">{project.results.map((r) => <li>{tt(r)}</li>)}</ul></section>
+    {star ? (
+      <Fragment>
+        <section class="block star"><h2><span class="sl">S</span>{SL.situation}</h2><p set:html={link(tt(star.situation))} /></section>
+        <section class="block star"><h2><span class="sl">T</span>{SL.task}</h2><p set:html={link(tt(star.task))} /></section>
+        <section class="block star"><h2><span class="sl">A</span>{SL.action}</h2>
+          {extra?.architecture && <pre class="arch" lang="en">{extra.architecture}</pre>}
+          <ul class="actions">{star.action.map((a) => <li set:html={link(inline(tt(a)))} />)}</ul>
+        </section>
+        <section class="block star"><h2><span class="sl">R</span>{SL.result}</h2><ul class="results">{star.result.map((r) => <li set:html={link(tt(r))} />)}</ul></section>
+        {tt(star.reflection) && <section class="block star reflect"><h2><span class="sl">+</span>{SL.reflection}</h2><p set:html={link(tt(star.reflection))} /></section>}
+      </Fragment>
+    ) : (
+      <Fragment>
+        <section class="block"><h2>{u('problem')}</h2><p>{tt(project.problem)}</p></section>
+        <section class="block"><h2>{u('approach')}</h2><p set:html={link(tt(project.approach))} /></section>
+        {extra?.architecture && <section class="block"><h2>{lang === 'zh' ? '架構圖' : 'Architecture'}</h2><pre class="arch" lang="en">{extra.architecture}</pre></section>}
+        <section class="block"><h2>{u('challenges')}</h2><ul>{project.challenges.map((c) => <li>{tt(c)}</li>)}</ul></section>
+        <section class="block"><h2>{u('results')}</h2><ul class="results">{project.results.map((r) => <li>{tt(r)}</li>)}</ul></section>
+      </Fragment>
+    )}
     {extra?.interview && (
       <section class="block interview">
         <h2>{lang === 'zh' ? '面試可能會被問的問題' : 'Questions I expect in an interview'}</h2>
@@ -172,6 +191,10 @@ const link = (s) => wikify(esc(s), lang, { scope: 'cloud', used })
   margin-bottom: 6px;
 }
 
+.star h2 { display: flex; align-items: center; gap: 10px; }
+.sl { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 800; flex: none; }
+.actions li { margin-bottom: 12px; }
+.reflect p { border-left: 3px solid var(--accent); padding-left: 14px; }
 .results li::marker {
   color: var(--accent);
 }

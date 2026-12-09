@@ -8,7 +8,28 @@ const pick = (v, lang) => (v == null ? '' : typeof v === 'string' ? v : v[lang] 
 // join(a, ' · ', b) → { en, zh } built from each part in that language
 const join = (...parts) => ({ en: parts.map((p) => pick(p, 'en')).join(''), zh: parts.map((p) => pick(p, 'zh')).join('') })
 
+const plain = (v) => (v == null ? v : typeof v === 'string' ? v.replace(/\*\*/g, '') : { en: plain(v.en), zh: plain(v.zh) })
+const STAR = {
+  st: { en: 'Situation & task', zh: '情境與任務' },
+  a: { en: 'Action: what I decided and why', zh: '行動：我做了什麼決定、為什麼' },
+  r: { en: 'Result', zh: '結果' },
+  ref: { en: 'Reflection: if I did it again', zh: '反思：如果重來一次' }
+}
+
+function starSlides(p) {
+  const s = p.star
+  const slides = [
+    { eyebrow: join(p.role, ' · ', p.period), title: p.title, body: p.summary, tags: p.tech },
+    { eyebrow: p.title, title: STAR.st, list: [s.situation, s.task] },
+    { eyebrow: p.title, title: STAR.a, list: s.action.map(plain) },
+    { eyebrow: p.title, title: STAR.r, list: s.result }
+  ]
+  if (pick(s.reflection, 'en')) slides.push({ eyebrow: p.title, title: STAR.ref, body: s.reflection })
+  return slides
+}
+
 function projectSlides(p) {
+  if (p.star) return starSlides(p)
   const slides = [
     { eyebrow: join(p.role, ' · ', p.period), title: p.title, body: p.summary, tags: p.tech },
     { eyebrow: p.title, title: UI.problem, body: p.problem },

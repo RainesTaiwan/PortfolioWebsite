@@ -22,7 +22,7 @@ for (const p of Object.values(problems)) {
 }
 for (const pr of projects) {
   const ex = projectExtras[pr.id]
-  const text = [pr.approach.en, ...(ex?.interview || []).map((x) => x.a.en)].join(' ')
+  const text = [...(pr.star ? pr.star.action.map((x) => x.en) : [pr.approach.en]), ...(ex?.interview || []).map((x) => x.a.en)].join(' ')
   const used = new Set()
   wikify(esc(text), 'en', { scope: 'cloud', used })
   for (const x of ex?.terms || []) used.add(terms.find((t) => t.term === x.term)?.slug)

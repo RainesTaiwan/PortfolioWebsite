@@ -46,25 +46,32 @@ export const projects = [
     status: { en: 'In production', zh: '已上線' },
     tech: ['Java 17', 'Spring Boot 3', 'MySQL', 'Flyway', 'ActiveMQ (JMS)', 'Testcontainers', 'Vue 3', 'Docker', 'Spring AI', 'Ollama', 'pgvector'],
     links: { demo: '', repo: '' },
-    image: '',
-    problem: {
-      en: 'Inbound and outbound orders have to move across conveyors, a robot arm, RFID readers, AGVs and operator confirmations. Every device answers asynchronously, and any of them can be late, wrong or offline. A mistake here moves a real pallet, so I needed control logic I could trace, that stayed safe when timing went wrong, and that I could extend with new order types and devices.',
-      zh: '入庫和出庫訂單要經過輸送帶、機械手臂、RFID、AGV，還有操作員確認。每個設備都是非同步回應，任何一個都可能延遲、出錯或離線。這裡出錯會搬動真的棧板，所以我需要一套追得到、時序亂掉也不會出事、又能加新訂單類型和新設備的控制邏輯。'
+    star: {
+      situation: {
+        en: 'An automated pallet warehouse where every order crosses conveyors (PLC), a robot arm, RFID readers, AGVs and operator confirmations. Each device answers asynchronously and can be late, wrong or offline, and a mistake moves a real pallet.',
+        zh: '一座自動化棧板倉儲，每張訂單都要經過輸送帶（PLC）、機械手臂、RFID、AGV 和操作員確認。每個設備都是非同步回應，可能延遲、出錯或離線，而出錯會搬動真的棧板。'
+      },
+      task: {
+        en: 'As the only developer, I had to design, build, test and deploy the control system: logic I could trace step by step, that stayed safe when timing went wrong, and that could take new order types and devices without a rewrite. The client also wanted AI help without any data leaving the site.',
+        zh: '我是唯一的開發者，要負責設計、實作、測試和部署整套控制系統：每一步都追得到、時序亂掉也不會出事、加新訂單類型和新設備不用重寫。客戶還希望導入 AI，但資料不能出廠。'
+      },
+      action: [
+        { en: '**One router, not many.** I made a single node-end consumer the only place that decides which step runs next. Executors only report "done", and that signal goes out after the database commit. Why: when a pallet is in the wrong place, there is exactly one place to look, and no message ever describes data that was rolled back.', zh: '**只有一個地方決定下一步。** 我讓 node-end consumer 成為唯一決定下一個節點的地方，executor 只回報「做完了」，而且等資料庫 commit 之後才送出。為什麼：棧板跑錯位置時只有一個地方要查，也不會有訊息在描述已經 rollback 的資料。' },
+        { en: '**Flows and devices as data.** Flows are templates in MySQL, and devices sit behind Resource Units, so a new conveyor or order type is new rows, not new code. The schema only changes through Flyway. Why: every change is a reviewable migration, and I copied two of the four order flows by migration instead of rebuilding them.', zh: '**流程和設備都是資料。** 流程是 MySQL 裡的範本，設備包在 Resource Unit 後面，所以新增輸送帶或訂單類型是加資料，不是改程式。資料庫結構只透過 Flyway 改。為什麼：每個變更都是可以審查的 migration，四條訂單流程裡有兩條就是用 migration 複製出來的。' },
+        { en: '**Operator steps that can\'t get lost.** A button press can arrive at any time, so operator steps wait with a timeout and send their "done" signal through an outbox. Why: if the message broker is briefly down, the signal is still in the database and is sent later.', zh: '**操作員步驟不會遺失。** 按鈕隨時可能被按下，所以操作員步驟會帶逾時等待，「做完了」的訊號走 outbox。為什麼：訊息佇列短暫掛掉時，訊號還在資料庫裡，之後會補送。' },
+        { en: '**Tests against the real thing.** Integration tests run against real MySQL and ActiveMQ in containers, not mocks. This is how I found and fixed three bugs that mocks would have hidden: an async wake-up path that released the next pallet after one "empty" sensor reading (I moved the debounce counter into the flow context so both paths need two stable readings), a second datasource bean that silently pointed one repository at the wrong database (every injection now names its datasource), and a migration that passed on a fresh database but crash-looped staging because run history still pointed at deleted nodes (I now release references first and test what each migration changed).', zh: '**對真的環境測試。** 整合測試在容器裡對真的 MySQL 和 ActiveMQ 跑，不用 mock。我靠這個找到並修好三個 mock 會藏住的錯：非同步喚醒只看一次「空」就放下一個棧板（我把防抖計數放進流程 context，兩條路都要連續兩次穩定讀值）；第二個資料來源的 bean 讓一個 repository 悄悄連錯資料庫（現在每個注入都明確指定資料來源）；一個 migration 在新資料庫會過、到 staging 卻每次開機崩潰，因為執行紀錄還指著被刪掉的節點（現在我先解除參照，並測試每個 migration 實際改了什麼）。' },
+        { en: '**AI that can\'t touch the hardware.** The client didn\'t allow data to leave the site, so the AI Copilot runs on site (Ollama, with RAG over pgvector). Its tools can only queue a normal flow request, which then goes through the same router and checks as any other order. Why: the AI can help, but it never drives a device directly.', zh: '**AI 碰不到硬體。** 客戶不允許資料出廠，所以 AI Copilot 在現場跑（Ollama，用 pgvector 做 RAG）。它的工具只能排入一般的流程請求，之後跟其他訂單一樣經過同一個 router 和同樣的檢查。為什麼：AI 可以幫忙，但絕不直接控制設備。' }
+      ],
+      result: [
+        { en: 'Took the control system into production, measured by four order-flow templates, 104 migrations and 72 integration test classes, by building it alone on a single-router flow engine with container-based tests.', zh: '把控制系統做到正式上線，成果是四條訂單流程範本、104 個 migration、72 個整合測試類別，做法是一個人以單一 router 的流程引擎加上容器化整合測試完成。' },
+        { en: 'Launched an on-site AI Copilot, measured by every chat being audited and every action going through the normal flow path, by limiting its tools to queuing flow requests.', zh: '上線地端 AI Copilot，每次對話都有稽核紀錄、每個動作都走一般流程路徑，做法是把它的工具限制成只能排入流程請求。' }
+      ],
+      reflection: {
+        en: '',
+        zh: ''
+      }
     },
-    approach: {
-      en: 'Flows are templates stored in MySQL and run by a flow engine. Only one consumer decides which node runs next; executors just report that they finished, and that signal goes out after the database commit. Operator steps use an outbox. Devices sit behind Resource Units, so a new conveyor is new data rather than a schema change. The schema only changes through Flyway, and the integration tests run against real MySQL and ActiveMQ in containers. The AI Copilot runs on site (Ollama, with RAG over pgvector) and its tools can only queue a normal flow request. It never drives the hardware.',
-      zh: '流程是存在 MySQL 裡的範本，由流程引擎執行。下一個節點只由一個 consumer 決定，executor 只回報「做完了」，而且要等資料庫 commit 才送出。操作員步驟用 outbox。設備包在 Resource Unit 後面，新增輸送帶只是加資料，不用改表。資料庫結構只透過 Flyway 改，整合測試在容器裡對真的 MySQL 和 ActiveMQ 跑。AI Copilot 在現場跑（Ollama，用 pgvector 做 RAG），它的工具只能排入一般的流程請求，碰不到硬體。'
-    },
-    challenges: [
-      { en: 'The async wake-up path released the next pallet after one "empty" sensor reading, while the first check needed two stable readings. A brief false "empty" could have caused a collision. I moved the debounce counter into the flow context so both paths behave the same.', zh: '非同步喚醒那條路只看一次「空」就放下一個棧板，第一次檢查卻要連續兩次穩定讀值。只要一次短暫的假「空」，就可能撞上。我把防抖計數放進流程 context，讓兩條路的行為一致。' },
-      { en: 'A second datasource bean quietly replaced the main one. One repository ran on the wrong database and the whole timeout path never worked, with no error at startup. Every injection now names its datasource explicitly.', zh: '第二個資料來源的 bean 悄悄取代了主要的那個，有一個 repository 一直連錯資料庫，整條逾時處理從沒動過，啟動時也沒報錯。現在每個注入都明確指定資料來源。' },
-      { en: 'A migration passed on my freshly rebuilt local database and then crash-looped staging, because real run history still pointed at the deleted nodes. Now I release references first and test what each migration actually changed.', zh: '一個 migration 在剛重建的本機資料庫會過，到 staging 卻每次開機都崩潰，因為真實的執行紀錄還指著被刪掉的節點。現在我會先解除參照，並測試每個 migration 實際改了什麼。' }
-    ],
-    results: [
-      { en: 'Running in production, built by me alone: four order-flow templates (two of them copied by migration), 104 migrations and 72 integration test classes.', zh: '已在正式環境運作，全部我一個人做：四條訂單流程範本（其中兩條用 migration 複製）、104 個 migration、72 個整合測試類別。' },
-      { en: 'The AI Copilot is live. It answers with RAG and queues tasks through the normal flow path, and every chat is audited.', zh: 'AI Copilot 已上線，用 RAG 回答問題，透過一般的流程路徑排入任務，每次對話都有稽核紀錄。' },
-      { en: 'The questions below are the ones I expect in an interview, with the trade-offs behind each choice.', zh: '下面是我預期面試會被問到的問題，以及每個選擇背後的取捨。' }
-    ]
+    image: ''
   },
   {
     id: 'highjump-integration',
@@ -78,24 +85,31 @@ export const projects = [
     status: { en: 'In production', zh: '已上線' },
     tech: ['SQL Server', 'T-SQL stored procedures', 'SQL CLR (C#)', 'HighJump WMS', 'EDI / FTP', 'REST APIs'],
     links: { demo: '', repo: '' },
-    image: '',
-    problem: {
-      en: 'The warehouse ran on a vendor WMS, but it also had AGVs, a sorter, a CAPS picking system, e-commerce platforms, an ERP and EDI partners. HighJump\'s built-in functions couldn\'t handle that equipment, and HighJump itself can only call stored procedures. It can\'t call an API.',
-      zh: '倉儲用的是原廠 WMS，但同時還有 AGV、分揀機、CAPS 揀貨系統、電商平台、ERP 和 EDI 夥伴。HighJump 內建的功能處理不了這些設備，而且它只能呼叫 stored procedure，不能呼叫 API。'
+    star: {
+      situation: {
+        en: 'HighJump WMS was too rigid for the warehouse\'s AGVs, sorter and CAPS picking, and it can only call stored procedures, not APIs.',
+        zh: 'HighJump WMS 太死，處理不了倉儲的 AGV、分揀機和 CAPS 揀貨，而且它只能呼叫 stored procedure，不能呼叫 API。'
+      },
+      task: {
+        en: 'The team built a gateway in SQL Server and an execution layer around it. As a team member, I owned four pieces of it, below.',
+        zh: '團隊在外面做了 SQL Server 裡的 gateway 和執行層。我是團隊成員，負責其中四塊，寫在下面。'
+      },
+      action: [
+        { en: '**Recovering deadlocked jobs.** Queue jobs killed as deadlock victims (SQL Server error 1205) stayed in a failed status, and their orders were stuck. I wrote a procedure that first copies those jobs to an audit table, then resets them so the scheduler runs them again. Copying first keeps a record of what failed before anything is changed.', zh: '**復原死結的工作。** 被 SQL Server 選成死結犧牲者（錯誤碼 1205）的工作會一直停在失敗狀態，訂單也卡住。我寫了一支程序，先把這些工作複製到稽核表，再重設讓排程重跑。先複製，是為了在改任何東西之前留下失敗的紀錄。' },
+        { en: '**Sending results back to HighJump.** Because HighJump can only call stored procedures, I wrote the procedures that upload finished cases and documents back to it, so it stays the record of orders and inventory.', zh: '**把結果傳回 HighJump。** 因為 HighJump 只能呼叫 stored procedure，我寫了把完成的箱子和單據上傳回去的程序，讓它繼續當訂單和庫存的主要紀錄。' },
+        { en: '**Case-ID control.** I built the case-ID control for the boxes the execution layer packs.', zh: '**箱號控制。** 我做了執行層裝箱時用的箱號控制。' },
+        { en: '**Replacing hand edits with procedures.** Re-closing a box or re-opening an order used to mean editing the database by hand. I wrote procedures for both, so the floor team could do it safely and the same way every time.', zh: '**用程序取代手動改資料庫。** 重新封箱、重新開啟訂單，以前要手動改資料庫。我把這兩件事寫成程序，讓現場人員可以安全、每次都用同樣的方式處理。' }
+      ],
+      result: [
+        { en: 'Went live with HighJump kept close to standard, by moving equipment and partner interfaces into the gateway and execution layer.', zh: '上線時 HighJump 維持接近標準版，做法是把設備和外部介面放進 gateway 和執行層。' },
+        { en: 'Deadlocked jobs rerun with an audit record, and box re-close and order re-open no longer need hand edits.', zh: '死結的工作會留下稽核紀錄並重跑；重新封箱、重新開啟訂單不再需要手動改資料庫。' }
+      ],
+      reflection: {
+        en: 'Logic in the database was easy to maintain at first but slowed down under load. If I did it again, I\'d put business logic in application code, as I did in my next system.',
+        zh: '邏輯放在資料庫一開始好維護，量一大就變慢。如果重來一次，我會把商業邏輯放在應用程式，就像我下一套系統的做法。'
+      }
     },
-    approach: {
-      en: 'HighJump stays in charge of orders and inventory. Because it can only call stored procedures, the gateway lives in SQL Server. It handles business logic and order confirmation, builds XML or JSON in SQL, and calls outside APIs through C# CLR assemblies. All work goes through a job queue with status codes and retry counts, and every call is logged. The execution layer runs the equipment: sorter batches, chutes, CAPS picking, boxes and case IDs, ship IDs and labels. It sends finished cases back to HighJump.',
-      zh: '訂單和庫存還是交給 HighJump。因為它只能呼叫 stored procedure，gateway 就做在 SQL Server 裡：處理商業邏輯和訂單確認，在 SQL 裡組好 XML 或 JSON，再透過 C# 的 CLR 組件呼叫外部 API。所有工作都經過有狀態碼、重試次數的 job queue，每次呼叫都有紀錄。執行層負責設備：分揀機批次、格口、CAPS 揀貨、箱子和箱號、出貨編號和標籤，完成的箱子再傳回 HighJump。'
-    },
-    challenges: [
-      { en: 'Queue jobs were killed as deadlock victims (SQL Server error 1205) and then sat in a failed status, so their orders were stuck. I wrote a procedure that copies those jobs to an audit table and resets them so the scheduler runs them again.', zh: 'queue 裡的工作被 SQL Server 選成死結犧牲者（錯誤碼 1205），結束後就一直停在失敗狀態，訂單也卡住。我寫了一支程序，把這些工作先複製到稽核表，再重設讓排程重跑。' },
-      { en: 'Re-closing a box or re-opening an order used to mean editing the database by hand. I wrote procedures so the floor team could do it safely and the same way every time.', zh: '重新封箱、重新開啟訂單，以前要手動改資料庫。我寫了程序，讓現場人員可以安全、每次都用同樣的方式處理。' }
-    ],
-    results: [
-      { en: 'In production. HighJump stays close to standard. The gateway handles business logic, order confirmation and the AGV, e-commerce, ERP and EDI interfaces, and the execution layer runs sorting, picking and packing.', zh: '已上線。HighJump 維持接近標準版；gateway 處理商業邏輯、訂單確認，以及 AGV、電商、ERP、EDI 的介面；執行層負責分揀、揀貨和裝箱。' },
-      { en: 'My part: the procedures that send finished cases and documents back to HighJump, the deadlock recovery for the job queue, case-ID control, and the box re-close and order re-open procedures.', zh: '我負責的部分：把完成的箱子和單據傳回 HighJump 的程序、job queue 的死結復原、箱號控制，以及重新封箱、重新開啟訂單的程序。' },
-      { en: 'Keeping logic in the database was easy to maintain at first, but under load it caused performance problems. That\'s why my next system puts the logic in application code; see the automated warehouse control system.', zh: '邏輯放在資料庫一開始好維護，但量一大就出現效能問題。所以我下一套系統把邏輯放回應用程式，請看「自動化倉儲控制系統」。' }
-    ]
+    image: ''
   },
   {
     id: 'pkm-ai',
