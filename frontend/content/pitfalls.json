@@ -23,17 +23,25 @@
     "en": "Forgot the call parentheses",
     "zh": "方法忘了加括號"
    },
-   "symptom": {
-    "en": "`stack.pop`, `q.popleft` do nothing and the result is wrong.",
-    "zh": "`stack.pop`、`q.popleft` 沒有反應，結果不對。"
+   "situation": {
+    "en": "Writing stack and queue code, `stack.pop` and `q.popleft` did nothing and the result was wrong.",
+    "zh": "寫 stack 和 queue 的程式時，`stack.pop`、`q.popleft` 沒有反應，結果不對。"
    },
-   "cause": {
-    "en": "Without `()` you only reference the method; it is never called.",
-    "zh": "沒有 `()` 只是拿到方法本身，並沒有呼叫它。"
+   "task": {
+    "en": "Find out why the item never came off.",
+    "zh": "找出為什麼東西沒有被拿出來。"
    },
-   "fix": {
-    "en": "Write `stack.pop()`, `q.popleft()`.",
-    "zh": "寫成 `stack.pop()`、`q.popleft()`。"
+   "action": {
+    "en": "I compared the line with a working example and saw the missing `()`. Without them Python only looks up the method and never runs it, so I added them: `stack.pop()`, `q.popleft()`.",
+    "zh": "我拿那一行和能動的範例比，發現少了 `()`。沒有括號，Python 只是拿到方法本身，不會執行它，所以我補上：`stack.pop()`、`q.popleft()`。"
+   },
+   "result": {
+    "en": "The items came off and the tests passed.",
+    "zh": "東西有被拿出來，測試通過。"
+   },
+   "reflection": {
+    "en": "When a method call seems to do nothing, check the parentheses first.",
+    "zh": "呼叫方法好像沒反應時，先檢查有沒有括號。"
    }
   },
   {
@@ -45,17 +53,25 @@
     "en": "Typos in names",
     "zh": "打錯字"
    },
-   "symptom": {
-    "en": "`qppend`, `fast.net`, `cur.per` → AttributeError.",
-    "zh": "`qppend`、`fast.net`、`cur.per` → AttributeError。"
+   "situation": {
+    "en": "In a practice file, the code stopped with `AttributeError` on `qppend`, `fast.net` and `cur.per`.",
+    "zh": "在練習檔裡，程式在 `qppend`、`fast.net`、`cur.per` 這幾個地方報 `AttributeError`。"
    },
-   "cause": {
-    "en": "Method or attribute name misspelled.",
-    "zh": "方法或屬性名稱拼錯。"
+   "task": {
+    "en": "Get the code running.",
+    "zh": "讓程式跑起來。"
    },
-   "fix": {
-    "en": "Use the real names: `append`, `next`.",
-    "zh": "對照正確名稱：`append`、`next`。"
+   "action": {
+    "en": "I read the attribute name in each error message and compared it with the real one. All three were typos, so I fixed them to `append` and `next`.",
+    "zh": "我看錯誤訊息裡的屬性名稱，和正確的名稱對照。三個都是拼錯，改成 `append` 和 `next`。"
+   },
+   "result": {
+    "en": "The `AttributeError` went away.",
+    "zh": "`AttributeError` 消失了。"
+   },
+   "reflection": {
+    "en": "`AttributeError` usually means a misspelled name. Read the exact name in the message before changing any logic.",
+    "zh": "`AttributeError` 通常是名字拼錯。改邏輯之前，先看清楚錯誤訊息裡寫的名字。"
    }
   },
   {
@@ -70,17 +86,25 @@
     "en": "Mixing up `=` and `==`",
     "zh": "`=` 和 `==` 搞混"
    },
-   "symptom": {
-    "en": "Writing `=` inside an `if` gives a syntax or logic error.",
-    "zh": "if 條件裡寫成 `=`，語法錯誤或邏輯錯。"
+   "situation": {
+    "en": "In an `if` condition I wrote `=` and got a syntax or logic error.",
+    "zh": "在 `if` 條件裡寫了 `=`，出現語法錯誤或邏輯錯誤。"
    },
-   "cause": {
-    "en": "`=` assigns a value; `==` compares.",
-    "zh": "`=` 是指定值，`==` 是比較。"
+   "task": {
+    "en": "Make the condition compare the values.",
+    "zh": "讓條件真的在比較兩個值。"
    },
-   "fix": {
-    "en": "Always use `==` in conditions.",
-    "zh": "條件判斷一律用 `==`。"
+   "action": {
+    "en": "I changed it to `==`. `=` puts a value into a variable; `==` asks whether two values are equal, which is what a condition needs.",
+    "zh": "我改成 `==`。`=` 是把值放進變數，`==` 才是問兩個值是否相等，條件要的是後者。"
+   },
+   "result": {
+    "en": "The condition worked as intended.",
+    "zh": "條件照預期運作。"
+   },
+   "reflection": {
+    "en": "In every `if` and `while`, read the operator out loud: \"equals\" means `==`.",
+    "zh": "每個 `if` 和 `while` 都念一下運算子：要「等於」就是 `==`。"
    }
   },
   {
@@ -96,17 +120,25 @@
     "en": "Storing the node instead of its value",
     "zh": "存成節點而不是值"
    },
-   "symptom": {
-    "en": "The result contains objects instead of numbers.",
-    "zh": "結果裡出現物件，而不是數字。"
+   "situation": {
+    "en": "Collecting values from a binary tree, the result list held objects instead of numbers.",
+    "zh": "收集二元樹的值時，結果裡放的是物件，不是數字。"
    },
-   "cause": {
-    "en": "Wrote `res.append(node)`.",
-    "zh": "寫成 `res.append(node)`。"
+   "task": {
+    "en": "Return the numbers the problem asks for.",
+    "zh": "回傳題目要的數字。"
    },
-   "fix": {
-    "en": "The problem wants values: `res.append(node.val)`.",
-    "zh": "題目要的是值：`res.append(node.val)`。"
+   "action": {
+    "en": "I printed the result and saw `TreeNode` objects. I had written `res.append(node)`, which stores the whole node. I changed it to `res.append(node.val)` so only the value goes in.",
+    "zh": "我把結果印出來，看到一串 `TreeNode` 物件。原本寫的是 `res.append(node)`，存的是整個節點。我改成 `res.append(node.val)`，只存值。"
+   },
+   "result": {
+    "en": "The output matched the expected numbers and the tests passed.",
+    "zh": "輸出和預期的數字一樣，測試通過。"
+   },
+   "reflection": {
+    "en": "Check what the problem wants back (values or nodes) before appending.",
+    "zh": "append 之前先確認題目要回傳的是值還是節點。"
    }
   },
   {
@@ -118,17 +150,25 @@
     "en": "Used `if` where `while` was needed",
     "zh": "該用 while 卻用 if"
    },
-   "symptom": {
-    "en": "Only one item is removed; later ones that should go are left.",
-    "zh": "只移除一個，後面還有該處理的沒處理。"
+   "situation": {
+    "en": "Removing items that met a condition, only one was removed and later ones that should have gone stayed.",
+    "zh": "刪掉符合條件的項目時，只刪了一個，後面該刪的還在。"
    },
-   "cause": {
-    "en": "`if` checks once; `while` repeats until the condition fails.",
-    "zh": "if 只檢查一次，while 才會一直做到條件不成立。"
+   "task": {
+    "en": "Keep removing until nothing matches.",
+    "zh": "一直刪到沒有符合條件的為止。"
    },
-   "fix": {
-    "en": "When something must repeat until it no longer applies, use `while`.",
-    "zh": "要「一直做到不符合為止」就用 `while`。"
+   "action": {
+    "en": "I saw I had used `if`, which checks once. I changed it to `while`, which repeats until the condition is no longer true.",
+    "zh": "我發現用的是 `if`，它只檢查一次。我改成 `while`，它會一直重複到條件不成立。"
+   },
+   "result": {
+    "en": "Every matching item was removed.",
+    "zh": "所有符合條件的項目都被刪掉了。"
+   },
+   "reflection": {
+    "en": "Ask \"once, or until it stops applying?\" before choosing `if` or `while`.",
+    "zh": "選 `if` 還是 `while` 之前，先問自己：只做一次，還是做到不符合為止？"
    }
   },
   {
@@ -144,17 +184,25 @@
     "en": "Lists have no `push`",
     "zh": "list 沒有 push"
    },
-   "symptom": {
-    "en": "`AttributeError: 'list' object has no attribute 'push'`",
-    "zh": "`AttributeError: 'list' object has no attribute 'push'`"
+   "situation": {
+    "en": "Adding to a list, Python stopped with `AttributeError: 'list' object has no attribute 'push'`.",
+    "zh": "把東西加進 list 時，Python 報 `AttributeError: 'list' object has no attribute 'push'`。"
    },
-   "cause": {
-    "en": "`push` is how other languages (JavaScript, Java's Stack) spell it.",
-    "zh": "push 是其他語言（JavaScript、Java Stack）的寫法。"
+   "task": {
+    "en": "Add the item with the right method.",
+    "zh": "用正確的方法把東西加進去。"
    },
-   "fix": {
-    "en": "Python lists use `append()`; sets use `add()`.",
-    "zh": "Python list 用 `append()`；set 用 `add()`。"
+   "action": {
+    "en": "`push` is how JavaScript and Java's Stack spell it, and I'd carried it over. Python lists use `append()` and sets use `add()`, so I switched to those.",
+    "zh": "`push` 是 JavaScript 和 Java 的 Stack 的寫法，我是習慣帶過來的。Python 的 list 用 `append()`，set 用 `add()`，我改成這兩個。"
+   },
+   "result": {
+    "en": "The error went away and the items were added.",
+    "zh": "錯誤消失，東西有加進去。"
+   },
+   "reflection": {
+    "en": "Python: list → `append`, set → `add`. No `push` anywhere.",
+    "zh": "Python：list 用 `append`，set 用 `add`，沒有 `push`。"
    }
   },
   {
@@ -166,17 +214,25 @@
     "en": "Checked the wrong thing: `c in stack`",
     "zh": "查錯對象：c in stack"
    },
-   "symptom": {
-    "en": "Closing brackets are misdetected.",
-    "zh": "右括號判斷錯誤。"
+   "situation": {
+    "en": "In Valid Parentheses, closing brackets were detected wrongly.",
+    "zh": "在 Valid Parentheses，右括號判斷錯誤。"
    },
-   "cause": {
-    "en": "To ask \"is `c` a closing bracket?\" you check the lookup table, not the stack.",
-    "zh": "判斷「c 是不是右括號」要查對照表，不是查堆疊。"
+   "task": {
+    "en": "Correctly ask \"is `c` a closing bracket?\"",
+    "zh": "正確判斷「`c` 是不是右括號」。"
    },
-   "fix": {
-    "en": "Write `if c in pairs:`.",
-    "zh": "寫成 `if c in pairs:`。"
+   "action": {
+    "en": "I had written `c in stack`, which asks whether `c` was pushed earlier. The closing brackets are the keys of the `pairs` table, so I changed it to `if c in pairs:`.",
+    "zh": "我原本寫 `c in stack`，問的是 `c` 之前有沒有被放進 stack。右括號是 `pairs` 對照表的 key，所以改成 `if c in pairs:`。"
+   },
+   "result": {
+    "en": "Closing brackets were detected correctly and the tests passed.",
+    "zh": "右括號判斷正確，測試通過。"
+   },
+   "reflection": {
+    "en": "Before writing `x in something`, say which collection actually answers the question.",
+    "zh": "寫 `x in 某個東西` 之前，先說清楚是哪個集合能回答這個問題。"
    }
   },
   {
@@ -192,17 +248,25 @@
     "en": "Wrong indentation level",
     "zh": "縮排放錯層"
    },
-   "symptom": {
-    "en": "`else` doesn't line up with its `if`, `res.append(level)` runs many times, or Python stops with `IndentationError: unexpected indent`.",
-    "zh": "`else` 對不到 `if`、`res.append(level)` 存了很多次，或 Python 直接報 `IndentationError: unexpected indent`。"
+   "situation": {
+    "en": "In several problems the indentation was wrong: `else` didn't line up with its `if`, `res.append(level)` ran many times, and once Python stopped with `IndentationError: unexpected indent`.",
+    "zh": "好幾題縮排錯：`else` 沒對齊 `if`、`res.append(level)` 存了很多次，有一次 Python 直接報 `IndentationError: unexpected indent`。"
    },
-   "cause": {
-    "en": "Python uses indentation to decide which block a line belongs to.",
-    "zh": "Python 用縮排決定程式屬於哪一層。"
+   "task": {
+    "en": "Put every line in the block it belongs to.",
+    "zh": "讓每一行都在正確的區塊裡。"
    },
-   "fix": {
-    "en": "Align `else` with its `if`; work done after a whole level lines up with the `for`. Lines that run one after another in the same block (like `best = 0` and the `for` under it) must start in the same column.",
-    "zh": "`else` 跟對應的 `if` 對齊；整層做完才做的事，跟 `for` 對齊。同一層依序執行的幾行（例如 `best = 0` 和下面的 `for`）要從同一欄開始。"
+   "action": {
+    "en": "Python decides which block a line belongs to by its indentation. I lined `else` up with its `if`, moved `res.append(level)` back to the same column as the `for` so it runs once per level, and lined up lines that run one after another, like `best = 0` and the `for` under it.",
+    "zh": "Python 用縮排決定一行屬於哪個區塊。我把 `else` 和它的 `if` 對齊；把 `res.append(level)` 移回和 `for` 同一欄，讓它每層只跑一次；也把依序執行的幾行對齊，例如 `best = 0` 和底下的 `for`。"
+   },
+   "result": {
+    "en": "The tests passed after each fix.",
+    "zh": "每次修正後測試都通過。"
+   },
+   "reflection": {
+    "en": "After writing a block, check each line's column against the line that should own it.",
+    "zh": "寫完一個區塊後，逐行確認它跟「應該包住它的那一行」對齊的位置。"
    }
   },
   {
@@ -217,17 +281,25 @@
     "en": "Naming a variable `str` or `list`",
     "zh": "變數取名 str、list"
    },
-   "symptom": {
-    "en": "Later calls to `str()` or `list()` fail.",
-    "zh": "之後呼叫 `str()`、`list()` 出錯。"
+   "situation": {
+    "en": "I named a variable `str` (or `list`), and later calls to `str()` or `list()` failed.",
+    "zh": "把變數取名叫 `str`（或 `list`），之後呼叫 `str()`、`list()` 就失敗。"
    },
-   "cause": {
-    "en": "The built-in function was shadowed.",
-    "zh": "蓋掉了 Python 內建函式。"
+   "task": {
+    "en": "Get the built-in function back.",
+    "zh": "讓內建函式恢復可用。"
    },
-   "fix": {
-    "en": "Pick another name, e.g. `text`, `items`.",
-    "zh": "換一個名字，例如 `text`、`items`。"
+   "action": {
+    "en": "The variable had replaced Python's built-in function with the same name. I renamed it to something like `text` or `items`.",
+    "zh": "這個變數蓋掉了同名的 Python 內建函式。我改成 `text`、`items` 這類名字。"
+   },
+   "result": {
+    "en": "`str()` and `list()` worked again.",
+    "zh": "`str()` 和 `list()` 又能用了。"
+   },
+   "reflection": {
+    "en": "Never use a built-in's name for a variable.",
+    "zh": "變數不要取內建函式的名字。"
    }
   },
   {
@@ -246,17 +318,25 @@
     "en": "Forgot to `return`",
     "zh": "忘了 return"
    },
-   "symptom": {
-    "en": "Test prints `FAIL ... got None`.",
-    "zh": "測試顯示 `FAIL ... got None`。"
+   "situation": {
+    "en": "In the practice files, tests printed `FAIL ... got None` on D23, D24, D25, D27 and D28. On D27 the 238 review still only had `pass`. On D28 the 102 redo passed the empty-tree test but failed the other two.",
+    "zh": "練習檔的測試在 D23、D24、D25、D27、D28 印出 `FAIL ... got None`。D27 的 238 複習題裡只有 `pass`；D28 重做 102 時，空樹的測試會過，另外兩個沒過。"
    },
-   "cause": {
-    "en": "A function without `return` returns `None`. On D27 the 238 review still only had `pass`; on D28 the 102 redo had no `return res` at the end, so the empty-tree test passed (it returns `[]` early) but the other two got `None`.",
-    "zh": "沒有 `return` 的函式會回傳 `None`。D27 的 238 複習題只有 `pass`；D28 重做 102 時最後沒寫 `return res`，所以空樹的測試會過（它提早 `return []`），另外兩個拿到 `None`。"
+   "task": {
+    "en": "Make each function hand back its result.",
+    "zh": "讓每個函式都把結果回傳出去。"
    },
-   "fix": {
-    "en": "Make sure the final `return` exists and is indented inside the function.",
-    "zh": "確認最後有 `return`，而且縮排在函式裡。"
+   "action": {
+    "en": "A function that never reaches `return` gives back `None`. On D27 I wrote the body under `pass`. On D28 I looked at why only the empty-tree case passed: it returns `[]` early, but the normal path had no `return res` at the end. I added it, indented inside the function.",
+    "zh": "函式沒有執行到 `return` 就會回傳 `None`。D27 我把內容補在 `pass` 的位置。D28 我看了為什麼只有空樹會過：空樹會提早 `return []`，但一般情況最後沒有 `return res`。我補上這行，縮排在函式裡。"
+   },
+   "result": {
+    "en": "All tests passed on both days.",
+    "zh": "兩天的測試都全部通過。"
+   },
+   "reflection": {
+    "en": "This is my most repeated mistake (five days). After finishing a function, check that its last line is `return` before running anything.",
+    "zh": "這是我重複最多次的錯（五天）。寫完函式後，執行前先看最後一行是不是 `return`。"
    }
   },
   {
@@ -271,17 +351,25 @@
     "en": "No empty-tree check",
     "zh": "空樹沒有先檢查"
    },
-   "symptom": {
-    "en": "`AttributeError: 'NoneType' object has no attribute 'val'`",
-    "zh": "`AttributeError: 'NoneType' object has no attribute 'val'`"
+   "situation": {
+    "en": "In Level Order Traversal, an empty tree crashed with `AttributeError: 'NoneType' object has no attribute 'val'`.",
+    "zh": "在 Level Order Traversal，空樹會報 `AttributeError: 'NoneType' object has no attribute 'val'`。"
    },
-   "cause": {
-    "en": "`root` was `None` but still went into the queue; `.val` was read after `popleft()`.",
-    "zh": "root 是 None 還放進佇列，popleft 之後讀 .val。"
+   "task": {
+    "en": "Handle the empty tree.",
+    "zh": "處理空樹的情況。"
    },
-   "fix": {
-    "en": "Start with `if not root: return []`.",
-    "zh": "開頭先寫 `if not root: return []`。"
+   "action": {
+    "en": "`root` was `None` but still went into the queue, so `.val` was read on `None` after `popleft()`. I added `if not root: return []` as the first line.",
+    "zh": "`root` 是 `None` 卻還是被放進 queue，`popleft()` 之後就對 `None` 讀 `.val`。我在第一行加上 `if not root: return []`。"
+   },
+   "result": {
+    "en": "The empty-tree test passed.",
+    "zh": "空樹的測試通過。"
+   },
+   "reflection": {
+    "en": "For any tree or list problem, write the empty-input check first.",
+    "zh": "樹或 list 的題目，第一行先處理空的輸入。"
    }
   },
   {
@@ -297,17 +385,25 @@
     "en": "gcloud SSL certificate error",
     "zh": "gcloud SSL 憑證錯誤"
    },
-   "symptom": {
-    "en": "`CERTIFICATE_VERIFY_FAILED: self-signed certificate`",
-    "zh": "`CERTIFICATE_VERIFY_FAILED: self-signed certificate`"
+   "situation": {
+    "en": "Running gcloud commands, I sometimes got `CERTIFICATE_VERIFY_FAILED: self-signed certificate`.",
+    "zh": "執行 gcloud 指令時，偶爾出現 `CERTIFICATE_VERIFY_FAILED: self-signed certificate`。"
    },
-   "cause": {
-    "en": "Intermittent: the same command failed and then worked on a re-run.",
-    "zh": "時好時壞：同一行指令失敗後，重跑就成功。"
+   "task": {
+    "en": "Finish the command without weakening security.",
+    "zh": "在不降低安全性的前提下完成指令。"
    },
-   "fix": {
-    "en": "Re-running the same command usually works; **never** disable SSL verification. If a retried create says `already exists`, the first attempt succeeded.",
-    "zh": "重跑同一行通常就好；**不要**關閉 SSL 驗證。重跑 create 出現 already exists 代表第一次已成功。"
+   "action": {
+    "en": "The same command failed and then worked on a re-run, so it was intermittent. I re-ran it instead of turning off SSL verification. When a retried create said `already exists`, I treated that as proof the first attempt had worked.",
+    "zh": "同一個指令失敗後重跑就成功，所以是偶發的。我選擇重跑，不關掉 SSL 驗證。重跑 create 時如果說 `already exists`，代表第一次其實已經成功。"
+   },
+   "result": {
+    "en": "The commands completed with SSL verification still on.",
+    "zh": "指令都完成了，SSL 驗證一直保持開啟。"
+   },
+   "reflection": {
+    "en": "Retry intermittent network errors; never \"fix\" them by turning off a security check.",
+    "zh": "網路的偶發錯誤就重試，不要用關掉安全檢查來「解決」。"
    }
   },
   {
@@ -322,17 +418,25 @@
     "en": "Packages won't install on Windows ARM64",
     "zh": "Windows ARM64 裝不起套件"
    },
-   "symptom": {
-    "en": "pip fails to install grpcio / cryptography.",
-    "zh": "pip 安裝 grpcio、cryptography 失敗。"
+   "situation": {
+    "en": "Setting up Python on a Windows ARM64 laptop, pip couldn't install grpcio or cryptography.",
+    "zh": "在 Windows ARM64 筆電上裝 Python 套件時，pip 裝不起 grpcio 和 cryptography。"
    },
-   "cause": {
-    "en": "Those packages have no win_arm64 wheels.",
-    "zh": "這些套件沒有 win_arm64 的 wheel。"
+   "task": {
+    "en": "Get Google's client libraries installed.",
+    "zh": "把 Google 的套件裝起來。"
    },
-   "fix": {
-    "en": "Create the venv with x64 Python: `py -V:3.13-64 -m venv .venv`, and confirm `sysconfig.get_platform()` is win-amd64.",
-    "zh": "用 x64 Python 建 venv：`py -V:3.13-64 -m venv .venv`，再用 `sysconfig.get_platform()` 確認是 win-amd64。"
+   "action": {
+    "en": "Those packages had no win_arm64 wheels. I created the venv with x64 Python instead (`py -V:3.13-64 -m venv .venv`) and confirmed `sysconfig.get_platform()` returned win-amd64.",
+    "zh": "這些套件沒有 win_arm64 的安裝檔。我改用 x64 的 Python 建 venv（`py -V:3.13-64 -m venv .venv`），再確認 `sysconfig.get_platform()` 回傳 win-amd64。"
+   },
+   "result": {
+    "en": "Everything installed and the BigQuery and IAM exercises ran.",
+    "zh": "套件全部裝好，BigQuery 和 IAM 的練習都跑得起來。"
+   },
+   "reflection": {
+    "en": "On ARM machines, check that packages ship wheels for the platform before debugging pip.",
+    "zh": "在 ARM 電腦上，先查套件有沒有該平台的安裝檔，再去查 pip。"
    }
   },
   {
@@ -347,17 +451,25 @@
     "en": "PowerShell can't find python.exe",
     "zh": "PowerShell 找不到 python.exe"
    },
-   "symptom": {
-    "en": "`'..\\.venv\\Scripts\\python.exe' is not recognized`",
-    "zh": "`'..\\.venv\\Scripts\\python.exe' is not recognized`"
+   "situation": {
+    "en": "PowerShell said `'..\\.venv\\Scripts\\python.exe' is not recognized`.",
+    "zh": "PowerShell 說 `'..\\.venv\\Scripts\\python.exe' is not recognized`。"
    },
-   "cause": {
-    "en": "Wrong relative path: `..` is the parent folder.",
-    "zh": "相對路徑錯：`..` 是上一層資料夾。"
+   "task": {
+    "en": "Run the venv's Python.",
+    "zh": "執行 venv 裡的 Python。"
    },
-   "fix": {
-    "en": "From the folder that contains the venv use `.\\.venv\\Scripts\\python.exe`.",
-    "zh": "在 venv 所在的資料夾要用 `.\\.venv\\Scripts\\python.exe`。"
+   "action": {
+    "en": "`..` means the parent folder, but the venv was in the current folder. I changed the path to `.\\.venv\\Scripts\\python.exe`.",
+    "zh": "`..` 是上一層資料夾，但 venv 在目前這一層。我把路徑改成 `.\\.venv\\Scripts\\python.exe`。"
+   },
+   "result": {
+    "en": "Python started from the venv.",
+    "zh": "venv 裡的 Python 跑起來了。"
+   },
+   "reflection": {
+    "en": "Run commands from the folder that contains `.venv` and start paths with `.\\`.",
+    "zh": "在有 `.venv` 的資料夾裡下指令，路徑用 `.\\` 開頭。"
    }
   },
   {
@@ -369,17 +481,25 @@
     "en": "PowerShell syntax pasted into a .py file",
     "zh": "把 PowerShell 語法貼進 .py"
    },
-   "symptom": {
-    "en": "The .py file fails with SyntaxError on run.",
-    "zh": ".py 檔一執行就 SyntaxError。"
+   "situation": {
+    "en": "A practice .py file failed with SyntaxError as soon as it ran.",
+    "zh": "一個練習用的 .py 檔一執行就報 SyntaxError。"
    },
-   "cause": {
-    "en": "The PowerShell here-string markers were pasted along with the code.",
-    "zh": "複製時連 PowerShell 的 here-string 標記一起貼進了程式。"
+   "task": {
+    "en": "Get the file to run.",
+    "zh": "讓檔案能執行。"
    },
-   "fix": {
-    "en": "Download the original file, or paste only the code.",
-    "zh": "直接下載原始檔，或只貼程式內容。"
+   "action": {
+    "en": "Looking at the top and bottom of the file, I found the PowerShell here-string markers had been pasted in with the code. I used the downloaded original file instead of a pasted copy.",
+    "zh": "我看檔案的開頭和結尾，發現 PowerShell 的 here-string 標記跟著程式碼一起被貼進去了。我改用下載的原始檔，不用貼上的版本。"
+   },
+   "result": {
+    "en": "The file ran.",
+    "zh": "檔案可以執行了。"
+   },
+   "reflection": {
+    "en": "Download files instead of copying them out of chat or terminal text.",
+    "zh": "檔案用下載的，不要從對話或終端機文字裡複製。"
    }
   },
   {
@@ -394,17 +514,25 @@
     "en": "GitHub Actions fails at startup with 0 jobs",
     "zh": "GitHub Actions 啟動就失敗、0 個 job"
    },
-   "symptom": {
-    "en": "Startup failure; the run shows no jobs at all.",
-    "zh": "Startup failure，畫面沒有任何 job。"
+   "situation": {
+    "en": "A GitHub Actions run failed at startup and showed no jobs at all.",
+    "zh": "GitHub Actions 一啟動就失敗，畫面上一個 job 都沒有。"
    },
-   "cause": {
-    "en": "Header lines copied from a chat preview were at the top of the YAML (syntax error on line 4). At first I guessed it was the lockfile. It wasn't.",
-    "zh": "YAML 開頭多了從預覽畫面複製來的標題行（第 4 行語法錯）。一開始誤以為是 lockfile，猜錯了。"
+   "task": {
+    "en": "Get the pipeline running again.",
+    "zh": "讓 pipeline 重新跑起來。"
    },
-   "fix": {
-    "en": "Read the run's Annotations for the real error instead of guessing; use the downloaded original file.",
-    "zh": "看 run 頁面的 Annotations 拿實際錯誤訊息，不要猜；檔案用下載的原檔。"
+   "action": {
+    "en": "At first I guessed it was the lockfile. It wasn't. I opened the run's Annotations, which pointed to a YAML syntax error on line 4: header lines copied from a chat preview sat at the top of the file. I replaced the file with the downloaded original.",
+    "zh": "一開始我猜是 lockfile，結果不是。我打開那次執行的 Annotations，它指出第 4 行有 YAML 語法錯誤：從對話預覽複製來的標頭文字跑到檔案最上面。我換成下載的原始檔。"
+   },
+   "result": {
+    "en": "The workflow started and ran its jobs.",
+    "zh": "workflow 正常啟動，job 也跑了。"
+   },
+   "reflection": {
+    "en": "Read the run's Annotations before guessing. They gave the exact line.",
+    "zh": "先看 Annotations 再猜，它直接指出了確切的行數。"
    }
   },
   {
@@ -419,17 +547,25 @@
     "en": "Git line-ending warnings",
     "zh": "Git 換行符號警告"
    },
-   "symptom": {
-    "en": "`LF will be replaced by CRLF`",
-    "zh": "`LF will be replaced by CRLF`"
+   "situation": {
+    "en": "Git kept warning `LF will be replaced by CRLF`.",
+    "zh": "Git 一直出現 `LF will be replaced by CRLF` 警告。"
    },
-   "cause": {
-    "en": "On Windows, Git converts LF line endings to CRLF on checkout and warns about it.",
-    "zh": "在 Windows 上，Git 取出檔案時會把 LF 換成 CRLF，並跳出警告。"
+   "task": {
+    "en": "Stop line endings from changing between Windows and the repo.",
+    "zh": "讓換行字元在 Windows 和 repo 之間不再被改來改去。"
    },
-   "fix": {
-    "en": "Add `.gitattributes` with `* text=auto eol=lf`, then `git add --renormalize .`.",
-    "zh": "加 `.gitattributes`：`* text=auto eol=lf`，再 `git add --renormalize .`。"
+   "action": {
+    "en": "On Windows, Git converts LF to CRLF on checkout and warns about it. I added `.gitattributes` with `* text=auto eol=lf` and ran `git add --renormalize .`.",
+    "zh": "Windows 上的 Git 取出檔案時會把 LF 換成 CRLF，並發出警告。我加了 `.gitattributes`，內容是 `* text=auto eol=lf`，再執行 `git add --renormalize .`。"
+   },
+   "result": {
+    "en": "The warnings stopped.",
+    "zh": "警告不再出現。"
+   },
+   "reflection": {
+    "en": "Add `.gitattributes` when creating a repo on Windows, not after the warnings start.",
+    "zh": "在 Windows 建 repo 時就加 `.gitattributes`，不要等警告出現才補。"
    }
   },
   {
@@ -444,17 +580,25 @@
     "en": "Deploy can't act as the build service account",
     "zh": "部署時沒權限扮演 build 用的帳號"
    },
-   "symptom": {
-    "en": "`caller does not have permission to act as service account` (numeric ID only)",
-    "zh": "`caller does not have permission to act as service account`（只給數字 ID）"
+   "situation": {
+    "en": "A Cloud Run deploy failed with `caller does not have permission to act as service account`, showing only a numeric ID.",
+    "zh": "Cloud Run 部署失敗，錯誤是 `caller does not have permission to act as service account`，只顯示一串數字 ID。"
    },
-   "cause": {
-    "en": "The deploying service account lacked `roles/iam.serviceAccountUser` on the build account.",
-    "zh": "部署用的 service account 缺少對 build 用帳號的 `roles/iam.serviceAccountUser`。"
+   "task": {
+    "en": "Let the deployer use the account it needs, without giving it more than that.",
+    "zh": "讓部署帳號能使用它需要的帳號，但不多給權限。"
    },
-   "fix": {
-    "en": "Find the account with `gcloud iam service-accounts describe <ID>`, then grant the role on that account only (not the whole project).",
-    "zh": "先用 `gcloud iam service-accounts describe <ID>` 查出是哪個帳號，再在那個帳號上加權限（不要加在整個專案）。"
+   "action": {
+    "en": "I looked up the numeric ID with `gcloud iam service-accounts describe <ID>` and found it was the build account. I granted `roles/iam.serviceAccountUser` to the deployer on that one account only, not on the whole project.",
+    "zh": "我用 `gcloud iam service-accounts describe <ID>` 查那串數字，發現是 build 用的帳號。我只在那一個帳號上給部署帳號 `roles/iam.serviceAccountUser`，沒有給整個專案。"
+   },
+   "result": {
+    "en": "The deploy succeeded, and the deployer still has no project-wide impersonation rights.",
+    "zh": "部署成功，部署帳號也沒有拿到整個專案的扮演權限。"
+   },
+   "reflection": {
+    "en": "Grant roles on the specific resource first; widen only if that isn't enough.",
+    "zh": "權限先給在特定資源上，不夠才擴大。"
    }
   },
   {
@@ -466,17 +610,25 @@
     "en": "Still 403 right after granting IAM",
     "zh": "剛加的 IAM 權限還是 403"
    },
-   "symptom": {
-    "en": "Impersonation token request returns 403.",
-    "zh": "impersonation 取 token 回 403。"
+   "situation": {
+    "en": "Right after granting an IAM role, the impersonation token request still returned 403.",
+    "zh": "剛給完 IAM 角色，取得扮演 token 的請求還是回 403。"
    },
-   "cause": {
-    "en": "IAM changes take time to propagate.",
-    "zh": "IAM 變更需要時間傳播。"
+   "task": {
+    "en": "Confirm whether the grant was wrong or just not active yet.",
+    "zh": "確認是權限給錯，還是還沒生效。"
    },
-   "fix": {
-    "en": "Once the binding is confirmed, wait a few minutes and retry.",
-    "zh": "權限確認存在後，等幾分鐘再試。"
+   "action": {
+    "en": "I confirmed the binding existed, then waited a few minutes and retried, because IAM changes take time to propagate.",
+    "zh": "我先確認綁定確實存在，再等幾分鐘重試，因為 IAM 的變更需要時間才會生效。"
+   },
+   "result": {
+    "en": "The retry succeeded.",
+    "zh": "重試成功。"
+   },
+   "reflection": {
+    "en": "After an IAM change, verify the binding, then wait before retrying instead of adding more roles.",
+    "zh": "改完 IAM 後先確認綁定，然後等一下再試，不要急著加更多權限。"
    }
   },
   {
@@ -491,17 +643,25 @@
     "en": "Embedding model 404",
     "zh": "Embedding 模型 404"
    },
-   "symptom": {
-    "en": "`Publisher model ... was not found`",
-    "zh": "`Publisher model ... was not found`"
+   "situation": {
+    "en": "Calling the embedding model, I got `Publisher model ... was not found`, even though the official sample used the `global` location.",
+    "zh": "呼叫 embedding 模型時拿到 `Publisher model ... was not found`，雖然官方範例用的是 `global`。"
    },
-   "cause": {
-    "en": "The model isn't offered in the `global` location, even though the official sample uses it.",
-    "zh": "模型在 `global` 區域不提供。官方範例寫 global，實際不能用。"
+   "task": {
+    "en": "Find a location that serves the model.",
+    "zh": "找到有提供這個模型的區域。"
    },
-   "fix": {
-    "en": "Probe each region with a tiny request; picked asia-east1 (which also keeps data in Taiwan).",
-    "zh": "寫小程式在各區域實測；最後選 asia-east1（也符合資料不出台灣）。"
+   "action": {
+    "en": "I sent a tiny request to each region to see which ones answered, and pinned asia-east1, which also keeps the data in Taiwan. A fallback that retried on any error had been hiding the 404, so I changed it to retry only on 400.",
+    "zh": "我對每個區域送一個很小的請求，看哪些有回應，最後固定用 asia-east1，資料也剛好留在台灣。原本有個「出錯就重試」的備援把 404 蓋掉了，我改成只有 400 才重試。"
+   },
+   "result": {
+    "en": "Embeddings worked in asia-east1, and a missing model now shows up as an error instead of being hidden.",
+    "zh": "embedding 在 asia-east1 可以用，模型找不到時也會直接報錯，不會被蓋掉。"
+   },
+   "reflection": {
+    "en": "Don't trust a sample's location; test it. And keep fallbacks narrow so they don't hide real errors.",
+    "zh": "不要直接相信範例的區域，要實測。備援要窄，才不會把真正的錯誤藏起來。"
    }
   },
   {
@@ -513,17 +673,25 @@
     "en": "ADC scope not consented",
     "zh": "ADC 登入權限不足"
    },
-   "symptom": {
-    "en": "`scope not consented`",
-    "zh": "`scope not consented`"
+   "situation": {
+    "en": "A Google Cloud call failed with `scope not consented`.",
+    "zh": "呼叫 Google Cloud 時出現 `scope not consented`。"
    },
-   "cause": {
-    "en": "Not every scope was ticked at login.",
-    "zh": "登入時沒有勾選所有授權範圍。"
+   "task": {
+    "en": "Give the local credentials the access they need.",
+    "zh": "讓本機憑證拿到需要的權限。"
    },
-   "fix": {
-    "en": "Run `gcloud auth application-default login` again and tick all scopes.",
-    "zh": "重新 `gcloud auth application-default login`，勾選全部。"
+   "action": {
+    "en": "Not every scope had been ticked at login. I ran `gcloud auth application-default login` again and ticked all of them.",
+    "zh": "登入時沒有勾選所有權限範圍。我重新執行 `gcloud auth application-default login`，全部勾選。"
+   },
+   "result": {
+    "en": "The call succeeded.",
+    "zh": "呼叫成功。"
+   },
+   "reflection": {
+    "en": "Read the consent screen during login instead of clicking through it.",
+    "zh": "登入時看清楚同意畫面，不要直接按過去。"
    }
   },
   {
@@ -535,17 +703,25 @@
     "en": "Billing account not found",
     "zh": "找不到帳單帳戶"
    },
-   "symptom": {
-    "en": "Paid APIs can't be enabled on the project.",
-    "zh": "專案無法啟用需要付費的 API。"
+   "situation": {
+    "en": "Paid APIs couldn't be enabled on the project.",
+    "zh": "專案沒辦法啟用付費 API。"
    },
-   "cause": {
-    "en": "The project wasn't linked to an active billing account (the other one was closed).",
-    "zh": "專案沒有連到有效的帳單帳戶（另一個帳戶已關閉）。"
+   "task": {
+    "en": "Get the project billable, with a spending alert in place.",
+    "zh": "讓專案可以計費，並設好花費警示。"
    },
-   "fix": {
-    "en": "Link the project to an active billing account and set a budget alert.",
-    "zh": "把專案連到有效的帳單帳戶，並設定預算警示。"
+   "action": {
+    "en": "The project wasn't linked to an active billing account; the other one had been closed. I linked it to an active account and set a budget alert at the same time.",
+    "zh": "專案沒有連到有效的帳單帳戶，另一個帳戶已經關閉了。我把它連到有效的帳戶，同時設好預算警示。"
+   },
+   "result": {
+    "en": "The APIs could be enabled, with a budget alert running.",
+    "zh": "API 可以啟用，預算警示也設好了。"
+   },
+   "reflection": {
+    "en": "Set the budget alert in the same step as linking billing, so there's never a window without one.",
+    "zh": "連帳單和設預算警示放在同一步做，中間不要有空窗期。"
    }
   },
   {
@@ -557,17 +733,25 @@
     "en": "Repo was public by accident",
     "zh": "repo 意外是 public"
    },
-   "symptom": {
-    "en": "Thought it was private; the API reports `visibility: public`.",
-    "zh": "以為是私人 repo，API 顯示 visibility: public。"
+   "situation": {
+    "en": "I thought a repository was private, but the API reported `visibility: public`.",
+    "zh": "我以為一個 repo 是私人的，API 卻顯示 `visibility: public`。"
    },
-   "cause": {
-    "en": "The repository visibility was set to public.",
-    "zh": "repo 的可見度被設成 public。"
+   "task": {
+    "en": "Close it off and make sure nothing sensitive was exposed.",
+    "zh": "把它關起來，並確認沒有敏感資料外流。"
    },
-   "fix": {
-    "en": "Settings → General → Danger Zone → change to private; never put keys or notes in the repo in the first place.",
-    "zh": "到 Settings → General → Danger Zone 改回 private；repo 裡從一開始就不放金鑰和筆記。"
+   "action": {
+    "en": "I changed it to private in Settings → General → Danger Zone. The rule I follow from then on: keys and notes never go into a repo at all, so visibility alone can't leak them.",
+    "zh": "我到 Settings → General → Danger Zone 改成私人。之後我遵守的原則是：金鑰和筆記一律不放進 repo，這樣就算公開也不會外流。"
+   },
+   "result": {
+    "en": "The repository was private again.",
+    "zh": "repo 改回私人了。"
+   },
+   "reflection": {
+    "en": "Check visibility right after creating a repo, and design as if every repo could become public.",
+    "zh": "建 repo 後馬上確認公開設定，而且設計時就當作每個 repo 都可能公開。"
    }
   },
   {
@@ -582,17 +766,25 @@
     "en": "Extra backslash after the file name",
     "zh": "檔名後面多打了反斜線"
    },
-   "symptom": {
-    "en": "`can't open file 'C:\\\\git\\\\python\\\\lc27.py\\\\': [Errno 22] Invalid argument`",
-    "zh": "`can't open file 'C:\\\\git\\\\python\\\\lc27.py\\\\': [Errno 22] Invalid argument`"
+   "situation": {
+    "en": "Running the D27 practice file, Python said `can't open file 'C:\\\\git\\\\python\\\\lc27.py\\\\': [Errno 22] Invalid argument`.",
+    "zh": "執行 D27 練習檔時，Python 說 `can't open file 'C:\\\\git\\\\python\\\\lc27.py\\\\': [Errno 22] Invalid argument`。"
    },
-   "cause": {
-    "en": "The command ended with `lc27.py\\`, so Windows read it as a folder path.",
-    "zh": "指令結尾打成 `lc27.py\\`，Windows 把它當成資料夾路徑。"
+   "task": {
+    "en": "Run the file.",
+    "zh": "讓檔案執行。"
    },
-   "fix": {
-    "en": "Run `.\\.venv\\Scripts\\python.exe .\\lc27.py` with nothing after the file name.",
-    "zh": "執行 `.\\.venv\\Scripts\\python.exe .\\lc27.py`，檔名後面不要再接任何字元。"
+   "action": {
+    "en": "The message showed a backslash after the file name: I had typed `lc27.py\\`, so Windows read it as a folder. I ran `.\\.venv\\Scripts\\python.exe .\\lc27.py` with nothing after the name.",
+    "zh": "錯誤訊息裡檔名後面多了反斜線：我打成 `lc27.py\\`，Windows 把它當成資料夾。我改成 `.\\.venv\\Scripts\\python.exe .\\lc27.py`，檔名後面不接任何字元。"
+   },
+   "result": {
+    "en": "The file ran and the tests printed.",
+    "zh": "檔案執行了，測試結果也印出來。"
+   },
+   "reflection": {
+    "en": "When a path error appears, read the path in the message character by character.",
+    "zh": "遇到路徑錯誤時，把錯誤訊息裡的路徑一個字一個字看。"
    }
   },
   {
@@ -607,17 +799,25 @@
     "en": "Ranking API: SERVICE_DISABLED",
     "zh": "Ranking API：SERVICE_DISABLED"
    },
-   "symptom": {
-    "en": "`403 Discovery Engine API has not been used in project ... or it is disabled`",
-    "zh": "`403 Discovery Engine API has not been used in project ... or it is disabled`"
+   "situation": {
+    "en": "The first Ranking API call on D27 returned `403 Discovery Engine API has not been used in project ... or it is disabled`.",
+    "zh": "D27 第一次呼叫 Ranking API 時回 `403 Discovery Engine API has not been used in project ... or it is disabled`。"
    },
-   "cause": {
-    "en": "The Ranking API belongs to the Discovery Engine API, which wasn't enabled on the project. Right after enabling it, the same error came back once more.",
-    "zh": "Ranking API 屬於 Discovery Engine API，專案還沒啟用它。剛啟用完馬上跑，還是出現一次同樣的錯誤。"
+   "task": {
+    "en": "Turn on the API and finish the rerank demo.",
+    "zh": "啟用 API，完成 rerank 示範。"
    },
-   "fix": {
-    "en": "`gcloud services enable discoveryengine.googleapis.com --project <id>`, check it with `gcloud services list --enabled`, then wait a few minutes before retrying.",
-    "zh": "`gcloud services enable discoveryengine.googleapis.com --project <id>`，用 `gcloud services list --enabled` 確認，再等幾分鐘重跑。"
+   "action": {
+    "en": "The Ranking API belongs to the Discovery Engine API, which wasn't enabled. I ran `gcloud services enable discoveryengine.googleapis.com --project <id>`. The same error came back right after, so I checked it with `gcloud services list --enabled`, waited a few minutes and ran it again.",
+    "zh": "Ranking API 屬於 Discovery Engine API，專案還沒啟用。我執行 `gcloud services enable discoveryengine.googleapis.com --project <id>`。馬上重跑還是同樣的錯，所以我用 `gcloud services list --enabled` 確認已經啟用，等幾分鐘再跑。"
+   },
+   "result": {
+    "en": "The demo ran and reranked all three questions.",
+    "zh": "示範程式跑完，三個問題都 rerank 成功。"
+   },
+   "reflection": {
+    "en": "Before using a new Google Cloud service, check which API it belongs to and enable it a few minutes ahead.",
+    "zh": "用新的 Google Cloud 服務前，先查它屬於哪個 API，提前幾分鐘啟用。"
    }
   }
  ]

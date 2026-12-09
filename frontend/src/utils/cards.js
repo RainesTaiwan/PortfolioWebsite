@@ -35,8 +35,8 @@ export function pitfallCard(p) {
   return {
     id: `pit-${slug}`,
     kind: 'Pitfall',
-    front: `<div class="q">${inline(p.title.en)}</div><p><b>Symptom:</b> ${inline(p.symptom.en)}</p><p><b>What is the cause, and how do you fix it?</b></p>`,
-    back: `<p><b>Cause:</b> ${inline(p.cause.en)}</p><p><b>Fix:</b> ${inline(p.fix.en)}</p>`
+    front: `<div class="q">${inline(p.title.en)}</div><p><b>Situation:</b> ${inline(p.situation.en)}</p><p><b>What did you do, and what would you do next time?</b></p>`,
+    back: `<p><b>Action:</b> ${inline(p.action.en)}</p><p><b>Result:</b> ${inline(p.result.en)}</p><p><b>Next time:</b> ${inline(p.reflection.en)}</p>`
   }
 }
 

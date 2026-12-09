@@ -10,7 +10,7 @@ const { lang } = Astro.props
 // Part B: one deck per topic + environment/cloud pitfalls. LeetCode cards live on /flashcards.
 const groups = cloudDeck(lang).groups
 const qa = topics.flatMap((x) => x.cards.map((c, k) => ({ id: `${x.slug}-${k + 1}`, group: x.slug, title: t(x.title, 'en'), q: c.q, a: c.a })))
-const pitfalls = pit.items.filter((p) => p.category === 'env').map((p) => ({ title: p.title, symptom: p.symptom, cause: p.cause, fix: p.fix }))
+const pitfalls = pit.items.filter((p) => p.category === 'env').map((p) => ({ title: p.title, situation: p.situation, action: p.action, result: p.result, reflection: p.reflection }))
 const ui = {
   en: { title: 'Cloud & AI Flashcards', lead: 'Cards for track B: the cloud and AI ideas from each lesson, the setup and cloud mistakes I ran into, and the interview questions for my projects. LeetCode cards have their own page.', other: 'LeetCode flashcards', notes: 'Cloud & AI Notes', desc: `${qa.length} cloud and AI flashcards plus ${pitfalls.length} cloud pitfalls, Anki-style spaced repetition in the browser.` },
   zh: { title: 'Cloud & AI 閃卡', lead: 'B 線的閃卡：每堂課的雲端和 AI 觀念、環境和雲端踩過的坑，還有我的專案面試題。LeetCode 的閃卡在另一頁。', other: 'LeetCode 閃卡', notes: 'Cloud & AI 筆記', desc: `${qa.length} 張雲端與 AI 閃卡，加上 ${pitfalls.length} 個雲端踩過的坑，像 Anki 一樣在瀏覽器裡間隔重複複習。` }

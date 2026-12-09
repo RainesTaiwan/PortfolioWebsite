@@ -8,7 +8,7 @@ import { t } from '../utils/i18n'
 import { projectExtras } from '../projects'
 import { projects as projectList } from '../data/profile'
 
-const pits = (cat) => pit.items.filter((p) => p.category === cat).map((p) => ({ title: p.title, symptom: p.symptom, cause: p.cause, fix: p.fix }))
+const pits = (cat) => pit.items.filter((p) => p.category === cat).map((p) => ({ title: p.title, situation: p.situation, action: p.action, result: p.result, reflection: p.reflection }))
 
 /** @param {string} lang */
 export function leetcodeDeck(lang) {
