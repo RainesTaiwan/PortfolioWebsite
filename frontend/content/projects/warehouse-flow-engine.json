@@ -78,26 +78,12 @@
     "zh": "同一個 node-end 訊號送到兩次怎麼辦？"
    },
    "a": {
-    "en": "Only the flow-complete signal has an explicit guard: an atomic compare-and-set, so completing a flow twice does nothing. For other nodes there is no explicit duplicate check. In theory a duplicate shouldn't happen, because each node sends its signal once after commit, but the outbox retries and JMS redelivery make it possible.",
-    "zh": "只有「流程完成」這個訊號有明確的防護：用原子的 compare-and-set，所以同一個流程完成兩次也不會有影響。其他節點沒有明確的重複檢查。理論上不會重複，因為每個節點只在 commit 後送一次，但 outbox 重試和 JMS 重送都有可能造成重複。"
+    "en": "Only the flow-complete signal has an explicit guard: an atomic compare-and-set, so completing a flow twice does nothing. Other nodes have no explicit duplicate check. Each node sends its signal once after commit, but outbox retries and JMS redelivery can still produce a second copy.",
+    "zh": "只有「流程完成」這個訊號有明確的防護：用原子的 compare-and-set，所以同一個流程完成兩次也不會有影響。其他節點沒有明確的重複檢查。每個節點只在 commit 後送一次，但 outbox 重試和 JMS 重送還是可能產生第二份。"
    },
    "tradeoff": {
     "en": "Leaving it out kept the router simple. The risk is that a duplicate could start the next node twice. If I did it again I'd add a guard: before routing, check that the instance is still on the node the signal names, and ignore the signal if it isn't.",
     "zh": "沒做防呆讓 router 比較簡單，風險是重複的訊號可能讓下一個節點被啟動兩次。重來的話我會加防呆：派下一步之前，先確認流程目前還停在訊號說的那個節點，不是就忽略。"
-   }
-  },
-  {
-   "q": {
-    "en": "Won't a single router become a bottleneck or a single point of failure?",
-    "zh": "只有一個 router，不會變成瓶頸或單點故障嗎？"
-   },
-   "a": {
-    "en": "At this site, no. The warehouse I delivered has low traffic, so one router keeps up easily. I haven't load-tested it, so I can't give a ceiling.",
-    "zh": "在這個現場不會。我導入的自動倉流量很低，一個 router 完全跟得上。我沒有做過壓力測試，所以講不出上限是多少。"
-   },
-   "tradeoff": {
-    "en": "One router gives one place to trace every routing decision, which mattered more here than throughput. For a busy site I'd load-test it first, then run several consumers and partition the work by flow instance, so each flow's signals still go through one consumer in order.",
-    "zh": "只有一個 router，每個路由決定都只要查一個地方，這在這裡比吞吐量重要。如果是流量大的現場，我會先做壓力測試，再開多個 consumer，依流程實例分配，讓同一條流程的訊號還是依序由同一個 consumer 處理。"
    }
   },
   {
@@ -140,20 +126,6 @@
    "tradeoff": {
     "en": "The Copilot can't do anything the flow engine doesn't already support, and its actions are slower because they go through the queue. A tool that talks to the devices directly would be faster and more flexible, but with real equipment I don't think that's worth it.",
     "zh": "Copilot 做不到流程引擎本來不支援的事，動作要排隊也比較慢。直接控制設備的工具會更快、更彈性，但面對真的機器，我覺得不值得。"
-   }
-  },
-  {
-   "q": {
-    "en": "How do you know the AI Copilot's answers are right?",
-    "zh": "怎麼知道 AI Copilot 回答得對不對？"
-   },
-   "a": {
-    "en": "I checked its RAG answers against reference answers I already knew were correct. I didn't do any other evaluation, and there's no prompt-injection testing. What keeps it safe is that its tools can only queue a normal flow request, so even a wrong answer can't move a device.",
-    "zh": "我拿它用 RAG 回答的內容，和我已經知道正確的標準答案比對。除此之外沒有做其他評估，也沒有測過 prompt injection。讓它安全的是它的工具只能排入一般的流程請求，所以就算回答錯了，也動不了設備。"
-   },
-   "tradeoff": {
-    "en": "Checking against reference answers was quick and caught obvious mistakes, but it isn't a repeatable measurement. Next I'd build a fixed set of test questions with expected answers and sources, score hit rate and citation accuracy on every change, and add injection test cases.",
-    "zh": "跟標準答案比對很快，也抓得到明顯的錯，但它不是可以重複的量測。下一步我會建立固定的測試題，每題有預期答案和出處，每次修改都算命中率和引用正確率，再加上 injection 的測試案例。"
    }
   },
   {
