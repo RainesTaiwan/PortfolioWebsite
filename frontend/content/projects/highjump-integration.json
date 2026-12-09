@@ -54,8 +54,8 @@
     "zh": "測試期間，現場的實體流程沒有跑完。我回頭查，發現 queue 裡的工作被 SQL Server 選成死結犧牲者（錯誤碼 1205），停在失敗狀態。我寫了一支程序：找出今天和昨天因死結失敗的工作，先整筆複製到稽核資料庫，再重設狀態。現場則照自己的異常流程處理：先讓設備復歸，再開新的單，因為一張單只能做一次，ERP 也可能重複發單。"
    },
    "tradeoff": {
-    "en": "Keeping the record in the database fits how the floor works: staff can't stop to edit tables in the middle of an exception, and the audit table still shows exactly which jobs failed and when. But the procedure only deals with the result. The real fix is fewer deadlocks: shorter transactions and locking tables in the same order.",
-    "zh": "把紀錄留在資料庫，符合現場的工作方式：人員在處理異常時不可能停下來改資料表，而稽核表還是能查到是哪些工作、什麼時候失敗。但這支程序只處理結果，真正的解法是減少死結：交易縮短，鎖資料表的順序固定。"
+    "en": "Keeping the record in the database fits how the floor works: staff can't stop to edit tables in the middle of an exception, and the audit table still shows which jobs failed and when. But the procedure only deals with the result. Deadlocks can't be avoided completely, so looking back I'd also cut how often they happen. First, three of JobQ's indexes have row and page locks turned off, which means any access through them takes a table-level lock; I'd turn those back on. Second, workers would claim jobs with `UPDATE TOP (n) ... WITH (ROWLOCK, UPDLOCK, READPAST)`, so each one skips rows another worker has locked instead of waiting. Third, keep transactions short, lock tables in the same order everywhere, and keep outside API calls out of the transaction. That last one matters for retries: a rollback undoes the database work but not an API call that already went out, so a job may only be rerun once I know it won't send the same order twice.",
+    "zh": "把紀錄留在資料庫，符合現場的工作方式：人員在處理異常時不可能停下來改資料表，而稽核表還是能查到是哪些工作、什麼時候失敗。但這支程序只處理結果。死結沒辦法完全避免，所以回頭看，我還會減少它發生的次數。第一，JobQ 有三個索引關掉了列鎖和頁鎖，透過這些索引存取都會鎖整張表，我會把它們打開。第二，取工作改用 `UPDATE TOP (n) ... WITH (ROWLOCK, UPDLOCK, READPAST)`，每個工作程序會跳過別人已經鎖住的列，不用互等。第三，交易縮短、每支程序鎖資料表的順序固定，外部 API 呼叫不要包在交易裡。最後這點跟重跑有關：rollback 會復原資料庫的變更，但已經送出去的 API 呼叫收不回來，所以要確定不會重複送同一張單，才能重跑。"
    }
   },
   {
