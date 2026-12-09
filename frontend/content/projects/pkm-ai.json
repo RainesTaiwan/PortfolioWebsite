@@ -1,0 +1,19 @@
+{
+ "id": "pkm-ai",
+ "interview": [
+  {
+   "q": {
+    "en": "Google already has managed RAG: Agent Search (formerly Vertex AI Search) and RAG Engine. Why build retrieval yourself?",
+    "zh": "Google 已經有託管的 RAG：Agent Search（原 Vertex AI Search）和 RAG Engine。為什麼還要自己做檢索？"
+   },
+   "a": {
+    "en": "Because this project is how I learn and show each step. RAG Engine manages the pipeline for you: ingestion, chunking, embeddings, an index it calls a corpus, and retrieval. Agent Search goes further, with semantic search and generated answers out of the box. Building it myself let me choose things those defaults hide: chunks split by heading so every citation points to a page and section, BM25 next to vector search so exact codes like E1024 still match, RRF to merge the two, and a reranker on top. I measured each step on D24 to D27. And at a few thousand chunks, a JSON index in Cloud Storage costs almost nothing.",
+    "zh": "因為這個專案的目的，就是讓我學會並展示每一個步驟。RAG Engine 會幫你管整條流程：讀入資料、切段、embedding、它稱為 corpus 的索引，還有檢索。Agent Search 更進一步，直接提供語意搜尋和生成答案。自己做，我才能決定那些預設值藏起來的東西：依標題切段，讓每個出處都指到頁面和段落；向量搜尋旁邊加 BM25，讓 E1024 這種精確代碼也找得到；用 RRF 合併兩者，再加上 reranker。每一步我都在 D24 到 D27 實際測過。而且幾千段的量，Cloud Storage 裡的 JSON 索引幾乎不用錢。"
+   },
+   "tradeoff": {
+    "en": "Building it myself means more code to maintain, and I don't get the managed features for free, like self-learning ranking, which needs click data I don't have anyway. For a client with a deadline and a small team, I'd start with RAG Engine or Agent Search, and only build a custom step where a default actually falls short, such as exact-code matching or citation format.",
+    "zh": "自己做代表要維護比較多程式，託管服務內建的功能也拿不到，例如會自我學習的排序，不過那需要點擊資料，我本來也沒有。如果是有時程壓力、團隊又小的客戶專案，我會先用 RAG Engine 或 Agent Search，只有在預設做法真的不夠時才自己做那一步，例如精確代碼的比對或出處格式。"
+   }
+  }
+ ]
+}
