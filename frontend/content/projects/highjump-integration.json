@@ -32,6 +32,34 @@
   },
   {
    "q": {
+    "en": "The SQL CLR assemblies are UNSAFE. Isn't that a security risk?",
+    "zh": "SQL CLR 組件設成 UNSAFE，不會有安全風險嗎？"
+   },
+   "a": {
+    "en": "Yes, it is a risk, and we didn't add anything to reduce it. The assemblies call outside HTTP APIs, and they're all set to UNSAFE, the highest permission level. Microsoft recommends signing every assembly with a certificate or asymmetric key, with a matching login granted UNSAFE ASSEMBLY, and says setting the database to TRUSTWORTHY isn't recommended.",
+    "zh": "是有風險，而且我們沒有另外做防護。這些組件要呼叫外部 HTTP API，全部設成權限最高的 UNSAFE。Microsoft 建議每個組件都用憑證或非對稱金鑰簽章，並給對應的登入帳號 UNSAFE ASSEMBLY 權限；把資料庫設成 TRUSTWORTHY 則是不建議的做法。"
+   },
+   "tradeoff": {
+    "en": "UNSAFE was the quickest way to let the database call HTTP APIs. The cost is that code running inside SQL Server can do almost anything the service account can. If I did it again, I'd sign the assemblies, and keep outside calls out of the database altogether.",
+    "zh": "UNSAFE 是讓資料庫能呼叫 HTTP API 最快的做法，代價是在 SQL Server 裡跑的程式，幾乎可以做到服務帳號能做的任何事。重來的話，我會幫組件簽章，而且根本不在資料庫裡呼叫外部服務。"
+   }
+  },
+  {
+   "q": {
+    "en": "You said each order can only run once. How is that enforced?",
+    "zh": "你說一張單只能做一次，怎麼做到的？"
+   },
+   "a": {
+    "en": "With a unique key on the order number, so the database itself rejects a second copy of the same order. That matters because the ERP can send the same order twice.",
+    "zh": "靠訂單號的唯一鍵，同一張單第二次進來，資料庫本身就會拒絕。這很重要，因為 ERP 有可能重複發單。"
+   },
+   "tradeoff": {
+    "en": "A unique key is the simplest guard and can't be skipped by any code path. The cost is that a duplicate shows up as an insert error, so the caller has to treat that error as \"already received\" rather than as a failure.",
+    "zh": "唯一鍵是最簡單的防護，任何程式都繞不過去。代價是重複的單會變成新增失敗的錯誤，呼叫端要把這個錯誤當成「已經收過了」，而不是失敗。"
+   }
+  },
+  {
+   "q": {
     "en": "How do you keep calls to outside systems reliable?",
     "zh": "呼叫外部系統，怎麼確保可靠？"
    },
@@ -70,6 +98,20 @@
    "tradeoff": {
     "en": "The two change for different reasons. Floor equipment changes when the hardware or layout changes, business rules change when the customer's process changes. Keeping them apart means a change on one side rarely touches the other, and a stuck sorter doesn't block order confirmation. The cost is two databases that have to agree on order and box status, and more hand-offs to watch.",
     "zh": "這兩邊改的理由不一樣：設備是硬體或現場配置變了才改，商業規則是客戶流程變了才改。分開之後，改一邊很少動到另一邊，分揀機卡住也不會擋住訂單確認。代價是兩個資料庫要對得上訂單和箱子的狀態，要盯的交接點也變多。"
+   }
+  },
+  {
+   "q": {
+    "en": "You said keeping logic in the database slowed down under load. What exactly slowed down?",
+    "zh": "你說邏輯放在資料庫，量一大就變慢。具體是什麼變慢？"
+   },
+   "a": {
+    "en": "When business volume grew, large batches of SKUs and orders being pushed down caused deadlocks and errors writing data back, and the WCS posting results back was affected too. All of it was logic running inside the database, competing for the same tables.",
+    "zh": "業務量變大時，大量的 SKU 和訂單一次下放，造成死結和資料回衝異常，WCS 的回帳也受到影響。這些都是在資料庫裡執行的邏輯，搶的是同一批資料表。"
+   },
+   "tradeoff": {
+    "en": "Logic in stored procedures is close to the data and easy to change on site. The cost is that every step competes for the same locks, so a big batch slows everything else. That's why my next system keeps business logic in application code and uses the database for data.",
+    "zh": "邏輯放在 stored procedure 離資料近，在現場也很好改。代價是每一步都在搶同樣的鎖，一大批資料進來就拖慢所有事情。這就是我下一套系統把商業邏輯放在應用程式、資料庫只管資料的原因。"
    }
   },
   {

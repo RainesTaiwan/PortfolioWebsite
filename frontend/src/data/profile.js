@@ -105,8 +105,8 @@ export const projects = [
         { en: 'Caught the deadlock problem during testing, before go-live; every deadlocked job is kept in an audit table. Box re-close and order re-open no longer need hand edits.', zh: '死結問題在測試期間、上線前就抓到，每筆死結的工作都保留在稽核表；重新封箱、重新開啟訂單不再需要手動改資料庫。' }
       ],
       reflection: {
-        en: 'Logic in the database was easy to maintain at first but slowed down under load. If I did it again, I\'d put business logic in application code, as I did in my next system.',
-        zh: '邏輯放在資料庫一開始好維護，量一大就變慢。如果重來一次，我會把商業邏輯放在應用程式，就像我下一套系統的做法。'
+        en: 'Logic in the database was easy to maintain at first, but when large batches of SKUs and orders came down it caused deadlocks and write-back errors. If I did it again, I\'d put business logic in application code, as I did in my next system.',
+        zh: '邏輯放在資料庫一開始好維護，但大量 SKU 和訂單下放時，就造成死結和資料回衝異常。如果重來一次，我會把商業邏輯放在應用程式，就像我下一套系統的做法。'
       }
     },
     image: ''
