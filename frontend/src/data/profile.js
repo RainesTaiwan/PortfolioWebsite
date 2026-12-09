@@ -67,8 +67,8 @@ export const projects = [
         { en: 'Launched an on-site AI Copilot, measured by every chat being audited and every action going through the normal flow path, by limiting its tools to queuing flow requests.', zh: '上線地端 AI Copilot，每次對話都有稽核紀錄、每個動作都走一般流程路徑，做法是把它的工具限制成只能排入流程請求。' }
       ],
       reflection: {
-        en: '',
-        zh: ''
+        en: 'One conveyor\'s "pallet in position" signal was unreliable: the pallet had arrived, but the sensor bit never matched the in-position pattern, so the step timed out after 300 seconds. I worked around it with a fixed 15-second delay after the move instead of finding the cause. If I did it again, I\'d read the PLC ladder logic first to find that conveyor\'s real in-position bit, because a fixed delay hides the problem and has to be added again for every conveyor that behaves the same way.',
+        zh: '有一段輸送帶的「棧板到位」訊號不可靠：棧板其實已經到了，感測器的 bit 卻一直對不上到位的格式，結果這一步等了 300 秒逾時。當時我在移動指令後改成固定等 15 秒繞過去，沒有查出原因。如果重來一次，我會先看 PLC 的階梯圖，找出那段輸送帶真正的到位 bit，因為固定延遲只是把問題藏起來，每遇到一段同樣的輸送帶就要再加一次。'
       }
     },
     image: ''
