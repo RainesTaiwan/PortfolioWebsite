@@ -95,14 +95,14 @@ export const projects = [
         zh: '團隊在外面做了 SQL Server 裡的 gateway 和執行層。我是團隊成員，負責其中四塊，寫在下面。'
       },
       action: [
-        { en: '**Recovering deadlocked jobs.** Queue jobs killed as deadlock victims (SQL Server error 1205) stayed in a failed status, and their orders were stuck. I wrote a procedure that first copies those jobs to an audit table, then resets them so the scheduler runs them again. Copying first keeps a record of what failed before anything is changed.', zh: '**復原死結的工作。** 被 SQL Server 選成死結犧牲者（錯誤碼 1205）的工作會一直停在失敗狀態，訂單也卡住。我寫了一支程序，先把這些工作複製到稽核表，再重設讓排程重跑。先複製，是為了在改任何東西之前留下失敗的紀錄。' },
+        { en: '**Recovering deadlocked jobs.** During testing, a physical flow on the floor didn\'t finish. Tracing it back, I found queue jobs that SQL Server had killed as deadlock victims, left in a failed status. An automated warehouse handles exceptions by recovering first and investigating later, and floor staff dealing with an exception can\'t touch the database. Each order can also only run once, because the ERP may send the same order twice. So the floor follows its exception process, resets the equipment and issues a new order, and the system has to keep the evidence itself. I wrote `JobQ_DeathClear`: it finds today\'s and yesterday\'s jobs that failed on a deadlock (at most 10 per status code), copies the full rows to an audit database, then resets their status.', zh: '**復原死結的工作。** 測試期間，現場的實體流程沒有跑完，回頭查才發現 queue 裡的工作被 SQL Server 選成死結犧牲者，停在失敗狀態。自動倉處理異常的原則是先復歸、後處理，現場人員處理異常時也不可能進資料庫操作。而且一張單只能做一次，因為 ERP 有可能重複發單。所以現場照異常流程處理、設備復歸後開新的單，系統則要自己留下證據。我寫了 `JobQ_DeathClear`：找出今天和昨天因死結失敗的工作（每種狀態碼最多 10 筆），先整筆複製到稽核資料庫，再重設它們的狀態。' },
         { en: '**Sending results back to HighJump.** Because HighJump can only call stored procedures, I wrote the procedures that upload finished cases and documents back to it, so it stays the record of orders and inventory.', zh: '**把結果傳回 HighJump。** 因為 HighJump 只能呼叫 stored procedure，我寫了把完成的箱子和單據上傳回去的程序，讓它繼續當訂單和庫存的主要紀錄。' },
         { en: '**Case-ID control.** I built the case-ID control for the boxes the execution layer packs.', zh: '**箱號控制。** 我做了執行層裝箱時用的箱號控制。' },
         { en: '**Replacing hand edits with procedures.** Re-closing a box or re-opening an order used to mean editing the database by hand. I wrote procedures for both, so the floor team could do it safely and the same way every time.', zh: '**用程序取代手動改資料庫。** 重新封箱、重新開啟訂單，以前要手動改資料庫。我把這兩件事寫成程序，讓現場人員可以安全、每次都用同樣的方式處理。' }
       ],
       result: [
         { en: 'Went live with HighJump kept close to standard, by moving equipment and partner interfaces into the gateway and execution layer.', zh: '上線時 HighJump 維持接近標準版，做法是把設備和外部介面放進 gateway 和執行層。' },
-        { en: 'Deadlocked jobs rerun with an audit record, and box re-close and order re-open no longer need hand edits.', zh: '死結的工作會留下稽核紀錄並重跑；重新封箱、重新開啟訂單不再需要手動改資料庫。' }
+        { en: 'Caught the deadlock problem during testing, before go-live; every deadlocked job is kept in an audit table. Box re-close and order re-open no longer need hand edits.', zh: '死結問題在測試期間、上線前就抓到，每筆死結的工作都保留在稽核表；重新封箱、重新開啟訂單不再需要手動改資料庫。' }
       ],
       reflection: {
         en: 'Logic in the database was easy to maintain at first but slowed down under load. If I did it again, I\'d put business logic in application code, as I did in my next system.',

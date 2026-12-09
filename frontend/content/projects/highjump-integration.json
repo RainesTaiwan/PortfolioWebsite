@@ -46,16 +46,16 @@
   },
   {
    "q": {
-    "en": "Tell me about a production problem you fixed. The deadlocks.",
-    "zh": "講一個你修過的正式環境問題：死結。"
+    "en": "Tell me about a problem you found and fixed: the deadlocks.",
+    "zh": "講一個你發現並修好的問題：死結。"
    },
    "a": {
-    "en": "Some queue jobs were being killed by SQL Server as deadlock victims, error 1205. They stayed in a failed status, so the orders behind them were stuck. I wrote a recovery procedure. It looks for today's and yesterday's jobs whose status code and error text point to a deadlock, copies those rows to an audit table, and then resets their status so the scheduler picks them up again.",
-    "zh": "有些 queue 裡的工作會被 SQL Server 選成死結的犧牲者強制結束，錯誤碼 1205。結束後就一直停在失敗狀態，後面的訂單也跟著卡住。我寫了一支復原程序：找出今天和昨天狀態碼、錯誤訊息都指向死結的工作，先把那幾筆複製到稽核表，再把狀態重設，讓排程重新撿起來跑。"
+    "en": "During testing, a physical flow on the floor didn't finish. I traced it to queue jobs that SQL Server had killed as deadlock victims, error 1205, left in a failed status. I wrote a procedure that finds today's and yesterday's jobs that failed on a deadlock, copies the full rows to an audit database, and then resets their status. The floor handles the exception its own way: recover the equipment first, then issue a new order, because each order may only run once and the ERP can send duplicates.",
+    "zh": "測試期間，現場的實體流程沒有跑完。我回頭查，發現 queue 裡的工作被 SQL Server 選成死結犧牲者（錯誤碼 1205），停在失敗狀態。我寫了一支程序：找出今天和昨天因死結失敗的工作，先整筆複製到稽核資料庫，再重設狀態。現場則照自己的異常流程處理：先讓設備復歸，再開新的單，因為一張單只能做一次，ERP 也可能重複發單。"
    },
    "tradeoff": {
-    "en": "Deadlocks are usually temporary, so a retry clears most of them, and the audit table shows every reset. But a retry is only safe if the job can run twice without harm. And resetting jobs treats the symptom. The real fix is fewer deadlocks: shorter transactions and locking things in the same order.",
-    "zh": "死結通常是暫時的，重跑一次大多就過了，而且每次重設都能從稽核表查到。但只有能安全重跑的工作才可以這樣做。而且重設只是處理症狀，真正要做的是減少死結：交易縮短，鎖的順序固定。"
+    "en": "Keeping the record in the database fits how the floor works: staff can't stop to edit tables in the middle of an exception, and the audit table still shows exactly which jobs failed and when. But the procedure only deals with the result. The real fix is fewer deadlocks: shorter transactions and locking tables in the same order.",
+    "zh": "把紀錄留在資料庫，符合現場的工作方式：人員在處理異常時不可能停下來改資料表，而稽核表還是能查到是哪些工作、什麼時候失敗。但這支程序只處理結果，真正的解法是減少死結：交易縮短，鎖資料表的順序固定。"
    }
   },
   {
