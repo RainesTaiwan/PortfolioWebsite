@@ -168,4 +168,4 @@ img {
 }
 
 /* Show code exactly as typed: JetBrains Mono would draw != as ≠, >= as ≥, -> as an arrow. */
-html { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+*, *::before, *::after { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
