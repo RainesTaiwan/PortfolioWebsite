@@ -1,0 +1,38 @@
+{
+ "num": "15",
+ "slug": "3sum",
+ "title": "3Sum",
+ "difficulty": "Medium",
+ "group": "two-pointers",
+ "tags": [
+  "Two Pointers",
+  "Array",
+  "Sorting"
+ ],
+ "lead": {
+  "en": "Sort first. Then fix one number at a time and solve LeetCode 167 on the rest: two pointers looking for a pair that cancels it out. Skip repeated values so no triplet is listed twice.",
+  "zh": "先排序。接著一次固定一個數字，剩下的就是 LeetCode 167：用兩個指標找一對能把它抵銷成 0 的數。遇到重複的值就跳過，同一組答案才不會出現兩次。"
+ },
+ "problem": "You get an array of integers `nums`. Find **every group of three numbers** (from three different positions) that adds up to **0**.\n\nThe same group of values must appear only **once** in the answer, even if it can be made from different positions. The order of the groups, and the order inside each group, doesn't matter.\n\n```\nnums = [-1, 0, 1, 2, -1, -4]\n\n-1 + 0 + 1  = 0   ✓\n-1 + -1 + 2 = 0   ✓\n0 + 1 + -1  = 0   same values as the first one → count it once\n\nanswer: [[-1, -1, 2], [-1, 0, 1]]\n```\n\n**Examples**\n\n```\nInput: nums = [-1,0,1,2,-1,-4]   Output: [[-1,-1,2],[-1,0,1]]\nInput: nums = [0,1,1]            Output: []          (the only group adds up to 2)\nInput: nums = [0,0,0]            Output: [[0,0,0]]\n```\n\n**Constraints**\n\n- `3 <= nums.length <= 3000`\n- `-10^5 <= nums[i] <= 10^5`\n\nOriginal problem: [LeetCode 15](https://leetcode.com/problems/3sum/)",
+ "notes": {
+  "en": "1. **`nums.sort()`**: two reasons. Two pointers only work on sorted data (LeetCode 167), and equal values end up next to each other, so duplicates are easy to skip.\n2. **`for i in range(len(nums) - 2)`**: fix the first number. `- 2` leaves room for left and right.\n3. **`if i > 0 and nums[i] == nums[i - 1]: continue`**: if this value is the same as the last fixed one, every triplet it can make was already found. Skip it.\n4. **Inside: LeetCode 167 with target `-nums[i]`.** Sum too small → `left += 1`; too big → `right -= 1`; exactly 0 → save it.\n5. **After saving, move both pointers, then skip repeated left values** with `while left < right and nums[left] == nums[left - 1]`. Otherwise `[-2, 0, 0, 2, 2]` would list `[-2, 0, 2]` twice.\n6. **Why not three loops?** That's O(n³). With n up to 3000 it's about 4.5 × 10^9 combinations.\n\n**Complexity:** O(n²) time (the loop over i, with an O(n) two-pointer scan inside). Sorting adds O(n log n), which is smaller.\n\n**Concepts:** sorting, fix one + two pointers, skipping duplicates.",
+  "zh": "1. **`nums.sort()`**：兩個原因。兩個指標只能用在排好序的資料上（LeetCode 167）；相同的值也會排在一起，方便跳過重複。\n2. **`for i in range(len(nums) - 2)`**：固定第一個數。`- 2` 是留位置給 left 和 right。\n3. **`if i > 0 and nums[i] == nums[i - 1]: continue`**：如果這個值跟上一個固定的一樣，它能組出的答案上一輪都找過了，跳過。\n4. **裡面就是 LeetCode 167，目標是 `-nums[i]`。** 太小 → `left += 1`；太大 → `right -= 1`；剛好 0 → 存起來。\n5. **存完之後兩個指標都往內走，再跳過左邊重複的值**：`while left < right and nums[left] == nums[left - 1]`。不這樣做，`[-2, 0, 0, 2, 2]` 會把 `[-2, 0, 2]` 列兩次。\n6. **為什麼不用三層迴圈？** 那是 O(n³)，n 最多 3000，大約 4.5 × 10^9 種組合。\n\n**複雜度**：時間 O(n²)（外層 i 迴圈，裡面一次 O(n) 的雙指標）。排序是 O(n log n)，比較小。\n\n**觀念**：排序、固定一個＋雙指標、跳過重複。"
+ },
+ "file": "three_sum.py",
+ "cx": "O(n²) time · O(1) extra space besides the output",
+ "presets": [
+  "-1,0,1,2,-1,-4",
+  "0,0,0,0",
+  "-2,0,0,2,2"
+ ],
+ "inputLabel": {
+  "en": "nums",
+  "zh": "nums"
+ },
+ "flashcards": {
+  "ds": "Sorting + fix one + two pointers",
+  "idea": "Sort. For each i (skip if same as previous), run 167's two pointers on the right side looking for -nums[i]. After a hit, skip repeated left values.",
+  "diagram": " [LeetCode 15]                             [Real world: three people splitting a bill to 0]\n  sorted = [-4, -1, -1, 0, 1, 2]            Pick one person first,\n             i   L            R            then two others from the ends\n  i=-4: no pair adds up to 4               of the list until the total is 0.\n  i=-1: [-1,-1,2] ✓  [-1,0,1] ✓            Skip anyone with the same amount\n  i=-1 again → same value, skip            as the last person you picked.",
+  "cloze": "def threeSum(nums):\n    [[c1::nums.sort()::two pointers need sorted data]]\n    res = []\n    for i in range(len(nums) - 2):\n        if i > 0 and [[c2::nums[i] == nums[i - 1]::same as last fixed?]]:\n            continue\n        left, right = [[c3::i + 1, len(nums) - 1::right of i, to the end]]\n        while left < right:\n            total = nums[i] + nums[left] + nums[right]\n            if total < 0:\n                left += 1\n            elif total > 0:\n                right -= 1\n            else:\n                res.append([nums[i], nums[left], nums[right]])\n                left += 1\n                right -= 1\n                while left < right and [[c4::nums[left] == nums[left - 1]::skip repeated left values]]:\n                    left += 1\n    return res"
+ }
+}
