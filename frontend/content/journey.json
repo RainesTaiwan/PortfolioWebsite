@@ -9,8 +9,8 @@
  },
  "start": "2026-11-24",
  "deadline": "2027-02-28",
- "doneUntil": 28,
- "current": 29,
+ "doneUntil": 29,
+ "current": 30,
  "rule": {
   "en": "Each day the lesson is published here first, I study it on this site, then take the exam. A day counts when all three are true. A: all coding tests pass and the concept quiz is 100%. B: that day's deliverable is finished. C: this site has the lesson (walkthrough, notes, flashcards) plus the results and pitfalls from that day. Flashcards are reviewed daily on this site.",
   "zh": "每天先把當天課程放上這個網站，我在網站上讀完再考試。三項都完成才算一天：A 程式題跑過全部測資＋觀念題 100%；B 當天產出完成；C 網站上有當天課程（互動解說、筆記、閃卡），並補上當天的實測結果與踩過的坑。閃卡每天在這個網站上複習。"

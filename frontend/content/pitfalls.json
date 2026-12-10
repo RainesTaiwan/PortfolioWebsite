@@ -819,6 +819,39 @@
     "en": "Before using a new Google Cloud service, check which API it belongs to and enable it a few minutes ahead.",
     "zh": "用新的 Google Cloud 服務前，先查它屬於哪個 API，提前幾分鐘啟用。"
    }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "corpus.json",
+    "days": [
+     "D29"
+    ]
+   },
+   "title": {
+    "en": "Reading a field that doesn't exist",
+    "zh": "讀了一個不存在的欄位"
+   },
+   "situation": {
+    "en": "Checking corpus.json, my script stopped with `KeyError: 'last_updated'`.",
+    "zh": "檢查 corpus.json 時，程式停在 `KeyError: 'last_updated'`。"
+   },
+   "task": {
+    "en": "Print the corpus details and finish the checks.",
+    "zh": "印出語料的資訊，完成檢查。"
+   },
+   "action": {
+    "en": "I had added prints for five fields I assumed would be there: `last_updated`, `license`, `copyright`, `description`, `source`. The file only has `version`, `site`, `count` and `docs`. I removed those lines and checked the real keys with `print(corpus.keys())`.",
+    "zh": "我多加了五個以為會有的欄位：`last_updated`、`license`、`copyright`、`description`、`source`。檔案裡其實只有 `version`、`site`、`count`、`docs`。我刪掉那幾行，用 `print(corpus.keys())` 確認真正的欄位。"
+   },
+   "result": {
+    "en": "All seven checks ran and matched the expected numbers.",
+    "zh": "七項檢查都跑完，數字也都對。"
+   },
+   "reflection": {
+    "en": "Same mistake as guessing a column name in a database migration. Look at the real keys before reading any field.",
+    "zh": "跟在資料庫 migration 裡猜欄位名稱是同一類錯。讀任何欄位之前，先看真正有哪些 key。"
+   }
   }
  ]
 }
