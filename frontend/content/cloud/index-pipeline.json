@@ -1,0 +1,60 @@
+{
+ "slug": "index-pipeline",
+ "day": 30,
+ "title": {
+  "en": "Index pipeline: chunks, hashes and embeddings",
+  "zh": "索引 pipeline：切段、雜湊值與 embedding"
+ },
+ "tags": [
+  "RAG",
+  "Embeddings",
+  "Cloud Storage"
+ ],
+ "lead": {
+  "en": "Turn corpus.json into a searchable index: split it into chunks that keep their URL, embed them in Taiwan, and save one index file in Cloud Storage. A hash of each chunk means a second run only pays for what changed.",
+  "zh": "把 corpus.json 變成可以搜尋的索引：切成保留網址的段落，在台灣區域做 embedding，存成 Cloud Storage 裡的一個索引檔。每一段都有雜湊值，所以再跑一次只需要為有變動的部分付錢。"
+ },
+ "notes": {
+  "en": "Steps two to four of the README's data flow. Today's script reads `corpus.json`, splits it into chunks, turns each chunk into a vector, and saves the result as one index file in Cloud Storage. The `/ask` API (D32) will load that file.\n\n```\ncorpus.json (446 docs)\n  → chunks: split on blank lines, code blocks kept whole, packed up to 1,000 characters\n  → each chunk = title + text, plus doc id, url, lang, and a SHA-256 hash of the text\n  → only chunks whose hash is new get embedded (gemini-embedding-001, 768 dims, asia-east1)\n  → index.json in gs://<project-id>-index/index/index.json\n```\n\n1. **Why 1,000 characters.** The model reads at most 2,048 tokens per input and silently cuts off the rest, so a chunk must stay well below that. Short chunks also make a citation point to a smaller, more precise piece of a page.\n2. **Code blocks stay whole.** Splitting a code block on a blank line would leave half a function in one chunk and half in the next.\n3. **Every chunk starts with its page title.** A paragraph like \"Move the shorter side\" means little on its own. With \"LeetCode 11. Container With Most Water\" in front of it, both BM25 and the embedding know what it's about.\n4. **Only embed what changed.** Each chunk's text gets a SHA-256 hash. The script downloads the previous index, keeps every vector whose hash is unchanged, and embeds only the new ones. The first run embeds everything; a second run with no edits embeds nothing. If the model or the vector size changes, every vector is rebuilt, because vectors from different models can't be compared.\n5. **Batches, with a fallback.** Google's page on text embeddings says up to 250 texts per request, and also that for gemini-embedding-001 a REST request holds a single text. The script sends batches of 16 and, if a batch is rejected, sends those texts one at a time.\n6. **Measured on the current corpus:** 537 chunks, about 230,000 characters, average chunk about 430 characters. The longest single block is about 1,600 characters.\n7. **Cost.** Embeddings are $0.15 per 1M tokens. Even at one token per character, a full run is about $0.035. A run with no changes costs nothing. Storing a few MB in Cloud Storage costs well under $0.001 a month.\n\n**Create the bucket (once):**\n\n```\ngcloud storage buckets create gs://<project-id>-index --location=asia-east1 --uniform-bucket-level-access --public-access-prevention\n```\n\nOne region in Taiwan, access controlled only by IAM, and public access blocked.\n\n**Clean up when you no longer need it:**\n\n```\ngcloud storage rm \"gs://<project-id>-index/**\"\ngcloud storage buckets delete gs://<project-id>-index\n```\n\nSources: [Get text embeddings](https://cloud.google.com/vertex-ai/generative-ai/docs/embeddings/get-text-embeddings), [Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing).",
+  "zh": "README 資料流的第二到第四步。今天的程式會讀 `corpus.json`、切成段落、把每一段轉成向量，再把結果存成 Cloud Storage 裡的一個索引檔。D32 的 `/ask` API 會讀這個檔案。\n\n```\ncorpus.json（446 份文件）\n  → 切段：依空行切開，程式碼區塊保持完整，每段最多湊到 1,000 字元\n  → 每段 = 標題＋內容，加上文件 id、url、語言、內容的 SHA-256 雜湊值\n  → 只有雜湊值是新的才做 embedding（gemini-embedding-001、768 維、asia-east1）\n  → 存成 gs://<project-id>-index/index/index.json\n```\n\n1. **為什麼是 1,000 字元。** 模型每段最多讀 2,048 個 token，超過的部分會被默默截掉，所以每段要離這個上限遠一點。段落短，出處也能指到頁面裡更小、更精確的一塊。\n2. **程式碼區塊不切開。** 如果在空行把程式碼切開，一個函式會被分成兩半，放在兩段裡。\n3. **每一段開頭都加上頁面標題。** 「移動比較矮的那一邊」這句話單獨看意思不清楚；前面加上「LeetCode 11. Container With Most Water」，BM25 和 embedding 都知道它在講什麼。\n4. **只重算有變動的。** 每一段的內容算一個 SHA-256 雜湊值。程式先下載上一次的索引，雜湊值沒變的就沿用舊向量，只對新的做 embedding。第一次全部都要算；沒改任何東西再跑一次，一段都不用算。如果模型或向量維度改了，就全部重算，因為不同模型的向量不能互相比較。\n5. **分批送，失敗就改成一段一段送。** Google 的文字 embedding 說明頁寫一次請求最多 250 段文字，同一頁也寫 gemini-embedding-001 的 REST 請求一次只能放一段。程式每批送 16 段，如果被拒絕，就把那一批改成一段一段送。\n6. **用目前的語料實測：** 537 段、大約 230,000 字元，每段平均約 430 字元，最長的單一區塊大約 1,600 字元。\n7. **費用。** Embedding 每 1M token $0.15。就算每個字元都算一個 token，全部跑一次也只要大約 $0.035；沒有任何變動時，再跑一次不用錢。在 Cloud Storage 存幾 MB，每月遠低於 $0.001。\n\n**建立 bucket（只要一次）：**\n\n```\ngcloud storage buckets create gs://<project-id>-index --location=asia-east1 --uniform-bucket-level-access --public-access-prevention\n```\n\n只放台灣一個區域，存取只靠 IAM 控制，並且禁止公開存取。\n\n**不需要的時候清掉：**\n\n```\ngcloud storage rm \"gs://<project-id>-index/**\"\ngcloud storage buckets delete gs://<project-id>-index\n```\n\n來源：[取得文字 embedding](https://cloud.google.com/vertex-ai/generative-ai/docs/embeddings/get-text-embeddings)、[Vertex AI 價格](https://cloud.google.com/vertex-ai/generative-ai/pricing)。"
+ },
+ "cards": [
+  {
+   "q": "Why keep chunks around 1,000 characters for gemini-embedding-001?",
+   "a": "Each input is limited to 2,048 tokens and anything longer is silently cut off. Shorter chunks also make citations point to a more precise part of the page."
+  },
+  {
+   "q": "How does the index builder avoid paying again for unchanged text?",
+   "a": "Each chunk gets a SHA-256 hash of its text. The previous index is downloaded, vectors with an unchanged hash are reused, and only new hashes are embedded."
+  },
+  {
+   "q": "When must every vector be rebuilt, even if no text changed?",
+   "a": "When the embedding model or the vector size changes. Vectors from different models (or dimensions) can't be compared."
+  },
+  {
+   "q": "Why put the page title at the start of every chunk?",
+   "a": "A paragraph out of context can be ambiguous. The title tells both BM25 and the embedding what the chunk is about."
+  },
+  {
+   "q": "What does one full embedding run of the site cost, and a run with no changes?",
+   "a": "About 230,000 characters × $0.15 per 1M tokens ≈ $0.035 even at one token per character. A run with no changes embeds nothing, so about $0."
+  }
+ ],
+ "terms": [
+  {
+   "term": "SHA-256",
+   "en": "A hash function: turns any text into a fixed 64-character fingerprint. Change one letter and the fingerprint changes completely, so it shows whether text has changed.",
+   "zh": "一種雜湊函式：把任何文字變成固定 64 個字元的指紋。改一個字，指紋就完全不同，所以能看出內容有沒有變。"
+  },
+  {
+   "term": "Incremental indexing",
+   "en": "Updating an index by processing only what changed since the last run, instead of rebuilding everything.",
+   "zh": "增量索引：只處理上次之後有變動的部分來更新索引，不是每次全部重建。"
+  },
+  {
+   "term": "Truncation",
+   "en": "Cutting text off at a limit. gemini-embedding-001 silently drops anything past 2,048 tokens per input, so the end of a long chunk would be lost.",
+   "zh": "截斷：超過上限的部分被切掉。gemini-embedding-001 每段超過 2,048 token 的部分會被默默丟掉，長段落的後半就不見了。"
+  }
+ ]
+}

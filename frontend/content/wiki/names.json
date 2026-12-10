@@ -726,5 +726,17 @@
  "Document ID": {
   "en": "ID = identifier, the name that tells one document apart from all others.",
   "zh": "ID = identifier（識別碼），用來區分每一份文件的名字。"
+ },
+ "SHA-256": {
+  "en": "Secure Hash Algorithm 2, with a 256-bit output (64 hex characters).",
+  "zh": "Secure Hash Algorithm 2（安全雜湊演算法第二代），輸出 256 位元（64 個十六進位字元）。"
+ },
+ "Incremental indexing": {
+  "en": "Incremental = in small steps added to what's already there.",
+  "zh": "incremental（增量）= 在既有的基礎上一點一點加。"
+ },
+ "Truncation": {
+  "en": "From Latin truncare, to cut off.",
+  "zh": "來自拉丁文 truncare，「切掉」。"
  }
 }

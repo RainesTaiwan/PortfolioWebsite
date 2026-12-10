@@ -180,5 +180,8 @@
  "Corpus": "corpus.json\n├─ wiki terms\n├─ Cloud & AI notes\n└─ LeetCode notes\n   each piece: text + URL + title + language",
  "Build time": "edit content ─▶ build (once) ─▶ HTML + corpus.json ─▶ deploy\n                                   visitors just download files",
  "Static site generation (SSG)": "content/*.json ─▶ astro build ─▶ dist/leetcode/125/index.html\n                               dist/corpus.json\nrequest ─▶ CDN returns the ready file (no server code runs)",
- "Document ID": "leetcode / 125 @ zh\n   │       │     └─ language\n   │       └─ which page\n   └─ type of page"
+ "Document ID": "leetcode / 125 @ zh\n   │       │     └─ language\n   │       └─ which page\n   └─ type of page",
+ "SHA-256": "\"Move the shorter side\"  ─▶ 6ee7…9db8\n\"Move the shorter side.\" ─▶ 8e04…dfa4   (one dot added → totally different)\nsame text ─▶ same hash, every time",
+ "Incremental indexing": "run 1: 537 chunks ─▶ embed 537\nrun 2: nothing changed ─▶ hashes all match ─▶ embed 0\nrun 3: one page edited ─▶ embed 1, reuse 536",
+ "Truncation": "limit: 2,048 tokens\n[ ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓ | ✗✗✗✗ ]\n   embedded            silently dropped"
 }

@@ -387,5 +387,18 @@
   "document ID",
   "doc ID",
   "文件 ID"
+ ],
+ "SHA-256": [
+  "SHA-256",
+  "sha256"
+ ],
+ "Incremental indexing": [
+  "incremental indexing",
+  "增量索引"
+ ],
+ "Truncation": [
+  "truncation",
+  "truncated",
+  "截斷"
  ]
 }
