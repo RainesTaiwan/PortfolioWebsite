@@ -177,5 +177,8 @@
  "Identity Platform": "browser ── sign in with Google ──▶ ID token\nbrowser ── request + token ──▶ Cloud Run (public)\n                               code: verify token → OK / 401",
  "Identity-Aware Proxy (IAP)": "user ──▶ [ IAP: signed in? allowed? ] ──▶ app\n               │ no\n               ▼\n            blocked before reaching the app",
  "Allowlist": "allowlist = { me@example.com }\nme@example.com     ─▶ in list  ─▶ answer\nsomeone@else.com   ─▶ not in   ─▶ 403",
- "Corpus": "corpus.json\n├─ wiki terms\n├─ Cloud & AI notes\n└─ LeetCode notes\n   each piece: text + URL + title + language"
+ "Corpus": "corpus.json\n├─ wiki terms\n├─ Cloud & AI notes\n└─ LeetCode notes\n   each piece: text + URL + title + language",
+ "Build time": "edit content ─▶ build (once) ─▶ HTML + corpus.json ─▶ deploy\n                                   visitors just download files",
+ "Static site generation (SSG)": "content/*.json ─▶ astro build ─▶ dist/leetcode/125/index.html\n                               dist/corpus.json\nrequest ─▶ CDN returns the ready file (no server code runs)",
+ "Document ID": "leetcode / 125 @ zh\n   │       │     └─ language\n   │       └─ which page\n   └─ type of page"
 }

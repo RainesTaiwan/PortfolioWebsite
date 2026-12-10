@@ -714,5 +714,17 @@
  "Corpus": {
   "en": "Latin for \"body\": the whole body of text you work with.",
   "zh": "拉丁文的「身體」：手上全部文字的總和。"
+ },
+ "Build time": {
+  "en": "Build = turning source into the finished product; build time = the moment that happens.",
+  "zh": "build（建置）= 把原始內容變成成品；build time 就是那個時候。"
+ },
+ "Static site generation (SSG)": {
+  "en": "Static = the files don't change per visitor; generation = made ahead of time.",
+  "zh": "static（靜態）= 檔案不會因為訪客不同而改變；generation（產生）= 事先做好。"
+ },
+ "Document ID": {
+  "en": "ID = identifier, the name that tells one document apart from all others.",
+  "zh": "ID = identifier（識別碼），用來區分每一份文件的名字。"
  }
 }

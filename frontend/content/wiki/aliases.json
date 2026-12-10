@@ -373,5 +373,19 @@
  "Corpus": [
   "corpus",
   "語料"
+ ],
+ "Build time": [
+  "build time",
+  "建置時"
+ ],
+ "Static site generation (SSG)": [
+  "static site generation",
+  "SSG",
+  "靜態網站產生"
+ ],
+ "Document ID": [
+  "document ID",
+  "doc ID",
+  "文件 ID"
  ]
 }

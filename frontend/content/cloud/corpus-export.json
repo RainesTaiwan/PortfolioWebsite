@@ -1,0 +1,60 @@
+{
+ "slug": "corpus-export",
+ "day": 29,
+ "title": {
+  "en": "Corpus export: the site as data for PKM AI",
+  "zh": "語料匯出：把網站變成 PKM AI 的資料"
+ },
+ "tags": [
+  "RAG",
+  "Data pipeline",
+  "Astro"
+ ],
+ "lead": {
+  "en": "Before PKM AI can answer from this site, it needs the site as clean text. Every build now writes /corpus.json: one document per page and language, each with its URL so answers can cite it.",
+  "zh": "PKM AI 要根據這個網站回答，得先拿到乾淨的文字。現在每次 build 都會產生 /corpus.json：每個頁面、每種語言一份文件，每份都帶著網址，回答時才能附出處。"
+ },
+ "notes": {
+  "en": "Step one of the data flow in the README: the site exports its own lessons as one file, `/corpus.json`, every time it builds. PKM AI reads that file on D30 to build its search index.\n\n```\nastro build\n  ├─ HTML pages (what you read)\n  └─ /corpus.json (what PKM AI reads)\n       { version, site, count, docs: [\n           { id, type, lang, title, url, text }, ...\n       ] }\n```\n\n1. **Built at build time, not by crawling.** The site already has every lesson as data, so the export reads the same data the pages are made from. No scraper to maintain, and the file can never be out of date with the site, because both come from the same build.\n2. **One document per page and language.** `id` is `type/slug@lang`, for example `leetcode/125@zh`. English and Chinese stay separate, so an answer in Chinese can cite the Chinese page.\n3. **Every document carries its `url`.** That's what a citation will point to. The URL is absolute (`https://raineschen.dev/...`), so it still works outside the site.\n4. **`text` keeps Markdown.** Headings, lists and code blocks are kept as they are, because D30 splits by structure. Wiki pages also include the name origin and the text diagram.\n5. **What's left out, on purpose:** flashcards (they repeat the lessons in question form), the pitfalls page, the case studies and the learning map. The goal of v1 is answering from the lessons; more can be added later.\n6. **Size, measured on D29:** 444 documents (wiki 182, Cloud & AI 18, LeetCode 22, each in two languages), about 330 KB and 213,000 characters. It grows a little with every lesson, this page included.\n7. **Public on purpose.** Everything in it is already public on the site. Private project documents will never go into this file; they get their own index (D52).\n\nOpen it yourself: [raineschen.dev/corpus.json](https://raineschen.dev/corpus.json).",
+  "zh": "README 資料流的第一步：網站每次 build 時，把自己的課程內容匯出成一個檔案 `/corpus.json`。PKM AI 在 D30 會讀這個檔案來建立搜尋索引。\n\n```\nastro build\n  ├─ HTML 頁面（給你讀的）\n  └─ /corpus.json（給 PKM AI 讀的）\n       { version, site, count, docs: [\n           { id, type, lang, title, url, text }, ...\n       ] }\n```\n\n1. **在 build 時產生，不是用爬蟲抓。** 網站本來就把每堂課存成資料，匯出時讀的就是產生頁面的同一份資料。不用維護爬蟲，檔案也不可能跟網站內容不一致，因為兩者來自同一次 build。\n2. **每個頁面、每種語言一份文件。** `id` 的格式是 `類型/slug@語言`，例如 `leetcode/125@zh`。中英文分開，用中文回答時就能引用中文頁面。\n3. **每份文件都帶 `url`。** 之後的出處就是指到這裡。網址是完整的（`https://raineschen.dev/...`），離開網站也能用。\n4. **`text` 保留 Markdown。** 標題、清單、程式碼區塊都照原樣保留，因為 D30 要依結構切段。Wiki 頁面也包含名稱由來和文字圖。\n5. **刻意不放的：** 閃卡（只是把課程內容換成問答形式）、踩過的坑、專案介紹、學習地圖。v1 的目標是根據課程內容回答，其他之後再加。\n6. **D29 實測大小：** 444 份文件（Wiki 182、Cloud & AI 18、LeetCode 22，各有中英兩種語言），大約 330 KB、213,000 個字元。每多一堂課就會多一點，包括這一頁。\n7. **刻意公開。** 裡面的內容本來就公開在網站上。私人的專案文件永遠不會放進這個檔案，會有自己的索引（D52）。\n\n自己打開看看：[raineschen.dev/corpus.json](https://raineschen.dev/corpus.json)。"
+ },
+ "cards": [
+  {
+   "q": "Why does the site write corpus.json at build time instead of crawling its own pages?",
+   "a": "The pages and the export read the same data in the same build, so the corpus can't drift from the site, and there's no scraper or HTML parsing to maintain."
+  },
+  {
+   "q": "What fields does each corpus document have, and why does url matter?",
+   "a": "id, type, lang, title, url, text. The url is what an answer cites, so every chunk made from the document must keep it."
+  },
+  {
+   "q": "Why keep English and Chinese as separate documents?",
+   "a": "An answer in Chinese should cite the Chinese page. Separate documents also keep each chunk in one language, which is cleaner for both BM25 and embeddings."
+  },
+  {
+   "q": "Why does text keep Markdown instead of plain text?",
+   "a": "Headings, lists and code blocks are the structure D30 uses to split documents into chunks, and code stays readable."
+  },
+  {
+   "q": "What is left out of corpus.json v1, and why?",
+   "a": "Flashcards, pitfalls, case studies and the learning map. v1 answers from the lessons; flashcards only repeat them. Private documents never go in this public file."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Build time",
+   "en": "When the site is generated, before anyone visits it. Work done at build time (like writing corpus.json) costs nothing per visitor.",
+   "zh": "網站被產生的時候，在任何人造訪之前。在 build 時做的事（例如寫出 corpus.json），每個訪客都不用再花成本。"
+  },
+  {
+   "term": "Static site generation (SSG)",
+   "en": "Turning content into ready-made HTML and files once, at build time, instead of on every request. This site is built this way with Astro.",
+   "zh": "在 build 時一次把內容做成現成的 HTML 和檔案，而不是每次有人請求才產生。這個網站就是用 Astro 這樣做的。"
+  },
+  {
+   "term": "Document ID",
+   "en": "A unique name for each document so it can be updated or deleted later. In corpus.json: type/slug@lang, e.g. leetcode/125@zh.",
+   "zh": "每份文件獨一無二的名字，之後才能更新或刪除它。在 corpus.json 裡是「類型/slug@語言」，例如 leetcode/125@zh。"
+  }
+ ]
+}
