@@ -852,6 +852,39 @@
     "en": "Same mistake as guessing a column name in a database migration. Look at the real keys before reading any field.",
     "zh": "跟在資料庫 migration 裡猜欄位名稱是同一類錯。讀任何欄位之前，先看真正有哪些 key。"
    }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "Gemini model lifecycle",
+    "days": [
+     "D31"
+    ]
+   },
+   "title": {
+    "en": "Calling a model that had already been retired",
+    "zh": "呼叫了一個已經退役的模型"
+   },
+   "situation": {
+    "en": "The grounding script found the right chunks, then every Gemini call failed with `404 NOT_FOUND` for `gemini-2.5-flash`.",
+    "zh": "grounding 程式找到了正確的段落，但每次呼叫 Gemini 都回 `404 NOT_FOUND`，模型是 `gemini-2.5-flash`。"
+   },
+   "task": {
+    "en": "Get a grounded answer for three test questions.",
+    "zh": "讓三個測試問題都得到有來源的回答。"
+   },
+   "action": {
+    "en": "The error said the model wasn't found \"in the specified region\", so the first fix was switching from `asia-east1` to `global`. It still returned 404, which ruled out the region. Then I checked Google's model versions page: `gemini-2.5-flash` was retired on October 20, 2026, and retired IDs return 404. I compared the two listed replacements and chose `gemini-3.5-flash-lite`: same price on the global endpoint, while `gemini-3.8-flash` doubles on January 1, 2027. I also removed `thinking_budget`, which is deprecated for Gemini 3 models.",
+    "zh": "錯誤訊息說「在指定的地區」找不到模型，所以第一個修法是把 `asia-east1` 換成 `global`。結果還是 404，這就排除了地區的問題。接著去查 Google 的模型版本頁：`gemini-2.5-flash` 在 2026 年 10 月 20 日退役，退役的模型 ID 會回 404。我比較了官方列的兩個替代模型，選了 `gemini-3.5-flash-lite`：global endpoint 價格一樣；`gemini-3.8-flash` 則會在 2027 年 1 月 1 日漲成兩倍。另外也拿掉了 `thinking_budget`，Gemini 3 的模型已經不建議用它。"
+   },
+   "result": {
+    "en": "All three questions worked: two answers with valid citations, and \"not found\" for the capital of France. The D28 architecture page and the README were corrected.",
+    "zh": "三個問題都跑通了：兩題有答案和有效引用，法國首都那題回答找不到。D28 架構頁和 README 都已更正。"
+   },
+   "reflection": {
+    "en": "The model was picked on D28 from memory, without checking its lifecycle. Model IDs expire like API versions. Check the retirement date before choosing one, and when an error suggests a cause, change one thing at a time so the next result can rule it in or out.",
+    "zh": "D28 選模型時是憑記憶選的，沒有查它的生命週期。模型 ID 跟 API 版本一樣會過期。選之前先查退役日期；錯誤訊息提示了某個原因時，一次只改一個地方，下一次的結果才能確認或排除它。"
+   }
   }
  ]
 }
