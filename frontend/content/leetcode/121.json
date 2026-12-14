@@ -1,0 +1,37 @@
+{
+ "num": "121",
+ "slug": "best-time-to-buy-and-sell-stock",
+ "title": "Best Time to Buy and Sell Stock",
+ "difficulty": "Easy",
+ "group": "sliding-window",
+ "tags": [
+  "Array",
+  "Sliding Window"
+ ],
+ "lead": {
+  "en": "Walk through the days once. Keep the lowest price seen so far as your buy day, and on every day ask: if I sold today, how much would I make? The best of those answers is the result.",
+  "zh": "每一天只看一次。記住到目前為止最低的價格當作買進日，每天問一次：如果今天賣，能賺多少？這些答案裡最大的就是結果。"
+ },
+ "problem": "You get a list `prices`, where `prices[i]` is the price of one stock on day `i`. You can **buy once** and **sell once**, and the sell day must come **after** the buy day. Return the largest profit you can make. If no trade makes money, return `0`.\n\n```\nday      0  1  2  3  4  5\nprices   7  1  5  3  6  4\n            ↑        ↑\n          buy 1    sell 6   → profit 5\n```\n\nBuying at 1 on day 1 and selling at 7 on day 0 is not allowed: you can't sell **before** you buy.\n\n**Examples**\n\n```\nInput: prices = [7,1,5,3,6,4]   Output: 5\nInput: prices = [7,6,4,3,1]     Output: 0   ← the price only goes down\n```\n\nThere can be up to 100,000 days, so trying every buy and sell pair (two loops) is too slow.\n\nOriginal problem: [LeetCode 121](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)",
+ "notes": {
+  "en": "1. **`min_price = prices[0]`:** the cheapest day so far. Before the loop, that's the first day.\n2. **`best = 0`:** if every trade loses money, you just don't trade, so the answer can't go below 0.\n3. **`min_price = min(min_price, price)`:** first update the cheapest buy day. Doing this before computing the profit means today's price can be both the buy and the sell, which gives a profit of 0, never a wrong answer.\n4. **`best = max(best, price - min_price)`:** if I sell today, the best buy day is the cheapest day before today. Keep the larger of the old best and today's profit.\n5. **Why it's a sliding window:** think of the window as [buy day … today]. The right edge moves one day each step. The left edge jumps forward only when a new lowest price appears, because a cheaper buy day is always at least as good for every future sell day.\n6. **Why not two loops?** Every buy and sell pair is O(n²). With 100,000 days that's about 5 × 10^9 pairs.\n\n**Complexity:** O(n) time, O(1) extra space.\n\n**Concepts:** one pass, keep the best value so far (running minimum), sliding window.",
+  "zh": "1. **`min_price = prices[0]`**：到目前為止最便宜的那天。迴圈開始前，就是第一天。\n2. **`best = 0`**：如果每一種買賣都會虧錢，那就不要交易，所以答案最小是 0。\n3. **`min_price = min(min_price, price)`**：先更新最便宜的買進日。先做這一步，今天的價格可能同時是買價和賣價，算出來利潤是 0，不會算錯。\n4. **`best = max(best, price - min_price)`**：如果今天賣，最好的買進日就是今天以前最便宜的那天。舊的最佳利潤和今天的利潤，留比較大的。\n5. **為什麼叫 sliding window**：把視窗想成「買進日 … 今天」。右邊每一步往前走一天；左邊只在出現新的最低價時才往前跳，因為對之後每一個賣出日來說，更便宜的買進日一定不會比較差。\n6. **為什麼不用兩層迴圈？** 試所有買賣組合是 O(n²)。10 萬天大約是 5 × 10^9 組。\n\n**複雜度**：時間 O(n)，額外空間 O(1)。\n\n**觀念**：只走一遍、記住目前為止最好的值（最小值）、sliding window。"
+ },
+ "file": "best_time_stock.py",
+ "cx": "O(n) time · O(1) extra space",
+ "presets": [
+  "7,1,5,3,6,4",
+  "7,6,4,3,1",
+  "2,4,1,7"
+ ],
+ "inputLabel": {
+  "en": "prices",
+  "zh": "prices"
+ },
+ "flashcards": {
+  "ds": "Sliding window / running minimum",
+  "idea": "Keep the cheapest price so far as the buy day; each day, profit = price - min_price; keep the max.",
+  "diagram": " [LeetCode 121]                         [Real world: hindsight shopping]\n  prices  7  1  5  3  6  4               Every day you remember the lowest\n  min     7  1  1  1  1  1               price you've seen so far, and ask:\n  profit  0  0  4  2  5  3               \"if I sold today, what would I make?\"\n  best    0  0  4  4  5  5   → 5         Keep the best answer.",
+  "cloze": "def maxProfit(prices):\n    min_price = prices[0]\n    best = 0\n    for price in prices:\n        min_price = [[c1::min(min_price, price)::cheapest buy day so far]]\n        best = [[c2::max(best, price - min_price)::sell today?]]\n    return [[c3::best::don't forget]]"
+ }
+}

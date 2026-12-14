@@ -1,0 +1,59 @@
+{
+ "slug": "grounding",
+ "day": 31,
+ "title": {
+  "en": "Grounding: answer only from sources, or say not found",
+  "zh": "Grounding：只根據來源回答，找不到就說找不到"
+ },
+ "tags": [
+  "RAG",
+  "Gemini",
+  "Structured output"
+ ],
+ "lead": {
+  "en": "Give Gemini numbered sources, force a JSON answer that cites them by number, and let the code check every citation. If the sources don't have the answer, the right answer is \"not found\".",
+  "zh": "給 Gemini 編號過的來源，強制它回傳用編號引用的 JSON，再由程式檢查每一個引用。如果來源裡沒有答案，正確的回答就是「找不到」。"
+ },
+ "notes": {
+  "en": "Step five of the README's data flow. Today's script takes one question, finds the closest chunks in the D30 index, and asks Gemini to answer **only** from them, with numbered citations. If the chunks don't contain the answer, it must say so. D32 puts this behind the `/ask` API with hybrid search and rerank. Today the search is vector only, to keep the script small.\n\n```\nquestion\n  → embed it (gemini-embedding-001, RETRIEVAL_QUERY, 768 dims)\n  → cosine similarity against every chunk in index.json → top 5\n  → prompt: rules + sources [1]…[5] (title, url, text) + question\n  → Gemini 2.5 Flash, JSON only: { found, answer, citations: [numbers] }\n  → code checks the numbers, turns them into URLs, or prints \"not found\"\n```\n\n1. **What grounding means here.** Every sentence in the answer must come from a source the reader can open. It's enforced in two places: the prompt tells the model the rules, and the code checks what comes back. Never trust only one of them.\n2. **The model cites numbers, not URLs.** Each source goes in as `[1]`, `[2]`… with its title and URL. The model answers with the numbers, and the code looks up the URLs. The model never types a link, so it can't make one up.\n3. **The rules go in the system instruction.** The exact text is under the list.\n4. **Structured output.** The response schema forces JSON with three fields: `found` (true or false), `answer` (text) and `citations` (a list of numbers). Google's docs say that for guaranteed valid JSON you need both `response_mime_type=\"application/json\"` and a `response_schema`. The mime type alone is only a strong hint.\n5. **The code checks the model.** It drops any citation number outside 1 to 5. If `found` is true but no valid citation is left, the script treats it as not found. A grounded answer without a source is not a grounded answer.\n6. **\"Not found\" is a feature.** The best test is a question the model knows from general knowledge but the site never covers, like \"What is the capital of France?\". A grounded system must still say it can't find it. Answering \"Paris\" would mean it used its own memory.\n7. **Two task types for one model.** Chunks were embedded with `RETRIEVAL_DOCUMENT` (D30). The question is embedded with `RETRIEVAL_QUERY`. Same model and the same 768 dimensions, so the vectors can be compared.\n8. **No guessed threshold.** The script prints the top similarity score for every question. A minimum score (\"below this, don't even ask Gemini\") should come from real numbers. We'll set it on D37 with the test set, not guess it today.\n9. **Thinking off.** For Gemini 2.5 Flash, `thinking_budget=0` turns thinking off, which saves output tokens on a simple task like this. The docs note the text may still look like reasoning.\n10. **Cost, estimated.** About 3,000 input tokens (rules, 5 chunks, question) × $0.30 per 1M ≈ $0.0009, plus about 300 output tokens × $2.50 per 1M ≈ $0.00075. Around $0.002 per question. Embedding the question costs almost nothing.\n11. **A managed option for later.** Vertex AI Search has a check grounding API. You send an answer and the facts; it returns a support score from 0 to 1 and citations for each claim. We're not using it today. It's a candidate for the evaluation step.\n\n**The system instruction (point 3):**\n\n```\nAnswer only from the numbered sources.\nCite every claim with its source number, like [2].\nIf the sources don't contain the answer, set found to false and leave citations empty.\nDon't use outside knowledge, even if you know the answer.\n```\n\nSources: [Structured output](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output), [Thinking](https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking), [Check grounding with RAG](https://cloud.google.com/generative-ai-app-builder/docs/check-grounding), [Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing).",
+  "zh": "README 資料流程的第五步。今天的程式拿一個問題，從 D30 的索引找出最接近的段落，然後要求 Gemini **只能**根據這些段落回答，並附上編號引用。如果段落裡沒有答案，就必須說找不到。D32 會把它放進 `/ask` API，再加上 hybrid search 和 rerank。今天只用向量搜尋，讓程式保持簡單。\n\n```\n問題\n  → 轉成向量（gemini-embedding-001、RETRIEVAL_QUERY、768 維）\n  → 跟 index.json 每一段算 cosine 相似度 → 取前 5 段\n  → prompt：規則 + 來源 [1]…[5]（標題、網址、內容）+ 問題\n  → Gemini 2.5 Flash，只回 JSON：{ found, answer, citations: [編號] }\n  → 程式檢查編號、換成網址，或印出「找不到」\n```\n\n1. **這裡的 grounding 是什麼意思。** 答案的每一句話，都要來自讀者打得開的來源。用兩個地方來保證：prompt 告訴模型規則，程式檢查模型回傳的內容。兩邊都要有，不能只靠其中一個。\n2. **模型只寫編號，不寫網址。** 每個來源用 `[1]`、`[2]`…放進去，附上標題和網址。模型回答時只寫編號，網址由程式去查。模型從頭到尾不會自己打網址，所以不可能編出假連結。\n3. **規則寫在 system instruction。** 完整文字在清單下面。\n4. **Structured output（結構化輸出）。** 用 response schema 強制模型回 JSON，有三個欄位：`found`（true 或 false）、`answer`（文字）、`citations`（編號清單）。Google 文件寫：要保證 JSON 一定有效，`response_mime_type=\"application/json\"` 和 `response_schema` 兩個都要設；只設 mime type 只是強烈建議，模型還是可能回壞掉的 JSON。\n5. **程式要檢查模型。** 不在 1 到 5 之間的引用編號，全部丟掉。如果 `found` 是 true，但丟完之後沒有任何有效引用，就當作找不到。沒有來源的答案，就不算 grounded。\n6. **「找不到」是功能，不是失敗。** 最好的測試，是問一個模型本來就知道、但網站從來沒寫過的問題，例如「法國的首都是哪裡？」。有 grounding 的系統還是要回答找不到。如果它回答「巴黎」，代表它用了自己的記憶。\n7. **同一個模型，兩種 task type。** 段落在 D30 是用 `RETRIEVAL_DOCUMENT` 轉成向量，問題用 `RETRIEVAL_QUERY`。模型一樣、維度都是 768，所以兩邊的向量可以比較。\n8. **門檻不用猜。** 程式會把每個問題的最高相似度印出來。「低於多少就不要問 Gemini」的門檻，要從真實數字來決定。D37 有測試集之後再定，今天不猜。\n9. **關掉思考。** Gemini 2.5 Flash 設 `thinking_budget=0` 就會關掉思考，像這種簡單的任務可以省下輸出 token。文件也提到，關掉之後文字還是可能看起來像在推理。\n10. **費用（估算）。** 輸入大約 3,000 token（規則、5 段內容、問題）× 每 100 萬 $0.30 ≈ $0.0009，輸出大約 300 token × 每 100 萬 $2.50 ≈ $0.00075。每個問題大約 $0.002。問題轉向量的費用幾乎是 0。\n11. **之後可以考慮的託管服務。** Vertex AI Search 有 check grounding API：送答案和事實進去，它回傳 0 到 1 的支持分數，以及每一句話的引用來源。今天不用，之後做評估時可以考慮。\n\n**System instruction（第 3 點）：**\n\n```\nAnswer only from the numbered sources.\nCite every claim with its source number, like [2].\nIf the sources don't contain the answer, set found to false and leave citations empty.\nDon't use outside knowledge, even if you know the answer.\n```\n\n來源：[Structured output](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output)、[Thinking](https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking)、[Check grounding with RAG](https://cloud.google.com/generative-ai-app-builder/docs/check-grounding)、[Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing)。"
+ },
+ "cards": [
+  {
+   "q": "Why does the model cite source numbers instead of URLs?",
+   "a": "The code maps numbers to URLs from the index. The model never types a link, so it can't invent one."
+  },
+  {
+   "q": "What do you need for guaranteed valid JSON from Gemini?",
+   "a": "Both response_mime_type=\"application/json\" and a response_schema. The mime type alone is only a strong hint."
+  },
+  {
+   "q": "found is true, but every citation number is out of range. What does the code do?",
+   "a": "Drops the invalid numbers, and since no valid citation is left, treats the answer as not found."
+  },
+  {
+   "q": "What's the best test that grounding works?",
+   "a": "Ask something the model knows but the site never covers (\"capital of France?\"). It must say not found instead of answering from memory."
+  },
+  {
+   "q": "Which embedding task types are used for chunks and for the question?",
+   "a": "RETRIEVAL_DOCUMENT for chunks, RETRIEVAL_QUERY for the question. Same model and 768 dimensions, so they can be compared."
+  },
+  {
+   "q": "How do you turn thinking off for Gemini 2.5 Flash, and why here?",
+   "a": "thinking_budget=0. Answering from 5 given chunks is simple, so thinking only adds billed output tokens."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Structured output",
+   "en": "Forcing the model's reply to follow a schema, like JSON with fixed fields, so code can read it reliably.",
+   "zh": "結構化輸出：強制模型的回覆符合固定格式（例如有固定欄位的 JSON），讓程式可以穩定讀取。"
+  },
+  {
+   "term": "Hallucination",
+   "en": "When a model states something that isn't true or isn't in its sources, as if it were a fact.",
+   "zh": "幻覺：模型把不正確、或來源裡沒有的內容，當成事實講出來。"
+  }
+ ]
+}

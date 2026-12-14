@@ -183,5 +183,8 @@
  "Document ID": "leetcode / 125 @ zh\n   │       │     └─ language\n   │       └─ which page\n   └─ type of page",
  "SHA-256": "\"Move the shorter side\"  ─▶ 6ee7…9db8\n\"Move the shorter side.\" ─▶ 8e04…dfa4   (one dot added → totally different)\nsame text ─▶ same hash, every time",
  "Incremental indexing": "run 1: 537 chunks ─▶ embed 537\nrun 2: nothing changed ─▶ hashes all match ─▶ embed 0\nrun 3: one page edited ─▶ embed 1, reuse 536",
- "Truncation": "limit: 2,048 tokens\n[ ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓ | ✗✗✗✗ ]\n   embedded            silently dropped"
+ "Truncation": "limit: 2,048 tokens\n[ ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓ | ✗✗✗✗ ]\n   embedded            silently dropped",
+ "Structured output": "without schema: \"Sure! The answer is ...\"   ← code can't parse it\nwith schema:    {\"found\": true, \"answer\": \"...\", \"citations\": [2]}\n                 └─ always the same fields ─▶ json.loads() works",
+ "Hallucination": "sources: [1] LC 11 notes  [2] D30 index pipeline\nQ: capital of France?\n✗ \"Paris\"            ← true, but from memory, not the sources\n✓ found: false        ← grounded",
+ "Sliding window": "prices  7  1  5  3  6  4\n           [buy ······ today]\nright edge: +1 every step\nleft edge:  jumps only to a new lowest price\none pass → O(n)"
 }

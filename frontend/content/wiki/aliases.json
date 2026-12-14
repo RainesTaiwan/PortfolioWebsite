@@ -400,5 +400,15 @@
   "truncation",
   "truncated",
   "截斷"
+ ],
+ "Structured output": [
+  "structured output",
+  "response schema",
+  "結構化輸出"
+ ],
+ "Hallucination": [
+  "hallucination",
+  "hallucinate",
+  "幻覺"
  ]
 }

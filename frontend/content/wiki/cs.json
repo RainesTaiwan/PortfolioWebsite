@@ -288,5 +288,15 @@
   "en": "Make the choice that looks best right now and never undo it. It only works when you can prove the choice is safe. In LeetCode 11, dropping the shorter line is safe because it can't be part of a bigger container.",
   "zh": "每一步都做當下看起來最好的選擇，而且不回頭。只有在能證明這個選擇不會錯的時候才能用。LeetCode 11 放棄比較矮的線是安全的，因為它不可能組成更大的容器。",
   "scope": "cs"
+ },
+ {
+  "term": "Sliding window",
+  "aliases": [
+   "sliding window",
+   "滑動視窗"
+  ],
+  "en": "A range [left … right] over an array. Both edges only move forward, so the whole array is scanned once.",
+  "zh": "在陣列上的一段範圍 [left … right]。左右邊界都只往前走，所以整個陣列只掃一遍。",
+  "scope": "cs"
  }
 ]

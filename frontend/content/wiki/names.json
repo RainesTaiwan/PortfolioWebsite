@@ -738,5 +738,17 @@
  "Truncation": {
   "en": "From Latin truncare, to cut off.",
   "zh": "來自拉丁文 truncare，「切掉」。"
+ },
+ "Structured output": {
+  "en": "Plain English: output with a fixed structure, described by a schema.",
+  "zh": "字面意思：有固定結構的輸出，結構用 schema 描述。"
+ },
+ "Hallucination": {
+  "en": "From Latin alucinari, to wander in the mind.",
+  "zh": "來自拉丁文 alucinari，「心神漫遊」。"
+ },
+ "Sliding window": {
+  "en": "Picture a window frame resting on the array: you look only at what's inside it, and the frame slides forward.",
+  "zh": "想像一個窗框放在陣列上：只看框裡面的東西，窗框一路往前滑。"
  }
 }
