@@ -1,0 +1,38 @@
+{
+ "num": "3",
+ "slug": "longest-substring-without-repeating-characters",
+ "title": "Longest Substring Without Repeating Characters",
+ "difficulty": "Medium",
+ "group": "sliding-window",
+ "tags": [
+  "String",
+  "Hash Map",
+  "Sliding Window"
+ ],
+ "lead": {
+  "en": "Keep a window with no repeated letter. The right edge adds one letter each step. When that letter is already inside the window, jump the left edge just past its last position.",
+  "zh": "維持一個沒有重複字母的視窗。右邊每一步加進一個字母；如果這個字母已經在視窗裡，左邊就跳到它上次出現位置的下一格。"
+ },
+ "problem": "You get a string `s`. Return the length of the longest **substring** (a run of letters next to each other) where no character appears twice.\n\n```\ns = \"abcabcbb\"\n     abc          ← no repeats, length 3\n      bca         ← also 3\n     abca         ✗ 'a' twice\n```\n\nA substring must be continuous: in `\"pwwkew\"`, `\"pwke\"` is not a substring because the letters aren't next to each other.\n\n**Examples**\n\n```\nInput: s = \"abcabcbb\"   Output: 3   (\"abc\")\nInput: s = \"bbbbb\"      Output: 1   (\"b\")\nInput: s = \"pwwkew\"     Output: 3   (\"wke\")\nInput: s = \"\"           Output: 0\n```\n\n`s` can have up to 50,000 characters: letters, digits, symbols and spaces.\n\nOriginal problem: [LeetCode 3](https://leetcode.com/problems/longest-substring-without-repeating-characters/)",
+ "notes": {
+  "en": "1. **`last = {}`:** for each character, the last position where it appeared.\n2. **`left = 0`:** the left edge of the window. The window is `s[left..right]`.\n3. **`for right, ch in enumerate(s)`:** the right edge moves one character each step.\n4. **`if ch in last and last[ch] >= left`:** the character is already **inside** the window. The second check matters: in `\"abba\"`, when the last `a` arrives, its old position 0 is already left of the window (left is 2), so it isn't a repeat any more.\n5. **`left = last[ch] + 1`:** jump the left edge just past the old copy. Every window that still contains it would have a repeat, so skip them all at once.\n6. **`last[ch] = right`:** remember where this character is now.\n7. **`best = max(best, right - left + 1)`:** the window's length. Same \"keep the best so far\" step as LC 121 and LC 11.\n8. **Why it's O(n):** `right` moves n times, and `left` only ever moves forward, so neither edge goes back.\n\n**Complexity:** O(n) time, O(k) space where k is the number of different characters.\n\n**Concepts:** sliding window, hash map of last positions, both edges only move forward.",
+  "zh": "1. **`last = {}`**：每個字元最後一次出現的位置。\n2. **`left = 0`**：視窗的左邊界。視窗是 `s[left..right]`。\n3. **`for right, ch in enumerate(s)`**：右邊界每一步往前一個字元。\n4. **`if ch in last and last[ch] >= left`**：這個字元已經在**視窗裡面**。第二個條件很重要：在 `\"abba\"` 裡，最後一個 `a` 進來時，它的舊位置 0 已經在視窗左邊外面（left 是 2），所以不算重複。\n5. **`left = last[ch] + 1`**：左邊界跳到舊的那個字元的下一格。所有還包含它的視窗都會重複，所以一次全部跳過。\n6. **`last[ch] = right`**：記住這個字元現在的位置。\n7. **`best = max(best, right - left + 1)`**：視窗的長度。跟 LC 121、LC 11 一樣是「記住目前為止最好的」。\n8. **為什麼是 O(n)**：`right` 走 n 次，`left` 只會往前，兩邊都不會往回走。\n\n**複雜度**：時間 O(n)，空間 O(k)，k 是不同字元的數量。\n\n**觀念**：sliding window、用雜湊表記最後位置、左右邊界都只往前。"
+ },
+ "file": "longest_substring.py",
+ "cx": "O(n) time · O(k) space",
+ "presets": [
+  "abcabcbb",
+  "pwwkew",
+  "abba"
+ ],
+ "inputLabel": {
+  "en": "s",
+  "zh": "s"
+ },
+ "flashcards": {
+  "ds": "Sliding window + hash map (last position)",
+  "idea": "Right edge adds a char; if it's already inside the window, jump left past its last position; track the max length.",
+  "diagram": " [LeetCode 3]                          [Real world: a queue with no duplicates]\n  s = a b c a b c b b                  People join at the back. If someone\n      [a b c]        len 3             already in line joins again, everyone\n        [b c a]      'a' repeats →     up to and including their old spot\n                     left jumps past   leaves. Track the longest line.",
+  "cloze": "def lengthOfLongestSubstring(s):\n    last = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and [[c1::last[ch] >= left::only if it's inside the window]]:\n            left = [[c2::last[ch] + 1::just past the old copy]]\n        last[ch] = [[c3::right::where it is now]]\n        best = [[c4::max(best, right - left + 1)::window length]]\n    return best"
+ }
+}

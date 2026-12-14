@@ -186,5 +186,7 @@
  "Truncation": "limit: 2,048 tokens\n[ ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓ | ✗✗✗✗ ]\n   embedded            silently dropped",
  "Structured output": "without schema: \"Sure! The answer is ...\"   ← code can't parse it\nwith schema:    {\"found\": true, \"answer\": \"...\", \"citations\": [2]}\n                 └─ always the same fields ─▶ json.loads() works",
  "Hallucination": "sources: [1] LC 11 notes  [2] D30 index pipeline\nQ: capital of France?\n✗ \"Paris\"            ← true, but from memory, not the sources\n✓ found: false        ← grounded",
- "Sliding window": "prices  7  1  5  3  6  4\n           [buy ······ today]\nright edge: +1 every step\nleft edge:  jumps only to a new lowest price\none pass → O(n)"
+ "Sliding window": "prices  7  1  5  3  6  4\n           [buy ······ today]\nright edge: +1 every step\nleft edge:  jumps only to a new lowest price\none pass → O(n)",
+ "Dependency injection": "Pipeline(chunks, embed, rerank, generate)\n             ├─ app:   real functions ─▶ Google Cloud\n             └─ tests: fake functions ─▶ no network, $0",
+ "Lazy loading": "start     ─▶ /health ok (nothing loaded)\n1st /ask  ─▶ download index + build BM25 ─▶ answer   (slow)\n2nd /ask  ─▶ reuse ─▶ answer                         (fast)"
 }

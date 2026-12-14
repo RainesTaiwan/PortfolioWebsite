@@ -20,5 +20,5 @@ export const groups = [
   { id: 'tree-bfs', name: { en: 'Binary Tree · BFS', zh: 'Binary Tree · BFS' }, sub: { en: 'Level by level with a queue', zh: '用佇列一層一層走' }, items: [['102', 'Binary Tree Level Order Traversal'], ['111', 'Minimum Depth of Binary Tree']] },
   { id: 'prefix', name: { en: 'Array · Prefix / Suffix', zh: 'Array · Prefix / Suffix' }, sub: { en: 'Running products from both ends', zh: '左右各走一趟的累積乘積' }, items: [['238', 'Product of Array Except Self']] },
   { id: 'two-pointers', name: { en: 'Two Pointers', zh: 'Two Pointers' }, sub: { en: 'One pointer at each end, moving toward each other', zh: '頭尾各一個指標，往中間走' }, items: [['11', 'Container With Most Water'], ['125', 'Valid Palindrome'], ['167', 'Two Sum II - Input Array Is Sorted'], ['15', '3Sum']] },
-  { id: 'sliding-window', name: { en: 'Sliding Window', zh: 'Sliding Window' }, sub: { en: 'A window over the array whose edges only move forward', zh: '在陣列上滑動的視窗，左右邊界只往前走' }, items: [['121', 'Best Time to Buy and Sell Stock']] }
+  { id: 'sliding-window', name: { en: 'Sliding Window', zh: 'Sliding Window' }, sub: { en: 'A window over the array whose edges only move forward', zh: '在陣列上滑動的視窗，左右邊界只往前走' }, items: [['121', 'Best Time to Buy and Sell Stock'], ['3', 'Longest Substring Without Repeating Characters']] }
 ]

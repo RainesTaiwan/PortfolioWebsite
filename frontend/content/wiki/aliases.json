@@ -410,5 +410,14 @@
   "hallucination",
   "hallucinate",
   "幻覺"
+ ],
+ "Dependency injection": [
+  "dependency injection",
+  "依賴注入"
+ ],
+ "Lazy loading": [
+  "lazy loading",
+  "lazy load",
+  "延遲載入"
  ]
 }

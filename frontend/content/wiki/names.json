@@ -750,5 +750,13 @@
  "Sliding window": {
   "en": "Picture a window frame resting on the array: you look only at what's inside it, and the frame slides forward.",
   "zh": "想像一個窗框放在陣列上：只看框裡面的東西，窗框一路往前滑。"
+ },
+ "Dependency injection": {
+  "en": "The dependencies (what the code depends on) are injected, put in from outside.",
+  "zh": "dependency（依賴的東西）被 inject（從外面注入）。"
+ },
+ "Lazy loading": {
+  "en": "Lazy: don't do the work until someone actually asks for it.",
+  "zh": "lazy（懶）：沒人要之前先不做。"
  }
 }
