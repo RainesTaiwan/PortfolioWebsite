@@ -1,5 +1,5 @@
 ---
-import { experience } from '../data/profile'
+import { experience, education } from '../data/profile'
 import { UI } from '../utils/ui'
 import { t } from '../utils/i18n'
 const { lang } = Astro.props
@@ -20,6 +20,16 @@ const { lang } = Astro.props
         </li>
       ))}
     </ol>
+    {education.length > 0 && (
+      <div class="edu">
+        <h3 class="edu-title">{t(UI.eduTitle, lang)}</h3>
+        <ul>
+          {education.map((e) => (
+            <li><span class="edu-school">{t(e.school, lang)}</span> · {t(e.degree, lang)} <span class="edu-period">{t(e.period, lang)}</span></li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
 </section>
 <style>
@@ -84,6 +94,32 @@ const { lang } = Astro.props
 
 .highlights li {
   margin-bottom: 4px;
+}
+
+.edu {
+  margin-top: 48px;
+}
+
+.edu-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.edu ul {
+  list-style: none;
+  color: var(--muted);
+}
+
+.edu-school {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin-left: 8px;
 }
 
 @media (max-width: 640px) {

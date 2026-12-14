@@ -24,6 +24,7 @@ export const UI = {
   projLabel: { en: 'Projects', zh: '專案' },
   projTitle: { en: 'Selected projects', zh: '精選專案' },
   readCase: { en: 'Read case study →', zh: '看案例說明 →' },
+  eduTitle: { en: 'Education', zh: '學歷' },
   skillsLabel: { en: 'Skills', zh: '技能' },
   skillsTitle: { en: 'What I work with', zh: '我使用的技術' },
   contactLabel: { en: 'Contact', zh: '聯絡' },

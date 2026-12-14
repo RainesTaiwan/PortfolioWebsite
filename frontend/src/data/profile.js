@@ -23,11 +23,87 @@ export const profile = {
   resumeUrl: ''
 }
 
-// 經歷與技能：還沒有真實內容前保持空的，區塊會自動隱藏（不顯示範本文字）。
+// 經歷與技能：來源是使用者本人的履歷（2026-12-14）。沒有證據的形容詞和數字已刪掉。
+// 獨立顧問那段的技術細節已對照自動化倉儲專案的程式碼。
 // 格式：{ company, role, period, highlights: [], tech: [] }
-export const experience = []
+export const experience = [
+  {
+    company: { en: 'Independent', zh: '獨立接案' },
+    role: { en: 'System Architect / Consultant', zh: '系統架構師／顧問' },
+    period: { en: 'Sep 2024 – Present', zh: '2024/09 – 至今' },
+    highlights: [
+      { en: 'Built the control system for an automated warehouse as the sole developer, with Java 17, Spring Boot 3 and Vue 3.', zh: '一人開發自動化倉儲的控制系統，使用 Java 17、Spring Boot 3、Vue 3。' },
+      { en: 'Integrated PLCs, AMRs and robotic arms. Wrote the layer that turns raw PLC register values into equipment status.', zh: '串接 PLC、AMR 和機械手臂，寫了把 PLC 暫存器數值轉成設備狀態的轉換層。' },
+      { en: 'Built a node-based flow engine: hardware status events go through ActiveMQ (JMS), and live dashboard state is kept in Redis.', zh: '建立以節點為單位的流程引擎：設備狀態事件走 ActiveMQ（JMS），即時儀表板狀態存在 Redis。' },
+      { en: 'Database changes go only through Flyway migrations. Integration tests run against real MySQL and ActiveMQ with Testcontainers.', zh: '資料庫結構只能透過 Flyway migration 修改；整合測試用 Testcontainers 跑真的 MySQL 和 ActiveMQ。' },
+      { en: 'Connected the warehouse system to an on-premise LLM copilot (RAG) that answers warehouse questions.', zh: '把倉儲系統接上地端 LLM 助理（RAG），回答倉儲作業問題。' }
+    ],
+    tech: ['Java 17', 'Spring Boot 3', 'Vue 3', 'ActiveMQ', 'Redis', 'MySQL', 'Flyway', 'Testcontainers', 'Ollama', 'pgvector']
+  },
+  {
+    company: { en: 'eslite', zh: '誠品' },
+    role: { en: 'Software Maintenance Lead', zh: '軟體維運主管' },
+    period: { en: 'Apr 2022 – Mar 2024', zh: '2022/04 – 2024/03' },
+    highlights: [
+      { en: 'Defined SLIs and SLOs together with business and engineering teams.', zh: '和業務、工程團隊一起定義 SLI 和 SLO。' },
+      { en: 'Set up monitoring and alerting metrics so problems are found earlier.', zh: '建立監控和告警指標，讓問題更早被發現。' },
+      { en: 'Reviewed and checked the unit, feature and integration tests of every team deliverable before it went to production.', zh: '團隊每項交付上線前，審查並驗證單元、功能和整合測試。' },
+      { en: 'Led requirement interviews across departments and turned operational needs into system designs.', zh: '主持跨部門需求訪談，把現場作業需求轉成系統設計。' }
+    ],
+    tech: ['SLI / SLO', 'Monitoring', 'Testing']
+  },
+  {
+    company: { en: 'eslite', zh: '誠品' },
+    role: { en: 'Senior Software Engineer', zh: '資深軟體工程師' },
+    period: { en: 'Jan 2021 – Apr 2022', zh: '2021/01 – 2022/04' },
+    highlights: [
+      { en: 'Ran production container workloads on Kubernetes and Docker Swarm.', zh: '在正式環境用 Kubernetes 和 Docker Swarm 運行容器服務。' },
+      { en: 'Moved separate microservices onto one Kubernetes setup and standardized deployments with 12-factor app principles.', zh: '把分散的微服務整合到同一套 Kubernetes，並用 12-factor app 原則統一部署方式。' },
+      { en: 'Integrated logistics APIs: Shopee, FamilyMart and Black Cat.', zh: '串接物流 API：蝦皮、全家、黑貓。' }
+    ],
+    tech: ['Kubernetes', 'Docker Swarm', 'Microservices', 'REST APIs']
+  },
+  {
+    company: { en: 'eslite', zh: '誠品' },
+    role: { en: 'Software Engineer', zh: '軟體工程師' },
+    period: { en: 'Apr 2019 – Jan 2021', zh: '2019/04 – 2021/01' },
+    highlights: [
+      { en: 'Rewrote a monolithic VB WinForms application as C# microservices.', zh: '把單體的 VB WinForms 程式重寫成 C# 微服務。' },
+      { en: 'Packaged the new services with Docker and added them to the CI/CD pipeline.', zh: '用 Docker 打包新服務，並接上 CI/CD 流程。' },
+      { en: 'Fixed data mismatches between the WMS and ERP by redesigning the transaction flow for eventual consistency.', zh: '重新設計交易流程，採用最終一致性，解決 WMS 和 ERP 資料不一致的問題。' }
+    ],
+    tech: ['C#', 'Docker', 'CI/CD', 'SQL Server']
+  },
+  {
+    company: 'Kantar',
+    role: { en: 'Software Engineer', zh: '軟體工程師' },
+    period: { en: 'Jun 2018 – Feb 2019', zh: '2018/06 – 2019/02' },
+    highlights: [
+      { en: 'Handled daily system issues and tuned SQL query performance.', zh: '處理每日系統問題，調整 SQL 查詢效能。' },
+      { en: 'Wrote SOPs for fixing database issues so they could be resolved faster.', zh: '撰寫資料庫問題處理 SOP，讓問題能更快排除。' }
+    ],
+    tech: ['SQL']
+  }
+]
+
+export const education = [
+  {
+    school: { en: 'Feng Chia University', zh: '逢甲大學' },
+    degree: { en: 'B.S., Industrial Engineering', zh: '工業工程學系' },
+    period: '2010 – 2015'
+  }
+]
+
 // 格式：{ group, items: [] }
-export const skills = []
+export const skills = [
+  { group: { en: 'Backend', zh: '後端' }, items: ['Java 17', 'Spring Boot 3', 'C#', 'Python', 'FastAPI', 'REST APIs', 'Microservices'] },
+  { group: { en: 'Frontend', zh: '前端' }, items: ['Vue 3', 'Vite', 'TypeScript', 'JavaScript', 'Astro'] },
+  { group: { en: 'Architecture', zh: '架構' }, items: ['Event-driven architecture', 'ActiveMQ (JMS)', 'Redis', 'Flow engine', '12-factor app'] },
+  { group: { en: 'Data', zh: '資料' }, items: ['MySQL', 'SQL Server', 'Flyway', 'pgvector'] },
+  { group: { en: 'Cloud & DevOps', zh: '雲端與 DevOps' }, items: ['Docker', 'Kubernetes', 'GCP', 'Cloud Run', 'GitHub Actions', 'GitLab CI/CD', 'Testcontainers', 'SLI / SLO'] },
+  { group: { en: 'AI', zh: 'AI' }, items: ['RAG', 'Vertex AI (Gemini)', 'Ollama', 'Spring AI'] },
+  { group: { en: 'Domain', zh: '領域' }, items: ['WMS / WCS', 'PLC', 'AMR / AGV', 'Robotic arms'] }
+]
 
 // 每個專案會有一頁案例說明 (/projects/<id>) 和簡報 (/present/<id>)。
 // 欄位格式：{ id, title, summary, role, period, status, tech: [], links: { demo, repo }, image,
