@@ -4,7 +4,7 @@ Single source for the learning notes shown on the site — and the public demo c
 
 | File | What it holds |
 |---|---|
-| `journey.json` | The 84-day plan (D10–D93): goal, weeks, both tracks per day (`en` / `zh`), linked LeetCode numbers, progress (`doneUntil`, `current`) |
+| `journey.json` | The day-by-day plan (D10–D106 as of the Dec 8 replan; the site counts days from this file): goal, weeks, both tracks per day (`en` / `zh`), linked LeetCode numbers, progress (`doneUntil`, `current`) |
 | `leetcode/<num>.json` | Problem restated in English (Markdown) + link to the original, lead and notes (`en` / `zh`, Markdown), flashcards (`cloze` code uses `[[cN::answer::hint]]`) |
 | `pitfalls.json` | Mistakes and environment issues: symptom / cause / fix (`en` / `zh`, Markdown) |
 
