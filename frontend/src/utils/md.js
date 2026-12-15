@@ -31,7 +31,9 @@ export function md(text) {
       i++
       while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++])
       i++
-      out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`)
+      const body = buf.join('\n')
+      // box-drawing diagrams need tight lines so the vertical borders connect
+      out.push(`<pre${/[┌┐└┘│├┤┬┴]/.test(body) ? ' class="boxes"' : ''}><code>${esc(body)}</code></pre>`)
     } else if (/^\s*-\s+/.test(line)) {
       const items = []
       while (i < lines.length && /^\s*-\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*-\s+/, ''))

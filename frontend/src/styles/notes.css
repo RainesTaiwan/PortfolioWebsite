@@ -38,6 +38,8 @@
 .mdx pre { background: var(--n-soft); border-radius: 10px; padding: 10px 14px; overflow-x: auto; font: 13.5px/1.6 var(--font-mono); margin: 8px 0 12px; }
 .mdx code { font-family: var(--font-mono); font-size: 0.9em; background: var(--n-soft); padding: 1px 5px; border-radius: 5px; }
 .mdx pre code { background: none; padding: 0; }
+.mdx pre.boxes { line-height: 1; }
+.mdx pre.boxes code { display: block; line-height: inherit; }
 .mono { font-family: var(--font-mono); }
 .nbtn { font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .nbtn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
