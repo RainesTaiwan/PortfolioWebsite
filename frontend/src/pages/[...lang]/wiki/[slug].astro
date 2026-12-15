@@ -27,7 +27,7 @@ const ui = {
     <h1>{term.term}</h1>
     <p class="def" set:html={body} />
     {lang === 'zh' ? <p class="alt" lang="en">{term.en}</p> : <p class="alt" lang="zh-Hant">{term.zh}</p>}
-    {term.diagram && (<section><h2>{ui.pic}</h2><pre class="dg" lang="en">{term.diagram}</pre></section>)}
+    {term.diagram && (<section><h2>{ui.pic}</h2><pre class:list={["dg", { boxes: /[┌│└]/.test(term.diagram) }]} lang="en">{term.diagram}</pre></section>)}
     {term.name && (<section class="name"><h2>{ui.name}</h2><p>{lang === 'zh' ? term.name.zh : term.name.en}</p></section>)}
     <p class="hint">{ui.aka}: {term.aliases.map((a) => <code>{a}</code>)}</p>
     {rel.length > 0 && (<section><h2>{ui.rel}</h2><div class="chips">{rel.map((r) => <a class="chip" href={href(`/wiki/${r.slug}`, lang)}>{r.term}</a>)}</div></section>)}
@@ -44,6 +44,7 @@ const ui = {
 .alt { color: var(--muted); margin-top: 8px; }
 .hint code { margin: 0 4px; }
 @media (max-width: 640px) { .dg { font-size: 11px !important; padding: 12px !important; } }
+.dg.boxes { line-height: 1; }
 .dg { font: 13px/1.55 var(--font-mono); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
 .wiki .name { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 8px; }
 .wiki .name h2 { margin-bottom: 4px; }

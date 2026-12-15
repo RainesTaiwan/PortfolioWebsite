@@ -20,7 +20,7 @@ export function problemCards(num, title, fc) {
     })
     return `<pre class="fcode">${out}${esc(fc.cloze.slice(last))}</pre>`
   }
-  const concept = `<div class="concept"><b>Data structure:</b> ${esc(fc.ds)}<br><b>Core idea:</b> ${esc(fc.idea)}<pre class="diagram">${esc(fc.diagram)}</pre></div>`
+  const concept = `<div class="concept"><b>Data structure:</b> ${esc(fc.ds)}<br><b>Core idea:</b> ${esc(fc.idea)}<pre class="diagram${/[┌│└]/.test(fc.diagram) ? ' boxes' : ''}">${esc(fc.diagram)}</pre></div>`
   const head = `<div class="q">LeetCode ${esc(num)}. ${esc(title)}</div>`
   return [
     { id: `lc-${num}-concept`, kind: 'Concept', front: head + '<p><b>Which data structure does this problem use, and why does the approach work?</b></p>', back: concept },

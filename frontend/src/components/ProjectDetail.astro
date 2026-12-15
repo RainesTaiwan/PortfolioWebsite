@@ -47,7 +47,7 @@ const SL = lang === 'zh'
         <section class="block star"><h2><span class="sl">S</span>{SL.situation}</h2><p set:html={link(tt(star.situation))} /></section>
         <section class="block star"><h2><span class="sl">T</span>{SL.task}</h2><p set:html={link(tt(star.task))} /></section>
         <section class="block star"><h2><span class="sl">A</span>{SL.action}</h2>
-          {extra?.architecture && <pre class="arch" lang="en">{extra.architecture}</pre>}
+          {extra?.architecture && <pre class:list={["arch", { boxes: /[┌│└]/.test(extra.architecture) }]} lang="en">{extra.architecture}</pre>}
           <ul class="actions">{star.action.map((a) => <li set:html={link(inline(tt(a)))} />)}</ul>
         </section>
         <section class="block star"><h2><span class="sl">R</span>{SL.result}</h2><ul class="results">{star.result.map((r) => <li set:html={link(tt(r))} />)}</ul></section>
@@ -57,7 +57,7 @@ const SL = lang === 'zh'
       <Fragment>
         <section class="block"><h2>{u('problem')}</h2><p>{tt(project.problem)}</p></section>
         <section class="block"><h2>{u('approach')}</h2><p set:html={link(tt(project.approach))} /></section>
-        {extra?.architecture && <section class="block"><h2>{lang === 'zh' ? '架構圖' : 'Architecture'}</h2><pre class="arch" lang="en">{extra.architecture}</pre></section>}
+        {extra?.architecture && <section class="block"><h2>{lang === 'zh' ? '架構圖' : 'Architecture'}</h2><pre class:list={["arch", { boxes: /[┌│└]/.test(extra.architecture) }]} lang="en">{extra.architecture}</pre></section>}
         <section class="block"><h2>{u('challenges')}</h2><ul>{project.challenges.map((c) => <li>{tt(c)}</li>)}</ul></section>
         <section class="block"><h2>{u('results')}</h2><ul class="results">{project.results.map((r) => <li>{tt(r)}</li>)}</ul></section>
       </Fragment>
@@ -82,6 +82,7 @@ const SL = lang === 'zh'
   </div>
 </article>
 <style>
+.arch.boxes { line-height: 1; }
 .arch { font: 12.5px/1.55 var(--font-mono); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
 .interview details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-top: 8px; }
 .interview details[open] { border-color: var(--accent); }

@@ -92,6 +92,7 @@
 .fcard .concept { background: var(--n-nxtbg); border-left: 4px solid var(--n-nxt); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
 .fcard .diagram, .fcard .fcode { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; font: 13px/1.55 var(--font-mono); overflow-x: auto; white-space: pre; }
 .fcard .diagram { border: 1px dashed var(--n-nxt); }
+.fcard .diagram.boxes { line-height: 1; }
 .fcard .fcode { background: var(--surface); border: 1px solid var(--border); }
 .fcard .blank { background: var(--accent-soft); color: var(--accent); font-weight: 700; border-radius: 4px; padding: 0 3px; }
 .fcard .ans { background: var(--n-donebg); color: var(--text); font-weight: 700; border-radius: 4px; padding: 0 3px; outline: 2px solid var(--n-done); }
