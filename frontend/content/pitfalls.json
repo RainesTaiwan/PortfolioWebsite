@@ -885,6 +885,39 @@
     "en": "The model was picked on D28 from memory, without checking its lifecycle. Model IDs expire like API versions. Check the retirement date before choosing one, and when an error suggests a cause, change one thing at a time so the next result can rule it in or out.",
     "zh": "D28 選模型時是憑記憶選的，沒有查它的生命週期。模型 ID 跟 API 版本一樣會過期。選之前先查退役日期；錯誤訊息提示了某個原因時，一次只改一個地方，下一次的結果才能確認或排除它。"
    }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "Local Python on Windows ARM64",
+    "days": [
+     "D32"
+    ]
+   },
+   "title": {
+    "en": "py picked the wrong Python",
+    "zh": "py 選錯了 Python"
+   },
+   "situation": {
+    "en": "Setting up the pkm-ai API on my laptop, `pip install` failed building `grpcio` (it needs Visual C++), and then pytest failed with `cannot import name 'ArgsKwargs' from 'pydantic_core'`.",
+    "zh": "在筆電上架 pkm-ai API 時，`pip install` 編譯 `grpcio` 失敗（需要 Visual C++），接著 pytest 也失敗：`cannot import name 'ArgsKwargs' from 'pydantic_core'`。"
+   },
+   "task": {
+    "en": "Run the tests and the real /ask API locally.",
+    "zh": "在本機跑測試和真的 /ask API。"
+   },
+   "action": {
+    "en": "I compared the paths in two tracebacks: the day before, Python ran from `pythoncore-3.13-64` (x64); now it ran from `pythoncore-3.13-arm64`. The laptop has both, and `py -m venv .venv` had picked the ARM64 one and re-pointed an existing x64 venv, so the x64 packages inside could no longer load. ARM64 also had no ready-made grpcio package, so pip tried to compile it. I deleted the venv, recreated it with the x64 interpreter by full path, and checked `platform.machine()` printed `AMD64` before installing anything.",
+    "zh": "我比對了兩份錯誤訊息裡的路徑：前一天 Python 是從 `pythoncore-3.13-64`（x64）執行，這次是 `pythoncore-3.13-arm64`。筆電上兩種都有，`py -m venv .venv` 選了 ARM64 版，把原本 x64 的 venv 改指過去，裡面的 x64 套件就載入不了。ARM64 也沒有現成編好的 grpcio，所以 pip 只好自己編譯。我刪掉 venv，用完整路徑指定 x64 的 Python 重建，安裝前先確認 `platform.machine()` 印出 `AMD64`。"
+   },
+   "result": {
+    "en": "All packages installed, 9 tests passed, and /ask answered three real questions plus a 422 for an empty one.",
+    "zh": "套件全部裝好，9 個測試通過，/ask 回答了三個真實問題，空字串也正確回 422。"
+   },
+   "reflection": {
+    "en": "Two error messages that look unrelated can share one cause; comparing the paths in the tracebacks found it. Next time I'd create a venv with an explicit interpreter path and check the architecture first, instead of trusting whatever `py` picks.",
+    "zh": "兩個看起來無關的錯誤，可能是同一個原因；這次是比對錯誤訊息裡的路徑才找到。下次建 venv 會直接指定 Python 的完整路徑，先確認架構，而不是相信 `py` 自己選的版本。"
+   }
   }
  ]
 }
