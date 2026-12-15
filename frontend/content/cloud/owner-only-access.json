@@ -1,0 +1,60 @@
+{
+ "slug": "owner-only-access",
+ "day": 34,
+ "title": {
+  "en": "Owner-only /ask: Google sign-in, ID token check, allowlist",
+  "zh": "只給本人用的 /ask：Google 登入、驗 ID token、白名單"
+ },
+ "tags": [
+  "Auth",
+  "FastAPI",
+  "Security"
+ ],
+ "lead": {
+  "en": "A members-only club with one member. No card: 401. Fake or wrong-club card: 401. Real card, not on the list: 403. All before any paid call.",
+  "zh": "只有一個會員的俱樂部。沒證件：401。假的或別家的證件：401。證件是真的但不在名單上：403。全部在付費呼叫之前擋掉。"
+ },
+ "notes": {
+  "en": "Today `/ask` becomes owner-only: sign in with Google in the browser, send the ID token, and the backend checks it before anything paid runs. Code is in the [pkm-ai repo](https://github.com/RainesTaiwan/pkm-ai) (`app/auth.py`); today it runs locally.\n\n## The scene: a members-only club\n\nThe API is a small club with one member: me. Google is the office that issues ID cards. The backend is the doorman.\n\n**Level 1: no card, no entry (401).** Someone walks up without a card. The doorman doesn't even ask their name. `/ask` without an `Authorization: Bearer` header gets 401.\n\n**Level 2: is the card real? (401).** A card is shown. The doorman checks four things, and `verify_oauth2_token` does all four:\n\n```\nsignature   Google really issued it (checked against Google's public keys)\naud         it was issued for THIS club (audience = my OAuth client ID)\nexp         it hasn't expired\niss         the issuer is accounts.google.com\n```\n\nA card from another club (a token for someone else's app) fails `aud`. A photocopy fails the signature.\n\n**Level 3: are you on the list? (403).** The card is real, but the doorman checks the guest list. Real person, not a member: 403. The list holds Google account IDs (`sub`), not emails: Google's docs say `sub` is the only stable identifier, because an account's email can change over time.\n\n**One line each**\n\n```\n┌──────┐\n│ 401  │  I don't know who you are\n├──────┤\n│ 403  │  I know who you are, and the answer is no\n└──────┘\n```\n\n```\n┌─────────┐  1. Sign in with Google  ┌──────────────┐\n│ browser │─────────────────────────▶│ Google       │\n│         │◀─────────────────────────│ accounts     │\n└────┬────┘  2. ID token (JWT)        └──────────────┘\n     │ 3. POST /ask  Authorization: Bearer <ID token>\n     ▼\n┌─────────────────────────────────────────────┐\n│ /ask, before anything paid runs             │\n│  a. header present?            no  ─▶ 401   │\n│  b. token real? signature, aud,             │\n│     exp, iss                   no  ─▶ 401   │\n│  c. sub on the allowlist?      no  ─▶ 403   │\n└──────────────────────┬──────────────────────┘\n                       ▼ yes\n         hybrid search ─▶ rerank ─▶ Gemini\n```\n\n1. **Every check runs before anything paid.** The auth dependency runs before the handler, so a stranger can't spend a cent of embedding, rerank or Gemini.\n2. **Fail closed.** If `OAUTH_CLIENT_ID` or `ALLOWED_SUBS` is missing, `/ask` answers 503 instead of letting people in. This matters: `verify_oauth2_token` skips the audience check when the client ID passed in is empty, so a missing setting would quietly accept tokens made for any app.\n3. **Allowlist by `sub`, not email.** I had planned an email allowlist on D28. Google's verification guide says to use only `sub` as the user's ID, so I switched. The test page shows my `sub` after I sign in, and I paste it into `ALLOWED_SUBS`.\n4. **CORS lists who may call from a browser.** The site and the API are on different origins, so the browser asks first. `ALLOWED_ORIGINS` names the allowed origins; today it's `http://localhost:5500` for the test page, on D35 it becomes the portfolio site. CORS is not security for the API itself: `curl` ignores it. The token check is what protects `/ask`.\n5. **The verifier is passed in, like D32's cloud calls.** Tests swap Google for a fake that accepts one token. Six new tests: no token 401, forged token 401, real token wrong account 403, owner 200, not configured 503, `/health` still public. Each also checks the paid pipeline was never reached.\n6. **Nothing secret in the repo.** The OAuth client ID isn't a secret (every page using Sign in with Google shows it), but this repo follows one rule for all identifiers: they come from the environment. The test page asks for the client ID in a text box.\n7. **Why this option.**\n\n```\noption                          where the check runs       why I did / didn't pick it\nSign in with Google + my code   in /ask                    one owner, the check is tested in my own tests\nFirebase Auth / Identity Plat.  in /ask (their SDK)        more providers and user management than I need\nIAP                             in front of the service    site on another domain calls with fetch; harder to wire\n```\n\n8. **What D35 changes.** Browsers can't send Cloud Run IAM tokens, so the service will switch to `--allow-unauthenticated` and rely on this check (plus `--max-instances 1`). The CI smoke test will then need an allowed token too, or a new way to check the chain. Until then, the deployed service has no `OAUTH_CLIENT_ID` and would answer 503.\n\nSources: [Verify the Google ID token on your server side](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token), [Get your Google API client ID](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid), [Display the Sign in with Google button](https://developers.google.com/identity/gsi/web/guides/display-button), [FastAPI CORS](https://fastapi.tiangolo.com/tutorial/cors/).",
+  "zh": "今天把 `/ask` 改成只有我能用：在瀏覽器用 Google 登入，把 ID token 送過去，後端在任何付費呼叫之前先檢查它。程式在 [pkm-ai repo](https://github.com/RainesTaiwan/pkm-ai)（`app/auth.py`），今天在本機跑。\n\n## 場景：只有一個會員的俱樂部\n\nAPI 是一間小俱樂部，會員只有我一個。Google 是發身分證的機關，後端是門口的保全。\n\n**第一關：沒證件不能進（401）。** 有人沒帶證件就走過來，保全連名字都不問。`/ask` 沒有 `Authorization: Bearer` 標頭，就回 401。\n\n**第二關：證件是真的嗎？（401）。** 對方拿出證件，保全檢查四件事，`verify_oauth2_token` 一次做完：\n\n```\nsignature   真的是 Google 發的（用 Google 公開的金鑰驗）\naud         是發給「這間」俱樂部的（audience = 我的 OAuth client ID）\nexp         還沒過期\niss         發證單位是 accounts.google.com\n```\n\n別家俱樂部的證件（發給別人 app 的 token）過不了 `aud`；影印的過不了簽章。\n\n**第三關：你在名單上嗎？（403）。** 證件是真的，保全再看會員名單。真有這個人，但不是會員：403。名單存的是 Google 帳號 ID（`sub`），不是 email：Google 文件說 `sub` 才是穩定的識別碼，因為帳號的 email 可能會改變。\n\n**一句話記住**\n\n```\n┌──────┐\n│ 401  │  我不知道你是誰\n├──────┤\n│ 403  │  我知道你是誰，但答案是不行\n└──────┘\n```\n\n```\n┌─────────┐  1. Sign in with Google  ┌──────────────┐\n│ browser │─────────────────────────▶│ Google       │\n│         │◀─────────────────────────│ accounts     │\n└────┬────┘  2. ID token (JWT)        └──────────────┘\n     │ 3. POST /ask  Authorization: Bearer <ID token>\n     ▼\n┌─────────────────────────────────────────────┐\n│ /ask, before anything paid runs             │\n│  a. header present?            no  ─▶ 401   │\n│  b. token real? signature, aud,             │\n│     exp, iss                   no  ─▶ 401   │\n│  c. sub on the allowlist?      no  ─▶ 403   │\n└──────────────────────┬──────────────────────┘\n                       ▼ yes\n         hybrid search ─▶ rerank ─▶ Gemini\n```\n\n1. **所有檢查都在付費呼叫之前。** 驗證是在 handler 之前執行的 dependency，陌生人連一分錢的 embedding、rerank、Gemini 都花不到。\n2. **設定不完整就關門（fail closed）。** `OAUTH_CLIENT_ID` 或 `ALLOWED_SUBS` 沒設定時，`/ask` 回 503，而不是放人進來。這很重要：傳給 `verify_oauth2_token` 的 client ID 是空的時候，它會跳過 audience 檢查，少一個設定就會悄悄接受發給任何 app 的 token。\n3. **名單用 `sub`，不用 email。** D28 原本規劃用 email 白名單。Google 的驗證指南說只能用 `sub` 當使用者 ID，所以改了。測試頁登入後會顯示我的 `sub`，我把它貼進 `ALLOWED_SUBS`。\n4. **CORS 決定誰可以從瀏覽器呼叫。** 網站和 API 不同來源，瀏覽器會先詢問。`ALLOWED_ORIGINS` 列出允許的來源：今天是測試頁的 `http://localhost:5500`，D35 改成作品集網站。CORS 不是 API 本身的安全機制：`curl` 根本不管它。真正保護 `/ask` 的是 token 檢查。\n5. **驗證器也是傳進去的，跟 D32 的雲端呼叫一樣。** 測試把 Google 換成只接受一個 token 的假驗證器。新增 6 個測試：沒 token 401、偽造 token 401、真 token 但不是我 403、我本人 200、沒設定 503、`/health` 維持公開。每個都同時檢查付費流程有沒有被碰到。\n6. **repo 裡沒有任何機密。** OAuth client ID 不是機密（每個用 Google 登入的網頁都看得到），但這個 repo 對所有識別資訊用同一條規則：從環境變數來。測試頁讓你在輸入框裡填 client ID。\n7. **為什麼選這個方案。**\n\n```\noption                          where the check runs       why I did / didn't pick it\nSign in with Google + my code   in /ask                    只有一個使用者，檢查在自己的測試裡驗證得到\nFirebase Auth / Identity Plat.  in /ask (their SDK)        多種登入方式和使用者管理，超過我需要的\nIAP                             in front of the service    網站在另一個網域用 fetch 呼叫，比較難接\n```\n\n8. **D35 會改什麼。** 瀏覽器沒辦法送 Cloud Run 的 IAM token，所以服務要改成 `--allow-unauthenticated`，靠這個檢查（加上 `--max-instances 1`）保護。CI 的 smoke test 也要改：拿一個允許的 token，或換一種方式檢查整條流程。在那之前，部署的服務沒有 `OAUTH_CLIENT_ID`，會回 503。\n\n來源：[Verify the Google ID token on your server side](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)、[Get your Google API client ID](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid)、[Display the Sign in with Google button](https://developers.google.com/identity/gsi/web/guides/display-button)、[FastAPI CORS](https://fastapi.tiangolo.com/tutorial/cors/)。"
+ },
+ "cards": [
+  {
+   "q": "Which four things does verify_oauth2_token check?",
+   "a": "Signature (Google's keys), aud (= my OAuth client ID), exp, iss (accounts.google.com)."
+  },
+  {
+   "q": "401 vs 403 in /ask?",
+   "a": "401: no token or the token isn't valid (I don't know who you are). 403: valid token, account not on the allowlist (I know who you are, the answer is no)."
+  },
+  {
+   "q": "Why allowlist by sub instead of email?",
+   "a": "Google's verification guide: use only sub as the user ID; an account's email can change over time."
+  },
+  {
+   "q": "Why does /ask return 503 when OAUTH_CLIENT_ID is missing?",
+   "a": "Fail closed. verify_oauth2_token skips the audience check when the client ID is empty, so a missing setting would accept tokens made for any app."
+  },
+  {
+   "q": "Does CORS protect /ask?",
+   "a": "No. It only tells browsers which origins may call. curl ignores it. The ID token check is what protects /ask."
+  }
+ ],
+ "terms": [
+  {
+   "term": "ID token",
+   "en": "A signed JWT from Google that says who signed in (sub, email) and which app it was issued for (aud).",
+   "zh": "Google 簽發的 JWT，說明誰登入了（sub、email），以及是發給哪個 app 的（aud）。"
+  },
+  {
+   "term": "Fail closed",
+   "en": "When a setting is missing or a check can't run, deny access instead of allowing it.",
+   "zh": "設定缺少或檢查無法執行時，預設拒絕，而不是放行。"
+  },
+  {
+   "term": "CORS",
+   "en": "Browser rule: a page can read a response from another origin only if that server lists the page's origin. Not protection for the API itself.",
+   "zh": "瀏覽器的規則：網頁只能讀取其他來源的回應，前提是那台伺服器有列出這個網頁的來源。不是 API 本身的保護。"
+  }
+ ]
+}

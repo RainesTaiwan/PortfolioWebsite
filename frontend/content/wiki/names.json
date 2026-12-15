@@ -774,5 +774,17 @@
  "Smoke test": {
   "en": "From hardware: switch a new board on and see if smoke comes out. No smoke, move on to real tests.",
   "zh": "來自硬體：新電路板一通電，先看會不會冒煙。沒冒煙才做正式測試。"
+ },
+ "ID token": {
+  "en": "ID = identity: a token that proves who you are, not what you may do (that's an access token).",
+  "zh": "ID 是 identity（身分）：證明「你是誰」的 token，不是「你能做什麼」（那是 access token）。"
+ },
+ "Fail closed": {
+  "en": "From doors and valves: when power fails, a fail-closed door stays locked.",
+  "zh": "來自門和閥門：停電時，fail-closed 的門保持上鎖。"
+ },
+ "CORS": {
+  "en": "Cross-Origin Resource Sharing.",
+  "zh": "Cross-Origin Resource Sharing（跨來源資源共用）。"
  }
 }

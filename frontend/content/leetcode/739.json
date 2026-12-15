@@ -1,0 +1,38 @@
+{
+ "num": "739",
+ "slug": "daily-temperatures",
+ "title": "Daily Temperatures",
+ "difficulty": "Medium",
+ "group": "stack-queue",
+ "tags": [
+  "Array",
+  "Stack",
+  "Monotonic Stack"
+ ],
+ "lead": {
+  "en": "Cold days wait on a board for a warmer day. When a warm day arrives, it answers every colder day still waiting on top of the board, then waits itself. The board always reads warmest at the bottom, coldest on top: a monotonic stack.",
+  "zh": "冷的日子在一塊「等待板」上排隊，等一個更暖的日子。暖的日子一來，就把板子上面所有比它冷的日子一口氣回答掉，然後自己也上去排隊。板子由下往上永遠是越來越冷：這就是單調堆疊。"
+ },
+ "problem": "You get a list `temperatures`, one per day. For each day, return **how many days you have to wait** for a warmer temperature. If no warmer day comes later, the answer is `0`.\n\n```\nday            0   1   2   3   4   5   6   7\ntemperatures  73  74  75  71  69  72  76  73\nanswer         1   1   4   2   1   1   0   0\n                       ↑\n          day 2 (75) waits until day 6 (76): 6 - 2 = 4\n```\n\n**Examples**\n\n```\nInput: [73,74,75,71,69,72,76,73]   Output: [1,1,4,2,1,1,0,0]\nInput: [30,40,50,60]               Output: [1,1,1,0]\nInput: [30,60,90]                  Output: [1,1,0]\n```\n\nThere can be up to 100,000 days, so checking every later day for every day (two loops) is too slow.\n\nOriginal problem: [LeetCode 739](https://leetcode.com/problems/daily-temperatures/)",
+ "notes": {
+  "en": "**The scene: a waiting board for cold days**\n\nEach day walks in and looks at the board:\n\n- **Anyone on top colder than me?** Take them off and tell them: \"your warmer day is me, you waited `today - your day` days\". Repeat until the top is not colder.\n- **Then I go on the board** and wait for my own warmer day.\n- **Whoever is still on the board at the end** never got a warmer day: answer `0`.\n\n```\nday 2: 75      day 3: 71      day 4: 69      day 5: 72      day 6: 76\n\n                              ┌───────────┐\n                              │ day4 69   │\n               ┌───────────┐  ├───────────┤  ┌───────────┐\n               │ day3 71   │  │ day3 71   │  │ day5 72   │\n┌───────────┐  ├───────────┤  ├───────────┤  ├───────────┤  ┌───────────┐\n│ day2 75   │  │ day2 75   │  │ day2 75   │  │ day2 75   │  │ day6 76   │\n└───────────┘  └───────────┘  └───────────┘  └───────────┘  └───────────┘\nanswers 1      just waits     just waits     answers 4,3    answers 5,2\nd1=1                                         d4=1 d3=2      d5=1 d2=4\n```\n\nDay 4 (69) and day 3 (71) just wait: nothing on top is colder. Day 5 (72) answers day 4, then day 3, and stops at day 2 (75), which is warmer. Day 6 (76) answers everyone left.\n\n1. **`answer = [0] * n`:** days never answered keep 0.\n2. **`stack = []`:** holds day **indices**, not temperatures, because the answer is a distance in days.\n3. **`while stack and temperatures[stack[-1]] < t`:** `while`, not `if`: one warm day can answer many waiting days.\n4. **`j = stack.pop(); answer[j] = i - j`:** the waiting day `j` gets its answer.\n5. **`stack.append(i)`:** today waits too.\n6. **Why the board stays colder toward the top:** anything colder than today was just removed, so today sits on something at least as warm. That order is the \"monotonic\" part.\n7. **Why O(n):** every day goes on the board once and comes off at most once, so the inner `while` adds up to n pops in total, not n per day.\n\n**Complexity:** O(n) time, O(n) space.\n\n**Concepts:** monotonic stack, store indices, \"next greater element\".",
+  "zh": "**場景：冷日子的等待板**\n\n每一天走進來，先看板子：\n\n- **最上面有比我冷的嗎？** 有就把它拿下來，告訴它：「你等的暖天就是我，你等了 `今天 - 你那天` 天」。一直做到最上面不比我冷為止。\n- **然後我自己上板子**，等我的暖天。\n- **最後還留在板子上的**，代表之後都沒有更暖的天：答案是 `0`。\n\n```\nday 2: 75      day 3: 71      day 4: 69      day 5: 72      day 6: 76\n\n                              ┌───────────┐\n                              │ day4 69   │\n               ┌───────────┐  ├───────────┤  ┌───────────┐\n               │ day3 71   │  │ day3 71   │  │ day5 72   │\n┌───────────┐  ├───────────┤  ├───────────┤  ├───────────┤  ┌───────────┐\n│ day2 75   │  │ day2 75   │  │ day2 75   │  │ day2 75   │  │ day6 76   │\n└───────────┘  └───────────┘  └───────────┘  └───────────┘  └───────────┘\nanswers 1      just waits     just waits     answers 4,3    answers 5,2\nd1=1                                         d4=1 d3=2      d5=1 d2=4\n```\n\n第 4 天（69）和第 3 天（71）只能等：上面沒有比它們冷的。第 5 天（72）先回答第 4 天、再回答第 3 天，碰到第 2 天（75）比它暖就停。第 6 天（76）把剩下的全部回答掉。\n\n1. **`answer = [0] * n`**：一直沒被回答的天，維持 0。\n2. **`stack = []`**：放的是**索引**，不是溫度，因為答案是「差幾天」。\n3. **`while stack and temperatures[stack[-1]] < t`**：用 `while` 不是 `if`：一個暖天可以一次回答很多個在等的天。\n4. **`j = stack.pop(); answer[j] = i - j`**：在等的第 `j` 天拿到答案。\n5. **`stack.append(i)`**：今天也上去等。\n6. **為什麼板子越上面越冷**：比今天冷的都剛被拿走了，所以今天一定疊在不比它冷的上面。這個順序就是「單調」。\n7. **為什麼是 O(n)**：每一天只上板子一次、最多下來一次，所以內層 `while` 全部加起來最多 n 次，不是每天 n 次。\n\n**複雜度**：時間 O(n)，空間 O(n)。\n\n**觀念**：單調堆疊、存索引、「下一個更大的元素」。"
+ },
+ "file": "daily_temperatures.py",
+ "cx": "O(n) time · O(n) space",
+ "presets": [
+  "73,74,75,71,69,72,76,73",
+  "30,40,50,60",
+  "90,60,30"
+ ],
+ "inputLabel": {
+  "en": "temperatures",
+  "zh": "temperatures"
+ },
+ "flashcards": {
+  "ds": "Monotonic stack (indices, colder toward the top)",
+  "idea": "For each day: while the top of the stack is colder, pop it and answer i - j; then push today. Leftovers answer 0.",
+  "diagram": " [LeetCode 739]                         [Real world: a waiting board]\n  temps 73 74 75 71 69 72 76 73        Cold days queue on a board.\n  day 5 (72) arrives:                   A warm day arrives, takes every\n    pop day 4 (69): 5-4 = 1             colder day off the top, tells each\n    pop day 3 (71): 5-3 = 2             how long it waited, then queues.\n    stop at day 2 (75): warmer",
+  "cloze": "def dailyTemperatures(temperatures):\n    answer = [0] * len(temperatures)\n    stack = []\n    for i, t in enumerate(temperatures):\n        [[c1::while::not if: one warm day answers many]] stack and temperatures[stack[-1]] < t:\n            j = stack.pop()\n            answer[j] = [[c2::i - j::days waited]]\n        stack.append([[c3::i::index, not temperature]])\n    return answer"
+ }
+}
