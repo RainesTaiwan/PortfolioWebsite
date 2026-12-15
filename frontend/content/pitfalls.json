@@ -918,6 +918,73 @@
     "en": "Two error messages that look unrelated can share one cause; comparing the paths in the tracebacks found it. Next time I'd create a venv with an explicit interpreter path and check the architecture first, instead of trusting whatever `py` picks.",
     "zh": "兩個看起來無關的錯誤，可能是同一個原因；這次是比對錯誤訊息裡的路徑才找到。下次建 venv 會直接指定 Python 的完整路徑，先確認架構，而不是相信 `py` 自己選的版本。"
    }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "PowerShell and gcloud",
+    "days": [
+     "D33"
+    ]
+   },
+   "title": {
+    "en": "A comma in PowerShell split one argument in two",
+    "zh": "PowerShell 的逗號把一個參數拆成兩個"
+   },
+   "situation": {
+    "en": "Creating a custom IAM role with `--permissions aiplatform.endpoints.predict,discoveryengine.rankingConfigs.rank` failed: \"Permission aiplatform.endpoints.predict discoveryengine.rankingConfigs.rank is not valid\". The next command then failed because the role didn't exist.",
+    "zh": "建立自訂 IAM 角色時用了 `--permissions aiplatform.endpoints.predict,discoveryengine.rankingConfigs.rank`，結果失敗：「Permission aiplatform.endpoints.predict discoveryengine.rankingConfigs.rank is not valid」。下一個指令也跟著失敗，因為角色根本沒建立。"
+   },
+   "task": {
+    "en": "Give the runtime service account exactly two permissions.",
+    "zh": "只給執行用的服務帳號兩個權限。"
+   },
+   "action": {
+    "en": "The error showed the two names joined by a space, while I had typed a comma. In PowerShell an unquoted `a,b` is an array, and when it's passed to a native program like gcloud the items are joined with spaces. I quoted the list and reran the failed command first, then the one that depended on it.",
+    "zh": "錯誤訊息裡兩個權限名稱中間是空格，但我打的是逗號。在 PowerShell 裡，沒加引號的 `a,b` 是陣列，傳給 gcloud 這種外部程式時會用空格連起來。我把清單加上引號，先重跑失敗的指令，再跑依賴它的那一行。"
+   },
+   "result": {
+    "en": "The role was created with exactly two permissions and bound to the service account; the deploy and smoke test passed on the first run.",
+    "zh": "角色建立成功，剛好兩個權限，也綁到服務帳號上；部署和 smoke test 第一次就通過。"
+   },
+   "reflection": {
+    "en": "Commands copied from Linux docs can change meaning in PowerShell. I now quote any comma-separated value, and when one command fails I check whether the next one depended on it before reading its error.",
+    "zh": "從 Linux 文件抄來的指令，在 PowerShell 裡意思可能會變。現在只要是用逗號分隔的值都會加引號；一個指令失敗時，先看下一個指令是不是依賴它，再去讀下一個的錯誤。"
+   }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "Public repo hygiene",
+    "days": [
+     "D32",
+     "D33"
+    ]
+   },
+   "title": {
+    "en": "A project ID slipped into a public repo as a default value",
+    "zh": "專案 ID 被當成預設值寫進公開 repo"
+   },
+   "situation": {
+    "en": "The pkm-ai repo is public, and the rule is that GCP identifiers live in GitHub Actions secrets. The D32 code had `os.environ.get(\"GCP_PROJECT\", \"<the real project ID>\")`.",
+    "zh": "pkm-ai 是公開 repo，規則是 GCP 識別資訊放在 GitHub Actions secrets。D32 的程式卻寫了 `os.environ.get(\"GCP_PROJECT\", \"<真的專案 ID>\")`。"
+   },
+   "task": {
+    "en": "Keep identifiers out of the public code without breaking local runs or CI.",
+    "zh": "讓識別資訊不出現在公開程式碼裡，同時不影響本機執行和 CI。"
+   },
+   "action": {
+    "en": "Found it while preparing the D33 deploy by searching the repo for the ID. The default made local runs convenient, which is why it got in. I removed it: the code now reads only `GCP_PROJECT` and fails with a clear message if it's missing, CI passes it from the existing secret with `--set-env-vars`, and the README tells local users to set it. I didn't rewrite git history: a project ID isn't a credential, and older commits already contained it.",
+    "zh": "準備 D33 部署時在 repo 裡搜尋這個 ID 才發現。會寫進去是因為預設值讓本機執行比較方便。修法是拿掉預設值：程式只讀 `GCP_PROJECT`，沒設定就給出清楚的錯誤訊息；CI 用 `--set-env-vars` 從現有的 secret 傳入；README 告訴本機使用者要先設定。沒有改寫 git 歷史：專案 ID 不是憑證，而且更早的 commit 裡本來就有。"
+   },
+   "result": {
+    "en": "No identifier in the current code; tests pass, and the deployed service reads the ID from the environment.",
+    "zh": "現在的程式碼裡沒有任何識別資訊；測試通過，部署的服務從環境變數讀取 ID。"
+   },
+   "reflection": {
+    "en": "Convenient defaults are where identifiers leak. Searching the repo for the project ID before each push would have caught it on D32; that's a check worth automating in CI.",
+    "zh": "方便的預設值最容易洩漏識別資訊。如果每次 push 前搜尋一次專案 ID，D32 就會抓到；這值得做成 CI 的自動檢查。"
+   }
   }
  ]
 }
