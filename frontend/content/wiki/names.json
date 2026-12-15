@@ -758,5 +758,13 @@
  "Lazy loading": {
   "en": "Lazy: don't do the work until someone actually asks for it.",
   "zh": "lazy（懶）：沒人要之前先不做。"
+ },
+ "TF-IDF": {
+  "en": "Term Frequency × Inverse Document Frequency.",
+  "zh": "Term Frequency（詞頻）× Inverse Document Frequency（逆文件頻率）。"
+ },
+ "BM25F": {
+  "en": "BM25 + F for Fields.",
+  "zh": "BM25 加上 F，代表 Fields（欄位）。"
  }
 }

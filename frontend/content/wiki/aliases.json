@@ -419,5 +419,13 @@
   "lazy loading",
   "lazy load",
   "延遲載入"
+ ],
+ "TF-IDF": [
+  "TF-IDF",
+  "tf-idf",
+  "tfidf"
+ ],
+ "BM25F": [
+  "BM25F"
  ]
 }
