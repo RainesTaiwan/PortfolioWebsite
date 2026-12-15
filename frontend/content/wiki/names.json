@@ -252,8 +252,8 @@
   "zh": "給 service（程式）用的帳號，不是給人用的。"
  },
  "Least privilege": {
-  "en": "Privilege = a right/permission; least = the minimum.",
-  "zh": "privilege = 權限；least = 最少。"
+  "en": "Least = the smallest set; privilege = a permission.",
+  "zh": "least（最少的）+ privilege（權限）。"
  },
  "HTTP 403": {
   "en": "4xx = client-side problem; 403 = Forbidden.",
@@ -766,5 +766,13 @@
  "BM25F": {
   "en": "BM25 + F for Fields.",
   "zh": "BM25 加上 F，代表 Fields（欄位）。"
+ },
+ "Custom role": {
+  "en": "Custom = made by you, not off the shelf.",
+  "zh": "custom（訂做的），不是現成的。"
+ },
+ "Smoke test": {
+  "en": "From hardware: switch a new board on and see if smoke comes out. No smoke, move on to real tests.",
+  "zh": "來自硬體：新電路板一通電，先看會不會冒煙。沒冒煙才做正式測試。"
  }
 }

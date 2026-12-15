@@ -77,7 +77,6 @@
  ],
  "Least privilege": [
   "least privilege",
-  "least-privilege",
   "最小權限"
  ],
  "HTTP 403": [
@@ -427,5 +426,13 @@
  ],
  "BM25F": [
   "BM25F"
+ ],
+ "Custom role": [
+  "custom role",
+  "自訂角色"
+ ],
+ "Smoke test": [
+  "smoke test",
+  "冒煙測試"
  ]
 }

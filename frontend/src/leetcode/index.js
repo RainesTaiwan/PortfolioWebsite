@@ -13,7 +13,7 @@ for (const data of Object.values(contentFiles)) {
 
 // Every problem studied so far, grouped by data structure (ones without content show as "coming soon").
 export const groups = [
-  { id: 'stack-queue', name: { en: 'Stack & Queue', zh: 'Stack & Queue' }, sub: { en: 'Last in first out, first in first out', zh: '後進先出的堆疊、先進先出的佇列' }, items: [['1047', 'Remove All Adjacent Duplicates In String'], ['20', 'Valid Parentheses'], ['933', 'Number of Recent Calls']] },
+  { id: 'stack-queue', name: { en: 'Stack & Queue', zh: 'Stack & Queue' }, sub: { en: 'Last in first out, first in first out', zh: '後進先出的堆疊、先進先出的佇列' }, items: [['1047', 'Remove All Adjacent Duplicates In String'], ['20', 'Valid Parentheses'], ['933', 'Number of Recent Calls'], ['155', 'Min Stack']] },
   { id: 'linked-list', name: { en: 'Linked List', zh: 'Linked List' }, sub: { en: 'Nodes joined by pointers; fast and slow pointers', zh: '節點用指標串起來；快慢指標' }, items: [['876', 'Middle of the Linked List'], ['83', 'Remove Duplicates from Sorted List']] },
   { id: 'hash', name: { en: 'Hash Table', zh: 'Hash Table' }, sub: { en: 'Jump straight to a slot by key: set, dict, counting', zh: '用 key 直接找到位置：set、dict、計數' }, items: [['705', 'Design HashSet'], ['706', 'Design HashMap'], ['217', 'Contains Duplicate'], ['242', 'Valid Anagram'], ['1', 'Two Sum'], ['49', 'Group Anagrams'], ['347', 'Top K Frequent Elements'], ['128', 'Longest Consecutive Sequence']] },
   { id: 'tree-dfs', name: { en: 'Binary Tree · DFS', zh: 'Binary Tree · DFS' }, sub: { en: 'Recursive traversal: preorder, inorder, postorder', zh: '遞迴走訪：前序、中序、後序' }, items: [['144', 'Binary Tree Preorder Traversal'], ['94', 'Binary Tree Inorder Traversal'], ['145', 'Binary Tree Postorder Traversal']] },

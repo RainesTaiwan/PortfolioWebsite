@@ -1,0 +1,60 @@
+{
+ "slug": "deploy-ask",
+ "day": 33,
+ "title": {
+  "en": "Deploy /ask: least-privilege service account and a post-deploy smoke test",
+  "zh": "部署 /ask：最小權限的服務帳號，加上部署後的 smoke test"
+ },
+ "tags": [
+  "Cloud Run",
+  "IAM",
+  "CI/CD"
+ ],
+ "lead": {
+  "en": "The service account gets a key card for exactly three doors: one bucket, Vertex AI predictions, and the Ranking API. After every deploy, CI calls the real service once to catch what fakes can't.",
+  "zh": "服務帳號拿到一張只開三扇門的房卡：一個 bucket、Vertex AI 預測、Ranking API。每次部署完，CI 會對真的服務打一次，抓出 fake 測不到的問題。"
+ },
+ "notes": {
+  "en": "Today `/ask` goes live on Cloud Run. Most of the deploy already exists from D23 (WIF, dedicated service account, `--max-instances 1`, Secret Manager). What's new is giving the service account exactly the access `/ask` needs, and checking the real service right after every deploy.\n\n## The scene: a hotel key card\n\nCloud Run runs the code as the service account `pkm-api`. Think of it as a guest's key card. A master key (Owner or Editor) opens every door in the hotel; if someone steals the card, they get everything. A guest card opens only the doors on the guest's list. `/ask` needs three doors, so the card is programmed for exactly three:\n\n```\ndoor                          why /ask needs it              how it's granted\nread the index bucket         download index.json            Storage Object Viewer, on that bucket only\ncall Vertex AI models         embed the question, Gemini     custom role: aiplatform.endpoints.predict\ncall the Ranking API          rerank the top 20              custom role: discoveryengine.rankingConfigs.rank\n```\n\nIf the container is ever broken into, the attacker can read one bucket and call two APIs. They can't delete anything, create VMs, read other buckets or change IAM.\n\n```\n┌────────────────┐ push / Run workflow ┌──────────────────────────────┐\n│ GitHub Actions │────────────────────▶│ test (fakes) ─▶ deploy       │\n└────────────────┘                     └──────────────┬───────────────┘\n                                                      ▼\n┌───────────────────────────────────────────────────────────────────────┐\n│ Cloud Run: pkm-api  (runs as service account pkm-api, 1 instance max) │\n└───────┬─────────────────────────┬─────────────────────────┬───────────┘\n        ▼                         ▼                         ▼\n┌───────────────┐       ┌───────────────────┐      ┌──────────────────┐\n│ index bucket  │       │ Vertex AI         │      │ Ranking API      │\n│ read objects  │       │ embed + Gemini    │      │ rank             │\n└───────────────┘       └───────────────────┘      └──────────────────┘\n bucket-level role       custom role: aiplatform.endpoints.predict\n                                     + discoveryengine.rankingConfigs.rank\n\nafter deploy: smoke test ── ID token ──▶ /health, then /ask \"capital of France?\"\n                                         expect found: false\n```\n\n1. **Bucket-level, not project-level.** `Storage Object Viewer` is granted on the index bucket itself, so the service account can't read any other bucket in the project.\n2. **A custom role with two permissions.** Google's Vertex AI docs recommend custom roles, because predefined roles often carry more than you need. The predefined options are wider: `roles/aiplatform.user` includes `aiplatform.endpoints.predict` among many other permissions, a narrower `roles/aiplatform.expressUser` exists but is marked Beta, and the smallest predefined role with `discoveryengine.rankingConfigs.rank` is Discovery Engine Viewer, which can also read every Discovery Engine resource. *Trade-off:* a custom role is one more thing to maintain. If a new feature needs a new permission, I add it to the role on purpose instead of getting it for free.\n3. **The project ID comes from a secret, not the code.** CI passes `GCP_PROJECT` from the `GCP_PROJECT_ID` Actions secret with `--set-env-vars`. While preparing today I found D32's code had the project ID as a default value in this public repo; it now only reads the environment variable.\n4. **A smoke test after every deploy.** Fakes can't catch a real API changing (D31's retired model). So the workflow asks for an ID token for the service, calls `/health`, then asks one real question: \"What is the capital of France?\". The expected answer is `found: false`. It's a good smoke question: the right result never changes, and it still runs the whole chain (embedding, rerank, Gemini). *Trade-off:* about $0.002 per deploy, and it doesn't check answer quality; that's the D37 test set's job.\n5. **Calling a private service from CI.** The service stays `--no-allow-unauthenticated`, so the smoke test needs an ID token whose audience is the service URL. `google-github-actions/auth` can mint one through WIF with `token_format: id_token`. The deployer service account also needs `Cloud Run Invoker` on this one service.\n6. **Manual runs.** `workflow_dispatch` adds a \"Run workflow\" button, so I can redeploy after changing IAM without pushing an empty commit.\n7. **Still not public.** Only accounts with `Cloud Run Invoker` can call it. D34 opens it to the browser with Google sign-in and an email allowlist.\n8. **Practice rule.** After practising I delete the service again (D16); the index bucket stays (D30).\n\nSources: [Vertex AI access control with IAM](https://docs.cloud.google.com/vertex-ai/docs/general/access-control), [Vertex AI roles and permissions](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform), [Discovery Engine roles and permissions](https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine), [google-github-actions/auth](https://github.com/google-github-actions/auth).",
+  "zh": "今天把 `/ask` 正式部署到 Cloud Run。部署的大部分在 D23 就做好了（WIF、專用服務帳號、`--max-instances 1`、Secret Manager）。今天新增的是：只給服務帳號 `/ask` 真正需要的權限，以及每次部署完馬上對真的服務測一次。\n\n## 場景：飯店房卡\n\nCloud Run 用服務帳號 `pkm-api` 的身分執行程式。把它想成房客的房卡。萬能鑰匙（Owner 或 Editor）可以開飯店每一扇門，卡被偷了，什麼都被拿走。房客的卡只開清單上的門。`/ask` 只需要三扇門，所以房卡就只設定這三扇：\n\n```\ndoor                          why /ask needs it              how it's granted\nread the index bucket         download index.json            Storage Object Viewer, on that bucket only\ncall Vertex AI models         embed the question, Gemini     custom role: aiplatform.endpoints.predict\ncall the Ranking API          rerank the top 20              custom role: discoveryengine.rankingConfigs.rank\n```\n\n就算容器被入侵，攻擊者也只能讀一個 bucket、呼叫兩個 API。不能刪任何東西、不能開 VM、不能讀其他 bucket，也不能改權限。\n\n```\n┌────────────────┐ push / Run workflow ┌──────────────────────────────┐\n│ GitHub Actions │────────────────────▶│ test (fakes) ─▶ deploy       │\n└────────────────┘                     └──────────────┬───────────────┘\n                                                      ▼\n┌───────────────────────────────────────────────────────────────────────┐\n│ Cloud Run: pkm-api  (runs as service account pkm-api, 1 instance max) │\n└───────┬─────────────────────────┬─────────────────────────┬───────────┘\n        ▼                         ▼                         ▼\n┌───────────────┐       ┌───────────────────┐      ┌──────────────────┐\n│ index bucket  │       │ Vertex AI         │      │ Ranking API      │\n│ read objects  │       │ embed + Gemini    │      │ rank             │\n└───────────────┘       └───────────────────┘      └──────────────────┘\n bucket-level role       custom role: aiplatform.endpoints.predict\n                                     + discoveryengine.rankingConfigs.rank\n\nafter deploy: smoke test ── ID token ──▶ /health, then /ask \"capital of France?\"\n                                         expect found: false\n```\n\n1. **在 bucket 上授權，不是在整個專案。** `Storage Object Viewer` 是直接授權在索引 bucket 上，服務帳號讀不到專案裡其他的 bucket。\n2. **自訂角色，只有兩個權限。** Google 的 Vertex AI 文件建議用自訂角色，因為預先定義的角色常常給得比需要的多。預先定義的選項都比較寬：`roles/aiplatform.user` 除了 `aiplatform.endpoints.predict` 還有很多其他權限；比較窄的 `roles/aiplatform.expressUser` 還是 Beta；含有 `discoveryengine.rankingConfigs.rank` 的最小預設角色是 Discovery Engine Viewer，它還能讀所有 Discovery Engine 的資源。*取捨：*自訂角色要自己維護。之後新功能需要新權限時，要刻意加進角色，不會自動就有。\n3. **專案 ID 來自 secret，不寫在程式裡。** CI 用 `--set-env-vars` 把 Actions secret `GCP_PROJECT_ID` 傳成 `GCP_PROJECT`。今天準備課程時發現，D32 的程式把專案 ID 寫成預設值，放在公開的 repo 裡；現在改成只從環境變數讀。\n4. **每次部署完都做 smoke test。** fake 測不到真的 API 改變（D31 的模型退役）。所以 workflow 會拿一個打給這個服務的 ID token，先呼叫 `/health`，再問一個真的問題：「What is the capital of France?」。預期結果是 `found: false`。這是很好的 smoke 問題：正確答案永遠不變，又會跑完整條流程（embedding、rerank、Gemini）。*取捨：*每次部署大約 $0.002，而且不檢查回答品質，品質交給 D37 的測試集。\n5. **從 CI 呼叫私有服務。** 服務還是 `--no-allow-unauthenticated`，所以 smoke test 需要一個 audience 是服務網址的 ID token。`google-github-actions/auth` 設 `token_format: id_token` 就能透過 WIF 產生。部署用的服務帳號也要在這個服務上有 `Cloud Run Invoker`。\n6. **手動執行。** `workflow_dispatch` 會多一個「Run workflow」按鈕，改完權限可以直接重新部署，不用推一個空的 commit。\n7. **還沒有公開。** 只有擁有 `Cloud Run Invoker` 的帳號能呼叫。D34 才會用 Google 登入加 email 白名單開放給瀏覽器。\n8. **練習規則。** 練習完就把服務刪掉（D16）；索引 bucket 保留（D30）。\n\n來源：[Vertex AI access control with IAM](https://docs.cloud.google.com/vertex-ai/docs/general/access-control)、[Vertex AI roles and permissions](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform)、[Discovery Engine roles and permissions](https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine)、[google-github-actions/auth](https://github.com/google-github-actions/auth)。"
+ },
+ "cards": [
+  {
+   "q": "Why grant Storage Object Viewer on the bucket instead of the project?",
+   "a": "So the service account can read only the index bucket, not every bucket in the project."
+  },
+  {
+   "q": "Which two permissions does pkm-api's custom role hold, and what does each allow?",
+   "a": "aiplatform.endpoints.predict (embeddings and Gemini) and discoveryengine.rankingConfigs.rank (rerank)."
+  },
+  {
+   "q": "Why a custom role instead of roles/aiplatform.user or Discovery Engine Viewer?",
+   "a": "Both carry many more permissions than /ask needs. Trade-off: you maintain the custom role and add new permissions on purpose."
+  },
+  {
+   "q": "Why is \"What is the capital of France?\" a good smoke-test question?",
+   "a": "The right answer (found: false) never changes, and it still runs embedding, rerank and Gemini. Cost about $0.002; it doesn't check answer quality."
+  },
+  {
+   "q": "How does CI call a service deployed with --no-allow-unauthenticated?",
+   "a": "google-github-actions/auth mints an ID token via WIF (token_format: id_token, audience = service URL); the deployer SA needs Cloud Run Invoker on the service."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Least privilege",
+   "en": "Give an account only the permissions its job needs, on the smallest scope possible.",
+   "zh": "最小權限：只給帳號工作需要的權限，而且範圍越小越好。"
+  },
+  {
+   "term": "Custom role",
+   "en": "An IAM role you define with a hand-picked list of permissions, instead of a predefined bundle.",
+   "zh": "自訂角色：自己挑選權限組成的 IAM 角色，而不是用 Google 預先包好的組合。"
+  },
+  {
+   "term": "Smoke test",
+   "en": "A quick check right after deploying that the real service starts and answers one basic request.",
+   "zh": "冒煙測試：部署完馬上檢查真的服務有沒有起來、能不能回應一個基本請求。"
+  }
+ ]
+}

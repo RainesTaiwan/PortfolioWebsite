@@ -80,7 +80,7 @@
  "Principal": "principals: user alice@..., group team@..., service account deployer@...",
  "Role": "role \"BigQuery Data Viewer\" = { read tables, list datasets, ... }\ngrant the role → get all its permissions at once",
  "Service account": "person   alice@gmail.com        logs in with a password\nprogram  pkm-api@...iam...      gets short-lived tokens, no password",
- "Least privilege": "reader-sa: read ✔   write ✘ (403)   delete ✘ (403)\nReal world: a warehouse picker gets the picking zone key, not the safe",
+ "Least privilege": "master key (Owner)      opens every door      stolen ─▶ everything lost\nguest card (pkm-api)    opens 3 doors only    stolen ─▶ 1 bucket + 2 APIs\n┌──────────────┐ ┌──────────────┐ ┌──────────────┐\n│ index bucket │ │ Vertex AI    │ │ Ranking API  │\n└──────────────┘ └──────────────┘ └──────────────┘",
  "HTTP 403": "401 = \"who are you?\"            (not logged in)\n403 = \"I know you, but no.\"     (no permission)",
  "BigQuery": "SELECT sku, SUM(qty) FROM demo.orders GROUP BY sku\n  → scans only columns sku, qty → billed by bytes scanned",
  "Dataset": "project pkm-ai\n└── dataset demo\n    ├── table orders\n    └── table bins",
@@ -190,5 +190,7 @@
  "Dependency injection": "┌────────────────────────────────────────────┐ ── app:   real functions ─▶ Google Cloud\n│ Pipeline(chunks, embed, rerank, generate)  │\n└────────────────────────────────────────────┘ ── tests: fake functions ─▶ no network",
  "Lazy loading": "┌──────────┐\n│ start    │─▶ /health ok (nothing loaded)\n└──────────┘\n      ▼\n┌──────────┐\n│ 1st /ask │─▶ download index + build BM25 ─▶ answer   (slow)\n└──────────┘\n      ▼\n┌──────────┐\n│ 2nd /ask │─▶ reuse ─▶ answer                         (fast)\n└──────────┘",
  "TF-IDF": "chunk A (50 tokens):  \"E1024\" ×1      TF-IDF 1 × 4.21 = 4.21\nchunk B (400 tokens): \"E1024\" ×2      TF-IDF 2 × 4.21 = 8.42   ← longer, wins\n                                      BM25: A 5.29, B 3.14     ← focused, wins\nno cap on repeats, no length correction",
- "BM25F": "chunk = { title: \"LeetCode 11 Container With Most Water\",\n          body:  \"...move the shorter side...\" }\n\ntoday (title pasted into the text):  title word = body word\nBM25F:  score = BM25 over (title × weight 3 + body × weight 1)\n        ─▶ a title match counts more"
+ "BM25F": "chunk = { title: \"LeetCode 11 Container With Most Water\",\n          body:  \"...move the shorter side...\" }\n\ntoday (title pasted into the text):  title word = body word\nBM25F:  score = BM25 over (title × weight 3 + body × weight 1)\n        ─▶ a title match counts more",
+ "Custom role": "roles/aiplatform.user        aiplatform.endpoints.predict + many more\nroles/discoveryengine.viewer discoveryengine.rankingConfigs.rank + reads everything\ncustom role (pkm-api)        aiplatform.endpoints.predict\n                             discoveryengine.rankingConfigs.rank      ← only these",
+ "Smoke test": "┌────────┐   ┌─────────────┐   ┌────────────────────────────────┐\n│ deploy │──▶│ GET /health │──▶│ POST /ask \"capital of France?\" │──▶ found: false\n└────────┘   └─────────────┘   └────────────────────────────────┘\nfails here = the real service is broken, even if every fake test passed"
 }

@@ -1,0 +1,37 @@
+{
+ "num": "155",
+ "slug": "min-stack",
+ "title": "Min Stack",
+ "difficulty": "Medium",
+ "group": "stack-queue",
+ "tags": [
+  "Stack",
+  "Design"
+ ],
+ "lead": {
+  "en": "Every plate on the stack carries a sticky note: \"the smallest value from here down\". Push writes the note, pop throws the plate and its note away, and getMin just reads the note on top. All four operations are O(1).",
+  "zh": "堆疊裡的每個盤子都貼一張便利貼：「從這裡往下，最小的值是多少」。push 時寫便利貼，pop 時盤子連便利貼一起丟掉，getMin 只要看最上面那張。四個操作都是 O(1)。"
+ },
+ "problem": "Build a class `MinStack` with four methods, **each in O(1) time**:\n\n- `push(val)`: put `val` on top\n- `pop()`: remove the top\n- `top()`: return the top value\n- `getMin()`: return the smallest value currently in the stack\n\n```\npush(5)  push(3)  push(7)  getMin() → 3\npop()                      getMin() → 3   (7 left)\npop()                      getMin() → 5   (3 left, only 5 remains)\n```\n\n`pop`, `top` and `getMin` are only called when the stack isn't empty. Values fit in a 32-bit integer, and there are up to 30,000 calls.\n\nThe hard part is `getMin` after a `pop`: if the smallest value was just removed, you need the next smallest right away, without scanning the stack.\n\nOriginal problem: [LeetCode 155](https://leetcode.com/problems/min-stack/)",
+ "notes": {
+  "en": "**The scene: a pile of plates with sticky notes.** Each plate gets a note when it's put on the pile: \"lightest plate from here down\". To know the lightest plate in the pile, you never dig, you read the top note. Take the top plate away and its note goes with it, so the next note is already correct.\n\n```\npush 5   push 3   push 7          stack: (value, min so far)\n                                  top ─▶ (7, 3)\n                                         (3, 3)\n                                         (5, 5)\ngetMin() reads the top note: 3\npop() twice                       top ─▶ (5, 5)\ngetMin(): 5, already correct, nothing to rescan\n```\n\n1. **`self.stack = []`:** one list of pairs `(value, min so far)`.\n2. **`push`:** the new note is `min(val, the note below)`. For the first plate there is no note below, so the note is `val` itself.\n3. **`pop`:** remove the pair. The note under it was written when that plate was on top, so it's still right.\n4. **`top`:** `self.stack[-1][0]`, the value part.\n5. **`getMin`:** `self.stack[-1][1]`, the note part.\n6. **Why not one `min_val` variable?** After popping the minimum you'd have to scan everything to find the next one: O(n). Saving a note per plate costs extra memory but keeps every operation O(1).\n\n**Complexity:** O(1) time for every operation, O(n) space.\n\n**Concepts:** stack, store \"the answer so far\" next to each item.",
+  "zh": "**場景：一疊貼了便利貼的盤子。** 每個盤子放上去時貼一張便利貼：「從這裡往下，最輕的盤子是多少」。想知道整疊最輕的盤子，不用翻，看最上面那張就好。拿走最上面的盤子，它的便利貼也一起拿走，下面那張本來就是對的。\n\n```\npush 5   push 3   push 7          stack：(值, 到目前為止的最小值)\n                                  top ─▶ (7, 3)\n                                         (3, 3)\n                                         (5, 5)\ngetMin() 看最上面的便利貼：3\npop() 兩次                        top ─▶ (5, 5)\ngetMin()：5，本來就對，不用重新找\n```\n\n1. **`self.stack = []`**：一個 list，裡面放 `(值, 到目前為止的最小值)` 的組合。\n2. **`push`**：新的便利貼 = `min(val, 下面那張便利貼)`。第一個盤子下面沒有便利貼，所以就是 `val` 自己。\n3. **`pop`**：把這一組拿掉。下面那張便利貼是當初它在最上面時寫的，所以還是對的。\n4. **`top`**：`self.stack[-1][0]`，取「值」的部分。\n5. **`getMin`**：`self.stack[-1][1]`，取「便利貼」的部分。\n6. **為什麼不用一個 `min_val` 變數就好？** 最小值被 pop 掉之後，要整疊掃一遍才找得到下一個最小值，變成 O(n)。每個盤子多存一張便利貼，多用一點記憶體，換來每個操作都是 O(1)。\n\n**複雜度**：每個操作時間 O(1)，空間 O(n)。\n\n**觀念**：stack、把「到目前為止的答案」跟每個元素存在一起。"
+ },
+ "file": "min_stack.py",
+ "cx": "O(1) per operation · O(n) space",
+ "presets": [
+  "push 5, push 3, push 7, getMin, pop, pop, getMin",
+  "push 2, push 0, push 3, push 0, getMin, pop, getMin, pop, getMin",
+  "push -2, push 0, push -3, getMin, pop, top, getMin"
+ ],
+ "inputLabel": {
+  "en": "operations",
+  "zh": "操作"
+ },
+ "flashcards": {
+  "ds": "Stack of (value, min so far)",
+  "idea": "Each push stores min(val, min below). getMin reads the top pair. Pop removes the pair, the one below is still correct.",
+  "diagram": " [LeetCode 155]                       [Real world: plates with sticky notes]\n  top ─▶ (7, 3)                       Each plate's note: \"lightest from here down\".\n         (3, 3)                       Lightest in the pile? Read the top note.\n         (5, 5)                       Remove a plate: its note goes too,\n  getMin = top note = 3               the note below is already right.",
+  "cloze": "class MinStack:\n    def __init__(self):\n        self.stack = []\n    def push(self, val):\n        cur_min = val if not self.stack else [[c1::min(val, self.stack[-1][1])::new value vs the note below]]\n        self.stack.append([[c2::(val, cur_min)::value + note]])\n    def pop(self):\n        self.stack.pop()\n    def top(self):\n        return self.stack[-1][[c3::0::value part]]\n    def getMin(self):\n        return self.stack[-1][[c4::1::note part]]"
+ }
+}
