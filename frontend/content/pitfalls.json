@@ -985,6 +985,39 @@
     "en": "Convenient defaults are where identifiers leak. Searching the repo for the project ID before each push would have caught it on D32; that's a check worth automating in CI.",
     "zh": "方便的預設值最容易洩漏識別資訊。如果每次 push 前搜尋一次專案 ID，D32 就會抓到；這值得做成 CI 的自動檢查。"
    }
+  },
+  {
+   "category": "env",
+   "where": {
+    "topic": "Owner-only /ask",
+    "days": [
+     "D34"
+    ]
+   },
+   "title": {
+    "en": "Restarting the API in a new PowerShell window: port in use, settings gone",
+    "zh": "在新的 PowerShell 視窗重啟 API：埠號被佔用、設定也不見了"
+   },
+   "situation": {
+    "en": "Testing the owner-only check locally, I had to restart the API with a new `ALLOWED_SUBS`. I did it from a new window.",
+    "zh": "在本機測試白名單檢查時，要用新的 `ALLOWED_SUBS` 重新啟動 API。我開了新視窗來做。"
+   },
+   "task": {
+    "en": "Restart the API with the right settings.",
+    "zh": "用正確的設定重新啟動 API。"
+   },
+   "action": {
+    "en": "uvicorn stopped with `[Errno 10048] ... only one usage of each socket address`: the first server was still running on port 8000. The new window also had none of the `$env:` settings, because they live only in the window that set them. I stopped the old server with Ctrl+C in its own window and restarted it there, changing only `ALLOWED_SUBS`.",
+    "zh": "uvicorn 停在 `[Errno 10048] ... only one usage of each socket address`：第一個伺服器還在 8000 埠上跑。新視窗也沒有任何 `$env:` 設定，因為它們只存在設定它的那個視窗。我在原本的視窗按 Ctrl+C 停掉舊的伺服器，在同一個視窗只改 `ALLOWED_SUBS` 再重新啟動。"
+   },
+   "result": {
+    "en": "The API came back on port 8000 with all settings, and `/ask` with my token returned 200.",
+    "zh": "API 帶著全部設定回到 8000 埠，用我的 token 呼叫 `/ask` 回 200。"
+   },
+   "reflection": {
+    "en": "One window per long-running server, and restart it in that window. If the window is lost, `Get-NetTCPConnection -LocalPort 8000 -State Listen` shows which process holds the port.",
+    "zh": "一個長時間執行的伺服器用一個視窗，重新啟動也在同一個視窗。找不到視窗時，`Get-NetTCPConnection -LocalPort 8000 -State Listen` 可以看出是哪個程式佔用埠號。"
+   }
   }
  ]
 }
