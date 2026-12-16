@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro'
+import AskBox from '../../islands/AskBox.vue'
+import { md } from '../../utils/md'
+import { href, langParams } from '../../utils/i18n'
+export const getStaticPaths = langParams
+const { lang } = Astro.props
+
+const flow = `\`\`\`
+┌────────────┐     (1)      ┌────────────┐
+│ this page  │ -----------> │   Google   │
+│ (browser)  │ <----------- │            │
+└────────────┘     (2)      └────────────┘
+      │
+      │ (3)
+      v
+┌──────────────────────────────┐    (4)    ┌──────────────┐
+│ /ask on Cloud Run            │ --------> │ 401 / 403    │
+│ check signature, aud, exp,   │           │ nothing paid │
+│ then sub on the allowlist    │           └──────────────┘
+└──────────────────────────────┘
+      │
+      │ (5)
+      v
+┌──────────────────────────────┐
+│ search -> rerank -> Gemini   │
+│ answer + links to my notes   │
+└──────────────────────────────┘
+\`\`\``
+
+const ui = {
+  en: {
+    title: 'Ask my notes',
+    lead: 'A Q&A over everything on this site: LeetCode notes, cloud lessons and the wiki. Every answer links to the pages it used. Each question calls paid AI services, so only my own Google account may ask; anyone can read how it works.',
+    how: 'How a question travels',
+    legend: [
+      'Sign in with Google on this page.',
+      'Google gives the browser an ID token: who signed in, and which app it is for.',
+      'The question goes to the API with that token.',
+      'The API checks the token and the account before anything else. No token or a bad one: 401. Not my account: 403. Nothing paid runs.',
+      'Allowed: search my notes, rerank, and have Gemini answer only from what it found, with links.'
+    ],
+    more: 'Built step by step in the Cloud & AI lessons:',
+    links: [['/cloud/owner-only-access', 'D34 owner-only /ask'], ['/cloud/ask-box', 'D35 this page and the public API']]
+  },
+  zh: {
+    title: '問我的筆記',
+    lead: '用這個網站上的所有內容回答問題：LeetCode 筆記、雲端課程和 Wiki。每個回答都會附上它用到的頁面連結。每個問題都會呼叫付費的 AI 服務，所以只有我自己的 Google 帳號可以問；運作方式則是公開的。',
+    how: '一個問題怎麼走',
+    legend: [
+      '在這個頁面用 Google 登入。',
+      'Google 給瀏覽器一個 ID token：說明誰登入了，以及是發給哪個 app 的。',
+      '問題帶著這個 token 送到 API。',
+      'API 第一件事就是檢查 token 和帳號。沒有 token 或 token 無效：401。不是我的帳號：403。不會執行任何付費服務。',
+      '通過：搜尋我的筆記、重新排序，再讓 Gemini 只根據找到的內容回答，並附上連結。'
+    ],
+    more: '這個功能在 Cloud & AI 課程裡一步一步做出來：',
+    links: [['/cloud/owner-only-access', 'D34 只給本人用的 /ask'], ['/cloud/ask-box', 'D35 這個頁面和公開的 API']]
+  }
+}[lang]
+---
+<Base lang={lang} path="/ask" title={ui.title} description={ui.lead}>
+  <div class="page container">
+    <h1>{ui.title}</h1>
+    <p class="lead-text">{ui.lead}</p>
+    <AskBox client:load lang={lang} />
+    <noscript><p class="hint">{lang === 'zh' ? '問答需要 JavaScript。' : 'The Q&A needs JavaScript.'}</p></noscript>
+    <section class="mdx how">
+      <h2>{ui.how}</h2>
+      <Fragment set:html={md(flow)} />
+      <ol>{ui.legend.map((x) => <li>{x}</li>)}</ol>
+      <p>{ui.more} {ui.links.map(([p, label], i) => <>{i ? ' · ' : ''}<a href={href(p, lang)}>{label}</a></>)}</p>
+    </section>
+  </div>
+</Base>
+<style>
+.how { margin-top: 48px; max-width: 760px; }
+.how h2 { font-size: 22px; margin-bottom: 8px; }
+</style>

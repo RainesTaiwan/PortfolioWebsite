@@ -1,0 +1,41 @@
+{
+ "num": "150",
+ "slug": "evaluate-reverse-polish-notation",
+ "title": "Evaluate Reverse Polish Notation",
+ "difficulty": "Medium",
+ "group": "stack-queue",
+ "tags": [
+  "Array",
+  "Math",
+  "Stack"
+ ],
+ "lead": {
+  "en": "A receipt spike at the counter. Numbers go on the spike. An operator pulls the top two slips, works them out, and puts the answer back. The first slip pulled goes on the right.",
+  "zh": "櫃台上的收據插針。數字插上去。遇到運算符號就拔最上面兩張來算，再把答案插回去。先拔下來的放右邊。"
+ },
+ "problem": {
+  "en": "You get a list of strings `tokens`: a math expression written in **Reverse Polish Notation**, where each operator comes **after** its two numbers. Work out the value.\n\nThe usual way:\n\n```\n(2 + 1) * 3\n```\n\nThe same thing in Reverse Polish Notation:\n\n```\n2  1  +  3  *\n```\n\nRead left to right: `2 1 +` means 2 + 1 = 3. Then `3 3 *` means 3 * 3 = **9**. No parentheses needed: the order of the tokens already says what happens first.\n\n- Operators are `+`, `-`, `*`, `/`. Numbers are whole numbers and can be negative, like `\"-11\"`.\n- Division **drops the part after the decimal point** (rounds toward zero): `13 / 5` is `2`, `-7 / 2` is `-3`.\n- The input is always a valid expression, and nothing divides by zero.\n\n- **Input:** the tokens, as strings.\n- **Output:** the value of the expression, an integer.\n\n**Examples**\n\n```\nInput: [\"2\",\"1\",\"+\",\"3\",\"*\"]    Output: 9    ((2 + 1) * 3)\nInput: [\"4\",\"13\",\"5\",\"/\",\"+\"]   Output: 6    (4 + 13 / 5 = 4 + 2)\nInput: [\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]   Output: 22\n```\n\nOriginal problem: [LeetCode 150](https://leetcode.com/problems/evaluate-reverse-polish-notation/)",
+  "zh": "你拿到一串字串 `tokens`：用**逆波蘭表示法**（Reverse Polish Notation）寫的算式，每個運算符號都放在它的兩個數字**後面**。算出結果。\n\n平常的寫法：\n\n```\n(2 + 1) * 3\n```\n\n同一個算式，用逆波蘭表示法：\n\n```\n2  1  +  3  *\n```\n\n從左往右讀：`2 1 +` 是 2 + 1 = 3。接著 `3 3 *` 是 3 * 3 = **9**。不需要括號：token 的順序本身就說明了先算哪個。\n\n- 運算符號有 `+`、`-`、`*`、`/`。數字都是整數，可能是負的，例如 `\"-11\"`。\n- 除法**直接去掉小數點後面**（往 0 的方向取整）：`13 / 5` 是 `2`，`-7 / 2` 是 `-3`。\n- 輸入一定是合法的算式，也不會除以 0。\n\n- **Input**：token，都是字串。\n- **Output**：算式的值，一個整數。\n\n**範例**\n\n```\nInput: [\"2\",\"1\",\"+\",\"3\",\"*\"]    Output: 9    ((2 + 1) * 3)\nInput: [\"4\",\"13\",\"5\",\"/\",\"+\"]   Output: 6    (4 + 13 / 5 = 4 + 2)\nInput: [\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]   Output: 22\n```\n\n原題：[LeetCode 150](https://leetcode.com/problems/evaluate-reverse-polish-notation/)"
+ },
+ "notes": {
+  "en": "**The scene: a receipt spike at the counter**\n\nA cashier has a spike on the counter. Slips go onto it one at a time, and only the top slip can come off. Read the tokens left to right:\n\n**Level 1: a number? Put a slip on the spike.**\n\n**Level 2: an operator? Pull two slips, work it out, put the answer back.** The first slip you pull was written last, so it goes on the **right** side.\n\nExample: `[\"4\",\"13\",\"5\",\"/\",\"+\"]`\n\n```\n\"4\"         \"13\"        \"5\"         \"/\"         \"+\"\n\n                        ┌──────┐\n                        │  5   │\n            ┌──────┐    ├──────┤    ┌──────┐\n            │  13  │    │  13  │    │  2   │\n┌──────┐    ├──────┤    ├──────┤    ├──────┤    ┌──────┐\n│  4   │    │  4   │    │  4   │    │  4   │    │  6   │\n└──────┘    └──────┘    └──────┘    └──────┘    └──────┘\npush 4      push 13     push 5      b=5 a=13    b=2 a=4\n                                    13/5 -> 2   4+2 -> 6\n```\n\nAt `/`, the first pull is 5 (b) and the second is 13 (a), so it's 13 / 5, not 5 / 13. For `+` and `*` the order doesn't matter; for `-` and `/` it does.\n\n**Level 3: division drops the decimals (toward zero).**\n\n```\n a / b      exact    int(a / b)   a // b\n 7 / 2       3.5        3           3\n-7 / 2      -3.5       -3          -4    <- different\n```\n\nPython's `//` rounds **down**, so negative results come out one lower. `int(a / b)` drops the decimals, which is what the problem asks for.\n\n**One-line mnemonic:** numbers go on the spike; an operator pulls two, and the first one pulled goes on the right.\n\n1. **`stack = []`:** the spike.\n2. **`if tok in {\"+\", \"-\", \"*\", \"/\"}`:** check for an operator first. Don't test \"is it a digit\": `\"-11\"` starts with `-` but is a number.\n3. **`b = stack.pop()` then `a = stack.pop()`:** b first. The answer is `a op b`.\n4. **`int(a / b)`:** truncate toward zero, not `a // b`.\n5. **`stack.append(int(tok))`:** tokens are strings; turn numbers into `int` before they go on the spike.\n6. **`return stack[0]`:** a valid expression leaves exactly one slip.\n7. **Same idea as LC 20 and LC 1047:** read left to right, and the stack holds what's still waiting to be used.\n\n**Complexity:** O(n) time, O(n) space.\n\n**Concepts:** stack, postfix (Reverse Polish) evaluation, operand order, truncating division.",
+  "zh": "**場景：櫃台上的收據插針**\n\n收銀員的櫃台上有一根插針，收據一張一張插上去，只能從最上面拿下來。從左往右讀 token：\n\n**第 1 關：是數字？插一張收據上去。**\n\n**第 2 關：是運算符號？拔兩張下來算，把答案插回去。** 第一張拔下來的是最後插上去的，所以它放在**右邊**。\n\n例子：`[\"4\",\"13\",\"5\",\"/\",\"+\"]`\n\n```\n\"4\"         \"13\"        \"5\"         \"/\"         \"+\"\n\n                        ┌──────┐\n                        │  5   │\n            ┌──────┐    ├──────┤    ┌──────┐\n            │  13  │    │  13  │    │  2   │\n┌──────┐    ├──────┤    ├──────┤    ├──────┤    ┌──────┐\n│  4   │    │  4   │    │  4   │    │  4   │    │  6   │\n└──────┘    └──────┘    └──────┘    └──────┘    └──────┘\npush 4      push 13     push 5      b=5 a=13    b=2 a=4\n                                    13/5 -> 2   4+2 -> 6\n```\n\n遇到 `/` 時，第一張拔下來的是 5（b），第二張是 13（a），所以是 13 / 5，不是 5 / 13。`+` 和 `*` 順序沒差；`-` 和 `/` 順序會影響答案。\n\n**第 3 關：除法去掉小數點後面（往 0 取整）。**\n\n```\n a / b      exact    int(a / b)   a // b\n 7 / 2       3.5        3           3\n-7 / 2      -3.5       -3          -4    <- different\n```\n\nPython 的 `//` 是**往下**取整，所以負數的結果會少 1。`int(a / b)` 是直接去掉小數，這才是題目要的。\n\n**一句話記住：** 數字插上去；遇到符號拔兩張，先拔的放右邊。\n\n1. **`stack = []`：** 插針。\n2. **`if tok in {\"+\", \"-\", \"*\", \"/\"}`：** 先判斷是不是運算符號。不要用「是不是數字」來判斷：`\"-11\"` 開頭是 `-`，但它是數字。\n3. **先 `b = stack.pop()`，再 `a = stack.pop()`：** 先拿 b。答案是 `a op b`。\n4. **`int(a / b)`：** 往 0 取整，不是 `a // b`。\n5. **`stack.append(int(tok))`：** token 是字串；數字要先轉成 `int` 再插上去。\n6. **`return stack[0]`：** 合法的算式最後剛好剩一張。\n7. **跟 LC 20、LC 1047 同一個想法：** 從左往右讀，堆疊裡放的是還在等著被用的東西。\n\n**複雜度：** 時間 O(n)，空間 O(n)。\n\n**觀念：** 堆疊、後序（逆波蘭）運算、運算元的順序、往 0 取整的除法。"
+ },
+ "file": "eval_rpn.py",
+ "cx": "O(n) time · O(n) space",
+ "presets": [
+  "2 1 + 3 *",
+  "4 13 5 / +",
+  "-7 2 /"
+ ],
+ "inputLabel": {
+  "en": "tokens",
+  "zh": "tokens"
+ },
+ "flashcards": {
+  "ds": "Stack of numbers waiting for an operator",
+  "idea": "Number: push int(tok). Operator: b = pop, a = pop, push a op b (division: int(a / b)). Return the last value.",
+  "diagram": " [LeetCode 150]                        [Real world: a receipt spike]\n  tokens 4 13 5 / +                     Number: put a slip on the spike.\n  stack [4, 13, 5]                      Operator: pull two slips, work it\n  '/': b = 5, a = 13 -> 2 -> [4, 2]     out, put the answer back. The\n  '+': b = 2, a = 4  -> 6 -> [6]        first slip pulled goes on the right.",
+  "cloze": "def evalRPN(tokens):\n    stack = []\n    for tok in tokens:\n        if tok in {\"+\", \"-\", \"*\", \"/\"}:\n            b = [[c1::stack.pop()::pulled first: the right side]]\n            a = stack.pop()\n            if tok == \"+\": stack.append(a + b)\n            elif tok == \"-\": stack.append([[c2::a - b::order matters]])\n            elif tok == \"*\": stack.append(a * b)\n            else: stack.append([[c3::int(a / b)::toward zero, not //]])\n        else:\n            stack.append([[c4::int(tok)::strings become numbers]])\n    return stack[0]"
+ }
+}

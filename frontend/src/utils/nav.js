@@ -4,6 +4,7 @@ export const learnSections = [
   { id: 'leetcode', path: '/leetcode', en: 'LeetCode', zh: 'LeetCode', match: ['/leetcode', '/pitfalls'] },
   { id: 'cloud', path: '/cloud', en: 'Cloud & AI', zh: 'Cloud & AI', match: ['/cloud'], not: ['/cloud/flashcards'] },
   { id: 'wiki', path: '/wiki', en: 'Wiki', zh: 'Wiki', match: ['/wiki'] },
+  { id: 'ask', path: '/ask', en: 'Ask my notes', zh: '問我的筆記', match: ['/ask'] },
   { id: 'cards', path: '/flashcards', en: 'Flashcards', zh: '閃卡', match: ['/flashcards', '/cloud/flashcards'] }
 ]
 /** Which section a bare path belongs to (null = not a learning page). */

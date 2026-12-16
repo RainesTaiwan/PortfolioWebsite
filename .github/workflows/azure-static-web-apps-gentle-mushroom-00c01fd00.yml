@@ -27,6 +27,12 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Build static site
         working-directory: frontend
+        # The /ask page calls the PKM AI API from the browser. Both values end up in the public JS
+        # (an OAuth client ID is meant to be public); they live in secrets so the repo stays clean.
+        # If they're missing, the page says the Q&A isn't connected.
+        env:
+          PUBLIC_OAUTH_CLIENT_ID: ${{ secrets.PKM_OAUTH_CLIENT_ID }}
+          PUBLIC_ASK_API_URL: ${{ secrets.PKM_ASK_API_URL }}
         run: |
           npm ci
           npm run build

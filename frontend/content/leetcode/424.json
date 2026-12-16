@@ -1,0 +1,41 @@
+{
+ "num": "424",
+ "slug": "longest-repeating-character-replacement",
+ "title": "Longest Repeating Character Replacement",
+ "difficulty": "Medium",
+ "group": "sliding-window",
+ "tags": [
+  "Hash Table",
+  "String",
+  "Sliding Window"
+ ],
+ "lead": {
+  "en": "A fence of colored boards and k cans of paint. In any stretch, keep the most common color and repaint the rest. If that needs more than k cans, drop the leftmost board. Slide right and keep the longest stretch that fits.",
+  "zh": "一排有顏色的木板，加上 k 罐油漆。任何一段都是留下最多的顏色、其他重漆。如果需要超過 k 罐，就丟掉最左邊那塊。一路往右滑，記下最長的、預算內的一段。"
+ },
+ "problem": {
+  "en": "You get a string `s` of capital letters and a number `k`. You may change **at most `k` letters** into any other capital letter.\n\n> **\"After those changes, what's the longest run of one repeated letter you can get?\"**\n\nThe output is that length.\n\n**Example: `s = \"AABABBA\"`, `k = 1`**\n\n```\nboard  0   1   2   3   4   5   6\n     ┌───┬───┬───┬───┬───┬───┬───┐\n     │ A │ A │ B │ A │ B │ B │ A │\n     └───┴───┴───┴───┴───┴───┴───┘\n```\n\nChange board 2 (`B`) into `A`, and boards 0 to 3 read `AAAA`: length **4**.\n\n```\nAABA  ->  AAAA     1 change, length 4\n```\n\nNo stretch of 5 works with only 1 change: every 5 boards here have at least 2 of the other letter.\n\n- **Input:** the letters, and how many changes you may make.\n- **Output:** the longest run of one letter after at most `k` changes.\n\n**More examples**\n\n```\nInput: s = \"ABAB\",    k = 2   Output: 4   (change both B, or both A)\nInput: s = \"AABABBA\", k = 1   Output: 4\nInput: s = \"AAAA\",    k = 0   Output: 4   (nothing to change)\n```\n\n`s` can have up to 100,000 letters. Trying every stretch is too slow; the sliding window below looks at each letter at most twice.\n\nOriginal problem: [LeetCode 424](https://leetcode.com/problems/longest-repeating-character-replacement/)",
+  "zh": "你拿到一個由大寫字母組成的字串 `s`，和一個數字 `k`。你可以把**最多 `k` 個字母**改成任何其他大寫字母。\n\n> **「改完之後，最長能得到多長的『同一個字母連在一起』？」**\n\nOutput 就是那個長度。\n\n**例子：`s = \"AABABBA\"`，`k = 1`**\n\n```\nboard  0   1   2   3   4   5   6\n     ┌───┬───┬───┬───┬───┬───┬───┐\n     │ A │ A │ B │ A │ B │ B │ A │\n     └───┴───┴───┴───┴───┴───┴───┘\n```\n\n把第 2 塊（`B`）改成 `A`，第 0 到 3 塊就變成 `AAAA`：長度 **4**。\n\n```\nAABA  ->  AAAA     1 change, length 4\n```\n\n只改 1 個的話，沒有任何一段 5 塊能做到：這裡每一段 5 塊，另一個字母都至少有 2 個。\n\n- **Input**：字母，以及最多可以改幾個。\n- **Output**：最多改 `k` 個之後，同一個字母連在一起的最長長度。\n\n**更多範例**\n\n```\nInput: s = \"ABAB\",    k = 2   Output: 4   (change both B, or both A)\nInput: s = \"AABABBA\", k = 1   Output: 4\nInput: s = \"AAAA\",    k = 0   Output: 4   (nothing to change)\n```\n\n`s` 最多有 100,000 個字母。每一段都試一次太慢；下面的滑動視窗，每個字母最多看兩次。\n\n原題：[LeetCode 424](https://leetcode.com/problems/longest-repeating-character-replacement/)"
+ },
+ "notes": {
+  "en": "**The scene: painting a fence with one can of paint**\n\nA fence is a row of colored boards. Each letter is a board's color. You have `k` cans of paint, and one can repaints one board. You want the longest stretch of fence that is all one color.\n\n**Level 1: how much paint does a stretch need?**\n\nInside a stretch, keep the most common color and repaint every other board.\n\n```\nwindow   A A B A          (boards 0..3)\n\nA  ███   3   <- most common: keep it\nB  █     1   <- paint over it\n\npaint needed = length - most common = 4 - 3 = 1   <= k = 1   OK\n```\n\n**Level 2: over budget? Drop the leftmost board**\n\nWalk along the fence one board at a time (`right`). When the stretch needs more paint than you have, drop boards from the left (`left`) until it fits again.\n\n```\nright = 4: board 4 (B) joins\n\nwindow   A A B A B        paint = 5 - 3 = 2  > 1   too long, drop board 0\n           A B A B        paint = 4 - 2 = 2  > 1   still too long, drop board 1\n             B A B        paint = 3 - 2 = 1 <= 1   OK, length 3 (best stays 4)\n```\n\n**Level 3: each edge only moves forward**\n\n`right` passes each board once, and `left` never goes back, so every board joins once and leaves at most once. That's O(n).\n\n**One-line mnemonic:** length minus the most common color is the paint you need; over budget, drop the left board.\n\n1. **`count = {}`:** how many boards of each color are in the window.\n2. **`left = 0`:** the left edge. The window is `s[left..right]`.\n3. **`count[ch] = count.get(ch, 0) + 1`:** the new board joins the window.\n4. **`while (right - left + 1) - max(count.values()) > k`:** paint needed is more than `k`. `while`, not `if`: dropping one board isn't always enough (above, it took two).\n5. **`count[s[left]] -= 1; left += 1`:** the leftmost board leaves.\n6. **`best = max(best, right - left + 1)`:** the window now fits the budget; keep the longest. Same \"keep the best so far\" step as LC 3 and LC 121.\n7. **`max(count.values())`:** there are at most 26 colors, so this is a small, fixed amount of work per step.\n\n**Complexity:** O(n) time (O(26·n) with the `max`), O(1) space (at most 26 keys).\n\n**Concepts:** sliding window, counting with a dict, \"window length − most common count\".",
+  "zh": "**場景：只有一罐油漆，要漆一道圍籬**\n\n圍籬是一排有顏色的木板，每個字母就是一塊木板的顏色。你有 `k` 罐油漆，一罐可以重漆一塊木板。目標是找出最長的一段、全部同一個顏色的圍籬。\n\n**第 1 關：一段圍籬需要多少油漆？**\n\n在這一段裡，留下最多的那個顏色，其他木板全部重漆。\n\n```\nwindow   A A B A          (boards 0..3)\n\nA  ███   3   <- most common: keep it\nB  █     1   <- paint over it\n\npaint needed = length - most common = 4 - 3 = 1   <= k = 1   OK\n```\n\n**第 2 關：油漆不夠？丟掉最左邊那塊**\n\n一塊一塊往右走（`right`）。如果這一段需要的油漆超過你有的，就從左邊（`left`）一塊一塊丟掉，直到油漆夠用為止。\n\n```\nright = 4: board 4 (B) joins\n\nwindow   A A B A B        paint = 5 - 3 = 2  > 1   too long, drop board 0\n           A B A B        paint = 4 - 2 = 2  > 1   still too long, drop board 1\n             B A B        paint = 3 - 2 = 1 <= 1   OK, length 3 (best stays 4)\n```\n\n**第 3 關：兩個邊界都只往前走**\n\n`right` 每塊木板只經過一次，`left` 也從不往回走，所以每塊木板進來一次、最多離開一次。這就是 O(n)。\n\n**一句話記住：** 長度減掉最多的顏色，就是要用的油漆；超過預算，就丟掉最左邊那塊。\n\n1. **`count = {}`：** 視窗裡每種顏色各有幾塊。\n2. **`left = 0`：** 左邊界。視窗是 `s[left..right]`。\n3. **`count[ch] = count.get(ch, 0) + 1`：** 新的木板加進視窗。\n4. **`while (right - left + 1) - max(count.values()) > k`：** 需要的油漆超過 `k`。用 `while` 不是 `if`：丟一塊不一定夠（上面的例子丟了兩塊）。\n5. **`count[s[left]] -= 1; left += 1`：** 最左邊的木板離開。\n6. **`best = max(best, right - left + 1)`：** 視窗現在在預算內，記下最長的。跟 LC 3、LC 121 一樣是「保留目前最好的」。\n7. **`max(count.values())`：** 最多 26 種顏色，所以每一步只多一點固定的工作量。\n\n**複雜度：** 時間 O(n)（加上 `max` 是 O(26·n)），空間 O(1)（最多 26 個 key）。\n\n**觀念：** 滑動視窗、用 dict 計數、「視窗長度 − 最多的那個字母數量」。"
+ },
+ "file": "character_replacement.py",
+ "cx": "O(n) time · O(1) space",
+ "presets": [
+  "AABABBA 1",
+  "ABAB 2",
+  "ABBBCA 1"
+ ],
+ "inputLabel": {
+  "en": "s k",
+  "zh": "s k"
+ },
+ "flashcards": {
+  "ds": "Sliding window + count of each letter in the window",
+  "idea": "Add s[right]; while window length - most common count > k, drop s[left]; track the max window length.",
+  "diagram": " [LeetCode 424]                        [Real world: painting a fence]\n  s = A A B A B B A, k = 1             k cans of paint, one board each.\n      [A A B A]   4 - 3 = 1  ok        Keep the most common color,\n      [A A B A B] 5 - 3 = 2  too many  repaint the rest. Over budget?\n          [B A B] 3 - 2 = 1  ok        Drop the leftmost board.",
+  "cloze": "def characterReplacement(s, k):\n    count = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        count[ch] = count.get(ch, 0) + 1\n        [[c1::while::not if: one drop may not be enough]] (right - left + 1) - [[c2::max(count.values())::most common in the window]] > k:\n            count[s[left]] -= 1\n            left += 1\n        best = [[c3::max(best, right - left + 1)::window length]]\n    return best"
+ }
+}
