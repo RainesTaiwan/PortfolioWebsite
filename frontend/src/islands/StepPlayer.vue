@@ -26,7 +26,7 @@
         </div>
         <input v-model.number="idx" type="range" class="slider" min="0" :max="steps.length - 1" :aria-label="ui.progress" @input="stop" />
         <div class="ctrl">
-          <div class="grp"><button class="nbtn" @click="stop(); idx = 0">↺ {{ ui.reset }}</button><button class="nbtn" @click="toggle">{{ timer ? '⏸ ' + ui.pause : '▶ ' + ui.play }}</button></div>
+          <div class="grp"><button class="nbtn" @click="stop(); idx = 0">↺ {{ ui.reset }}</button><button class="nbtn" @click="toggle">{{ timer ? '⏸ ' + ui.pause : '▶ ' + ui.play }}</button><button class="nbtn" :class="{ on: loop }" :aria-pressed="loop" @click="toggleLoop">⟳ {{ ui.loop }}</button></div>
           <div class="grp"><button class="nbtn" :disabled="idx === 0" @click="go(-1)">← {{ ui.prev }}</button><button class="nbtn primary" :disabled="idx === steps.length - 1" @click="go(1)">{{ ui.next }} →</button></div>
         </div>
         <p class="hint">{{ ui.keys }}</p>
@@ -45,8 +45,8 @@ import { t } from '../utils/i18n'
 import { loadSteps } from '../leetcode/loadSteps'
 
 const UI = {
-  en: { examples: 'Examples:', apply: 'Apply', step: 'Step', progress: 'Step progress', reset: 'Restart', play: 'Play', pause: 'Pause', prev: 'Prev', next: 'Next', keys: 'Tip: use the ← → keys to step.', loading: 'Loading the interactive walkthrough… (needs JavaScript)' },
-  zh: { examples: '範例：', apply: '套用', step: '步驟', progress: '步驟進度', reset: '重來', play: '自動播放', pause: '暫停', prev: '上一步', next: '下一步', keys: '也可以用鍵盤 ← → 切換步驟。', loading: '互動步驟載入中…（需要 JavaScript）' }
+  en: { examples: 'Examples:', apply: 'Apply', step: 'Step', progress: 'Step progress', reset: 'Restart', play: 'Play', loop: 'Repeat', pause: 'Pause', prev: 'Prev', next: 'Next', keys: 'Tip: use the ← → keys to step.', loading: 'Loading the interactive walkthrough… (needs JavaScript)' },
+  zh: { examples: '範例：', apply: '套用', step: '步驟', progress: '步驟進度', reset: '重來', play: '自動播放', loop: '重複播放', pause: '暫停', prev: '上一步', next: '下一步', keys: '也可以用鍵盤 ← → 切換步驟。', loading: '互動步驟載入中…（需要 JavaScript）' }
 }
 
 export default {
@@ -62,7 +62,7 @@ export default {
   },
   data() {
     // mod (the step module) loads in the browser; server HTML shows the code and presets
-    return { mod: null, input: '', draft: '', steps: [], idx: 0, timer: null, errorObj: null }
+    return { mod: null, input: '', draft: '', steps: [], idx: 0, timer: null, loop: false, hold: false, errorObj: null }
   },
   computed: {
     ui() { return UI[this.lang] || UI.en },
@@ -96,7 +96,18 @@ export default {
     toggle() {
       if (this.timer) { this.stop(); return }
       if (this.idx >= this.steps.length - 1) this.idx = 0
-      this.timer = setInterval(() => { if (this.idx < this.steps.length - 1) this.idx++; else this.stop() }, 1400)
+      this.timer = setInterval(() => this.tick(), 1400)
+    },
+    // Repeat: stay on the last step for one extra beat, then start over.
+    tick() {
+      if (this.idx < this.steps.length - 1) { this.idx++; return }
+      if (!this.loop) { this.stop(); return }
+      if (this.hold) { this.hold = false; this.idx = 0 } else this.hold = true
+    },
+    toggleLoop() {
+      this.loop = !this.loop
+      this.hold = false
+      if (this.loop && !this.timer) this.toggle()
     },
     onKey(e) {
       if (!this.step) return
@@ -116,7 +127,7 @@ export default {
 .player { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; margin-top: 16px; }
 @media (max-width: 900px) { .player { grid-template-columns: minmax(0, 1fr); } }
 .inrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-.inrow .nbtn.on { border-color: var(--accent); background: var(--accent-soft); }
+.inrow .nbtn.on, .grp .nbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .err { color: var(--n-bad); font-size: 14px; min-height: 1.3em; }
 .stepbar { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
 .phase { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
@@ -128,7 +139,7 @@ export default {
 .legend i { display: inline-block; width: 14px; height: 14px !important; min-width: 0 !important; padding: 0; margin-right: 5px; vertical-align: -2px; border-radius: 4px; }
 .slider { width: 100%; accent-color: var(--accent); margin-top: 14px; }
 .ctrl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 12px 0 8px; }
-.grp { display: flex; gap: 8px; }
+.grp { display: flex; flex-wrap: wrap; gap: 8px; }
 .code { background: #0f172a; color: #cbd5e1; border-radius: var(--radius); overflow: hidden; border: 1px solid #1e293b; position: sticky; top: 76px; }
 @media (max-width: 900px) { .code { position: static; } }
 .bar { padding: 10px 14px; background: #1e293b; font-size: 13px; color: #94a3b8; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
