@@ -18,10 +18,12 @@ const ui = UI[lang]
   <h1>{problem.num}. {problem.title}</h1>
   <div class="tags">{problem.tags.map((tg) => <span class="chip">{tg}</span>)}</div>
   <p class="lead-text">{t(problem.lead, lang)}</p>
-  <section class="panel mdx prob" lang="en">
-    <h2>Problem</h2>
-    <p class="hint">Restated in my own words. See the <a href={`https://leetcode.com/problems/${problem.slug}/`} rel="noopener" target="_blank">original problem on LeetCode</a> for the official text.</p>
-    <div set:html={md(problem.problem)} />
+  <section class="panel mdx prob" lang={typeof problem.problem === 'string' ? 'en' : lang}>
+    <h2>{typeof problem.problem === 'string' || lang === 'en' ? 'Problem' : '題目'}</h2>
+    {typeof problem.problem === 'string' || lang === 'en'
+      ? <p class="hint">Restated in my own words. See the <a href={`https://leetcode.com/problems/${problem.slug}/`} rel="noopener" target="_blank">original problem on LeetCode</a> for the official text.</p>
+      : <p class="hint">用自己的話改寫。官方題目請看 <a href={`https://leetcode.com/problems/${problem.slug}/`} rel="noopener" target="_blank">LeetCode 原題</a>。</p>}
+    <div set:html={md(t(problem.problem, lang))} />
   </section>
   {problem.hasSteps && (
     <StepPlayer

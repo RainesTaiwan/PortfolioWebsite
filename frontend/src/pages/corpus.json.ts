@@ -39,7 +39,7 @@ function leetcodeDocs() {
     lang,
     title: `LeetCode ${p.num}. ${p.title}`,
     url: SITE + href(`/leetcode/${p.num}`, lang),
-    text: join(t(p.lead, lang), p.problem, t(p.notes, lang), '```python\n' + p.code.join('\n') + '\n```')
+    text: join(t(p.lead, lang), t(p.problem, lang), t(p.notes, lang), '```python\n' + p.code.join('\n') + '\n```')
   })))
 }
 
