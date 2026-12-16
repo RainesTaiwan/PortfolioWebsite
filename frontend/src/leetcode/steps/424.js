@@ -17,28 +17,28 @@ export function generate({ s, k }) {
   let best = 0
   let bestRange = null
   const snap = (o) => S.push(Object.assign({ s, k, left, right: null, count: { ...count }, best, bestRange: bestRange && [...bestRange], drop: null, done: false }, o))
-  snap({ phase: L('Setup', '初始化'), lines: [2, 3, 4], title: L(`count = {}, left = 0, best = 0, k = ${k}`, `count = {}，left = 0，best = 0，k = ${k}`), desc: L(`You have ${k} can(s) of paint. The window is empty.`, `你有 ${k} 罐油漆。視窗是空的。`), formula: 'count = {}\nleft = 0\nbest = 0' })
+  snap({ phase: L('Setup', '初始化'), lines: [2, 3, 4], title: L(`count = {}, left = 0, best = 0, k = ${k}`, `count = {}，left = 0，best = 0，k = ${k}`), desc: L(`You tolerate up to ${k} noisy reading(s). The window is empty.`, `最多容忍 ${k} 筆雜訊。視窗是空的。`), formula: 'count = {}\nleft = 0\nbest = 0' })
   for (let right = 0; right < s.length; right++) {
     const ch = s[right]
     const ph = L(`right = ${right}`, `right = ${right}`)
     count[ch] = (count[ch] || 0) + 1
     let len = right - left + 1
-    let paint = len - most(count)
-    snap({ phase: ph, lines: [5, 6], right, title: L(`Board ${right} ('${ch}') joins: paint needed ${len} - ${most(count)} = ${paint}`, `第 ${right} 塊（'${ch}'）加入：需要油漆 ${len} - ${most(count)} = ${paint}`), desc: paint > k ? L(`${paint} > k = ${k}: over budget.`, `${paint} > k = ${k}：超過預算。`) : L(`${paint} ≤ k = ${k}: fits.`, `${paint} ≤ k = ${k}：夠用。`), formula: `count['${ch}'] += 1   # {${countStr(count)}}\n(${right} - ${left} + 1) - ${most(count)} = ${paint}` })
-    while (paint > k) {
+    let noise = len - most(count)
+    snap({ phase: ph, lines: [5, 6], right, title: L(`Reading ${right} ('${ch}') joins: noise ${len} - ${most(count)} = ${noise}`, `第 ${right} 筆（'${ch}'）加入：雜訊 ${len} - ${most(count)} = ${noise}`), desc: noise > k ? L(`${noise} > k = ${k}: too noisy.`, `${noise} > k = ${k}：雜訊太多。`) : L(`${noise} ≤ k = ${k}: OK.`, `${noise} ≤ k = ${k}：可以接受。`), formula: `count['${ch}'] += 1   # {${countStr(count)}}\n(${right} - ${left} + 1) - ${most(count)} = ${noise}` })
+    while (noise > k) {
       const out = s[left]
-      snap({ phase: ph, lines: [7, 8, 9], right, drop: left, title: L(`Drop board ${left} ('${out}')`, `丟掉第 ${left} 塊（'${out}'）`), desc: L(`${paint} > ${k}, so the leftmost board leaves.`, `${paint} > ${k}，最左邊那塊離開。`), formula: `count['${out}'] -= 1\nleft += 1   # ${left + 1}` })
+      snap({ phase: ph, lines: [7, 8, 9], right, drop: left, title: L(`Drop reading ${left} ('${out}')`, `丟掉第 ${left} 筆（'${out}'）`), desc: L(`${noise} > ${k}, so the oldest reading leaves.`, `${noise} > ${k}，最舊的讀數離開。`), formula: `count['${out}'] -= 1\nleft += 1   # ${left + 1}` })
       count[out] -= 1
       left++
       len = right - left + 1
-      paint = len - most(count)
-      snap({ phase: ph, lines: [7], right, title: L(`Window ${left}..${right}: paint ${len} - ${most(count)} = ${paint}`, `視窗 ${left}..${right}：油漆 ${len} - ${most(count)} = ${paint}`), desc: paint > k ? L('Still over budget: drop another one.', '還是超過預算：再丟一塊。') : L('Fits again.', '又夠用了。'), formula: `while ${paint} > ${k}   # ${paint > k ? 'True' : 'False'}` })
+      noise = len - most(count)
+      snap({ phase: ph, lines: [7], right, title: L(`Window ${left}..${right}: noise ${len} - ${most(count)} = ${noise}`, `視窗 ${left}..${right}：雜訊 ${len} - ${most(count)} = ${noise}`), desc: noise > k ? L('Still too noisy: drop another one.', '還是太多雜訊：再丟一筆。') : L('OK again.', '又可以接受了。'), formula: `while ${noise} > ${k}   # ${noise > k ? 'True' : 'False'}` })
     }
     const old = best
     if (len > best) { best = len; bestRange = [left, right] }
-    snap({ phase: ph, lines: [10], right, title: L(`best = max(${old}, ${len}) = ${best}`, `best = max(${old}, ${len}) = ${best}`), desc: len > old ? L(`New longest stretch: "${s.slice(left, right + 1)}".`, `新的最長一段："${s.slice(left, right + 1)}"。`) : L(`best stays ${best}.`, `best 維持 ${best}。`), formula: `best = max(${old}, ${right} - ${left} + 1)   # ${best}` })
+    snap({ phase: ph, lines: [10], right, title: L(`best = max(${old}, ${len}) = ${best}`, `best = max(${old}, ${len}) = ${best}`), desc: len > old ? L(`New longest stable window: "${s.slice(left, right + 1)}".`, `新的最長穩定區間："${s.slice(left, right + 1)}"。`) : L(`best stays ${best}.`, `best 維持 ${best}。`), formula: `best = max(${old}, ${right} - ${left} + 1)   # ${best}` })
   }
-  snap({ phase: L('End', '結束'), lines: [11], done: true, title: L(`return ${best}`, `回傳 ${best}`), desc: bestRange ? L(`Longest stretch: "${s.slice(bestRange[0], bestRange[1] + 1)}" (boards ${bestRange[0]}–${bestRange[1]}), repaint at most ${k}.`, `最長的一段："${s.slice(bestRange[0], bestRange[1] + 1)}"（第 ${bestRange[0]}–${bestRange[1]} 塊），最多重漆 ${k} 塊。`) : '', formula: `return best   # ${best}` })
+  snap({ phase: L('End', '結束'), lines: [11], done: true, title: L(`return ${best}`, `回傳 ${best}`), desc: bestRange ? L(`Longest stable window: "${s.slice(bestRange[0], bestRange[1] + 1)}" (readings ${bestRange[0]}–${bestRange[1]}), with at most ${k} noisy reading(s).`, `最長的穩定區間："${s.slice(bestRange[0], bestRange[1] + 1)}"（第 ${bestRange[0]}–${bestRange[1]} 筆），最多 ${k} 筆雜訊。`) : '', formula: `return best   # ${best}` })
   return S
 }
 
@@ -58,6 +58,6 @@ export function render(st, lang) {
 
 export const legend = [
   ['cur', L('Window', '視窗')],
-  ['bad', L('Leaving (over budget)', '離開（超過預算）')],
-  ['done', L('Longest stretch', '最長的一段')]
+  ['bad', L('Leaving (too noisy)', '離開（雜訊太多）')],
+  ['done', L('Longest stable window', '最長的穩定區間')]
 ]
