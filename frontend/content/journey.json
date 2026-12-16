@@ -511,8 +511,8 @@
     "zh": "LeetCode 74、153"
    },
    "b": {
-    "zh": "自動化評估：30 題測試問題集（標準答案＋應引用的頁面），算命中率與引用正確率",
-    "en": "Automated evaluation: 30 test questions (expected answer + pages to cite); hit rate and citation accuracy"
+    "zh": "自動化評估：30 題測試問題集（標準答案＋應引用的頁面，每題標「有答案／沒答案」），算命中率、引用正確率、沒答案時是否回 found=false；這份題組之後當回歸測試",
+    "en": "Automated evaluation: 30 test questions (expected answer + pages to cite, each marked answerable / not in the notes); hit rate, citation accuracy, and found=false when there is no answer; this set becomes the regression test"
    },
    "leetcode": [
     "74",
@@ -760,8 +760,8 @@
     "zh": "LeetCode 200（網格 DFS / BFS）"
    },
    "b": {
-    "zh": "私人資料設計：每份文件標 public／private；私人索引分開存；只有本人登入才查得到；測試「未登入問不到私人內容」",
-    "en": "Private data design: each document public/private; separate private index; owner-only; test that signed-out users cannot reach private content"
+    "zh": "文件來源抽象層：建索引程式進 repo；統一的 Document 格式、Connector／Parser 介面；寫死的模型與參數搬進 Collection 設定；用新流程重建網站筆記索引，D37 分數不變",
+    "en": "Document-source abstraction: index builder into the repo; one Document format, Connector / Parser interfaces; hard-coded models and parameters move into a Collection config; rebuild the site-notes index with the new flow, D37 scores unchanged"
    },
    "leetcode": [
     "200"
@@ -776,8 +776,8 @@
     "zh": "LeetCode 133"
    },
    "b": {
-    "zh": "上傳流程：Signed URL 上傳到 Cloud Storage → 自動觸發匯入（Eventarc／Cloud Run job，當天查證）",
-    "en": "Upload flow: signed URL to Cloud Storage → automatic ingestion (Eventarc / Cloud Run job, verified that day)"
+    "zh": "第一個私人 collection：你的專案文件（本機資料夾 connector）；一個 collection 一份索引；決定私人文字能不能走 global 端點；測試「未登入問不到私人內容」",
+    "en": "First private collection: your project documents (local-folder connector); one index per collection; decide whether private text may use global endpoints; test that signed-out users cannot reach private content"
    },
    "leetcode": [
     "133"
@@ -792,8 +792,8 @@
     "zh": "LeetCode 695、994"
    },
    "b": {
-    "zh": "文件解析補完：DOCX、PPTX、表格；掃描 PDF 用 OCR（Document AI，D25 留下的待辦）",
-    "en": "Finish parsers: DOCX, PPTX, tables; OCR for scanned PDFs (Document AI, open item from D25)"
+    "zh": "PDF（文字層＋掃描檔 OCR，Document AI 當天查證）、Word parser；表格保留成表格段",
+    "en": "PDF (text layer + OCR for scans, Document AI checked that day) and Word parsers; tables kept as table sections"
    },
    "leetcode": [
     "695",
@@ -809,8 +809,8 @@
     "zh": "LeetCode 207（拓撲排序）"
    },
    "b": {
-    "zh": "敏感資料保護：匯入前找出並遮蔽帳密、個資（Sensitive Data Protection，原 Cloud DLP；當天查官方文件）",
-    "en": "Sensitive data protection: find and mask credentials and personal data before indexing (Sensitive Data Protection, formerly Cloud DLP; checked that day)"
+    "zh": "刪除與增量同步（doc_id＋hash）；匯入前遮蔽帳密、個資（Sensitive Data Protection，當天查官方文件）",
+    "en": "Deletes and incremental sync (doc_id + hash); mask credentials and personal data before indexing (Sensitive Data Protection, checked that day)"
    },
    "leetcode": [
     "207"
@@ -825,8 +825,8 @@
     "zh": "LeetCode 743（Dijkstra 入門）；錯題重做"
    },
    "b": {
-    "zh": "週末：上傳第一批你的專案文件（由你提供），跑評估：私人問題命中率＋外洩測試",
-    "en": "Weekend: Upload your first project documents (you provide them); evaluate private-question hit rate + leakage tests"
+    "zh": "週末：匯入第一批你的專案文件（由你提供）；跑題組：命中率、引用正確、found=false、外洩測試；比較 2 組候選設定，用分數決定",
+    "en": "Weekend: import your first project documents (you provide them); run the test set: hit rate, citations, found=false, leakage tests; compare 2 candidate configs and pick by score"
    },
    "leetcode": [
     "743"
@@ -1554,8 +1554,8 @@
     "en": "Redo the mistake log"
    },
    "b": {
-    "zh": "PKM AI 作品集頁總整理：架構、評估數字、成本、收費版設計",
-    "en": "PKM AI portfolio page wrap-up: architecture, evaluation, cost, paid-plan design"
+    "zh": "PKM AI 作品集頁總整理：架構、評估數字、成本、收費版設計；README 說明新增一種來源只要寫一個 connector 或 parser，附公開範例 collection",
+    "en": "PKM AI portfolio page wrap-up: architecture, evaluation, cost, paid-plan design; README shows that a new source is one connector or parser, with a public example collection"
    },
    "leetcode": []
   },
