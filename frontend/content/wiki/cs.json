@@ -298,5 +298,30 @@
   "en": "A range [left … right] over an array. Both edges only move forward, so the whole array is scanned once.",
   "zh": "在陣列上的一段範圍 [left … right]。左右邊界都只往前走，所以整個陣列只掃一遍。",
   "scope": "cs"
+ },
+ {
+  "term": "Reverse Polish notation",
+  "aliases": [
+   "Reverse Polish notation",
+   "RPN",
+   "postfix notation",
+   "逆波蘭表示法",
+   "後序表示法"
+  ],
+  "en": "Postfix notation: each operator comes after its two operands, e.g. (2 + 1) * 3 is 2 1 + 3 *. No parentheses needed. Evaluate left to right with a stack (LeetCode 150).",
+  "zh": "後序表示法：運算符號放在兩個數字後面，例如 (2 + 1) * 3 寫成 2 1 + 3 *。不需要括號。用堆疊從左往右算（LeetCode 150）。",
+  "scope": "cs"
+ },
+ {
+  "term": "Polish notation",
+  "aliases": [
+   "Polish notation",
+   "prefix notation",
+   "波蘭表示法",
+   "前序表示法"
+  ],
+  "en": "Prefix notation: each operator comes before its two operands, e.g. (2 + 1) * 3 is * + 2 1 3. No parentheses needed. It is the preorder walk of the expression tree.",
+  "zh": "前序表示法：運算符號放在兩個數字前面，例如 (2 + 1) * 3 寫成 * + 2 1 3。不需要括號。它就是算式樹的前序走訪。",
+  "scope": "cs"
  }
 ]
