@@ -1294,8 +1294,8 @@
     "en": "LeetCode 17 Letter Combinations of a Phone Number"
    },
    "b": {
-    "zh": "收費版規劃：免費／付費方案、單位成本試算（每次提問成本 × 用量）",
-    "en": "Paid plan: free vs paid tiers, unit economics (cost per question × usage)"
+    "zh": "收費版規劃（只做設計）：免費／付費方案、單位成本試算（每次提問成本 × 用量）；帳號、計量、金流、條款移到 D106 之後",
+    "en": "Paid plan (design only): free vs paid tiers, unit economics (cost per question × usage); accounts, metering, payments and terms move to after D106"
    },
    "leetcode": [
     "17"
@@ -1310,8 +1310,8 @@
     "en": "LeetCode 152 Maximum Product Subarray"
    },
    "b": {
-    "zh": "使用者帳號：從白名單改成正式註冊登入；每位使用者一個 tenant",
-    "en": "User accounts: from allowlist to real sign-up; one tenant per user"
+    "zh": "面試期緩衝：依實際面試回饋補強；沒有面試就複習系統設計與錯題",
+    "en": "Interview buffer: work on real interview feedback; if none, review system design and past mistakes"
    },
    "leetcode": [
     "152"
@@ -1342,8 +1342,8 @@
     "en": "LeetCode 211 Design Add and Search Words"
    },
    "b": {
-    "zh": "用量計量與配額：記錄每位使用者的 token，超過配額就擋",
-    "en": "Usage metering and quotas: tokens per user, block over quota"
+    "zh": "面試期緩衝：依實際面試回饋補強；沒有面試就複習系統設計與錯題",
+    "en": "Interview buffer: work on real interview feedback; if none, review system design and past mistakes"
    },
    "leetcode": [
     "211"
@@ -1358,8 +1358,8 @@
     "en": "Reading unfamiliar code and systematic debugging"
    },
    "b": {
-    "zh": "金流原型：Stripe 測試模式訂閱（只用測試卡、不收真錢；當天查官方文件）",
-    "en": "Payments prototype: Stripe test-mode subscription (test cards only, no real money; checked that day)"
+    "zh": "面試期緩衝：依實際面試回饋補強；沒有面試就複習系統設計與錯題",
+    "en": "Interview buffer: work on real interview feedback; if none, review system design and past mistakes"
    },
    "leetcode": []
   },
@@ -1386,8 +1386,8 @@
     "en": "Redo the mistake log"
    },
    "b": {
-    "zh": "週末：服務條款與隱私權政策草稿（我不是律師，正式收費前要請專業人士確認）；資料保留與刪除流程",
-    "en": "Weekend: Draft terms of service and privacy policy (not legal advice; have a professional review it before charging); data retention and deletion"
+    "zh": "週末：面試期緩衝：依實際面試回饋補強；沒有面試就複習系統設計與錯題",
+    "en": "Weekend: Interview buffer: work on real interview feedback; if none, review system design and past mistakes"
    },
    "leetcode": []
   },
@@ -1456,8 +1456,8 @@
     "en": "One Medium a day (keep in shape)"
    },
    "b": {
-    "zh": "收費版上線檢查清單：安全、成本上限、監控、回滾（是否開放付費由你決定）",
-    "en": "Paid-plan launch checklist: security, cost caps, monitoring, rollback (whether to open payments is your call)"
+    "zh": "面試期緩衝：依實際面試回饋補強；沒有面試就複習系統設計與錯題",
+    "en": "Interview buffer: work on real interview feedback; if none, review system design and past mistakes"
    },
    "leetcode": []
   },
